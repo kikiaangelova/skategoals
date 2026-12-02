@@ -25,6 +25,7 @@ export type Database = {
           mood: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           can_train: string
           confidence: number
@@ -54,6 +55,7 @@ export type Database = {
           progress: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           challenge_id: string
           joined_at?: string
@@ -87,6 +89,7 @@ export type Database = {
           title_bg: string
           title_en: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           ends_on: string
@@ -126,6 +129,7 @@ export type Database = {
           post_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           created_at?: string
@@ -158,6 +162,7 @@ export type Database = {
           joined_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           group_id: string
           joined_at?: string
@@ -186,6 +191,7 @@ export type Database = {
           is_general: boolean
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -214,6 +220,7 @@ export type Database = {
           rules_accepted_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           age: number
           avatar_key?: string
@@ -250,6 +257,7 @@ export type Database = {
           status: string
           template_key: string | null
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           body?: string | null
@@ -289,6 +297,7 @@ export type Database = {
           post_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           kind: string
@@ -320,6 +329,7 @@ export type Database = {
           reporter_id: string
           resolved: boolean
         }
+        ComputedFields: never
         Insert: {
           comment_id?: string | null
           created_at?: string
@@ -363,6 +373,7 @@ export type Database = {
           message: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           consent: boolean
           created_at?: string
@@ -394,6 +405,7 @@ export type Database = {
           status: string
           template_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -426,6 +438,7 @@ export type Database = {
           transactional_email_ttl_minutes: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auth_email_ttl_minutes?: number
           batch_size?: number
@@ -454,6 +467,7 @@ export type Database = {
           token: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -480,6 +494,7 @@ export type Database = {
           skating_level: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           age?: number | null
           created_at?: string
@@ -515,6 +530,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           completed?: boolean | null
@@ -569,6 +585,7 @@ export type Database = {
           what_went_well: string | null
           worked_on: string
         }
+        ComputedFields: never
         Insert: {
           coach_notes?: string | null
           confidence_level?: number | null
@@ -637,6 +654,7 @@ export type Database = {
           quality: number | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           date?: string
@@ -696,6 +714,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body_overall_feeling?: number | null
           body_tension_areas?: Json | null
@@ -779,6 +798,7 @@ export type Database = {
           user_id: string
           visualization_event: string | null
         }
+        ComputedFields: never
         Insert: {
           affirmation_text?: string | null
           created_at?: string
@@ -815,6 +835,7 @@ export type Database = {
           title_bg: string
           title_en: string
         }
+        ComputedFields: never
         Insert: {
           body_bg: string
           body_en: string
@@ -845,6 +866,7 @@ export type Database = {
           post_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           body: string
@@ -884,6 +906,7 @@ export type Database = {
           status: string
           token_hash: string
         }
+        ComputedFields: never
         Insert: {
           confirmed_at?: string | null
           created_at?: string
@@ -916,6 +939,7 @@ export type Database = {
           status: string
           topic: string
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           body: string
@@ -945,6 +969,7 @@ export type Database = {
           reporter_id: string
           resolved: boolean
         }
+        ComputedFields: never
         Insert: {
           comment_id?: string | null
           created_at?: string
@@ -991,6 +1016,7 @@ export type Database = {
           note: string | null
           role: string
         }
+        ComputedFields: never
         Insert: {
           age_group?: string | null
           club?: string | null
@@ -1025,6 +1051,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           breath: string
@@ -1069,6 +1096,7 @@ export type Database = {
           weight: number | null
           years_skating: number | null
         }
+        ComputedFields: never
         Insert: {
           age?: number | null
           avatar_url?: string | null
@@ -1132,6 +1160,7 @@ export type Database = {
           level: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1155,6 +1184,7 @@ export type Database = {
           saved_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           author: string
           category?: string | null
@@ -1181,6 +1211,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -1205,6 +1236,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           id?: string
@@ -1229,6 +1261,7 @@ export type Database = {
           skater_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           share_elements?: boolean
           share_goals?: boolean
@@ -1253,6 +1286,7 @@ export type Database = {
           metadata: Json | null
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -1282,6 +1316,7 @@ export type Database = {
           total_duration: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           activities?: Json | null
           created_at?: string
@@ -1314,6 +1349,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -1336,6 +1372,7 @@ export type Database = {
           user_id: string
           week_start: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1370,14 +1407,20 @@ export type Database = {
         Args: { _pid: string; _uid: string }
         Returns: boolean
       }
-      community_challenge_list: { Args: never; Returns: Json }
+      community_challenge_list: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       community_feed: { Args: { _group: string }; Returns: Json }
       community_join_group: { Args: { _code: string }; Returns: string }
       delete_email: {
         Args: { message_id: number; queue_name: string }
         Returns: boolean
       }
-      email_queue_dispatch: { Args: never; Returns: undefined }
+      email_queue_dispatch: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
         Returns: number
@@ -1386,7 +1429,7 @@ export type Database = {
         Args: { account_email: string; target_user_id: string }
         Returns: undefined
       }
-      get_admin_stats: { Args: never; Returns: Json }
+      get_admin_stats: { Args: Record<PropertyKey, never>; Returns: Json }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -1404,7 +1447,7 @@ export type Database = {
         Returns: number
       }
       parent_can_participate: { Args: { _uid: string }; Returns: boolean }
-      parent_child_view: { Args: never; Returns: Json }
+      parent_child_view: { Args: Record<PropertyKey, never>; Returns: Json }
       parent_feed: { Args: { _topic: string }; Returns: Json }
       read_email_batch: {
         Args: { batch_size: number; queue_name: string; vt: number }
