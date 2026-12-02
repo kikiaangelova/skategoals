@@ -41,7 +41,7 @@ export const ParentLinkCard: React.FC<{ bg: boolean; underAge?: boolean; onChang
     setSending(false);
     if (data?.status !== 'sent') {
       const code = data?.error;
-      toast({ variant: 'destructive', title: code === 'rate_limited' ? (bg ? 'Твърде много покани днес. Опитай утре.' : 'Too many invites today. Try tomorrow.') : code === 'own_email' ? (bg ? 'Това е твоят имейл. Напиши имейла на родителя.' : 'That is your email. Enter your parent\'s email.') : (bg ? 'Не успяхме да изпратим поканата.' : 'Could not send the invite.') });
+      toast({ variant: 'destructive', title: code === 'rate_limited' ? (bg ? 'Твърде много покани. Опитай по-късно.' : 'Too many invites. Try again later.') : code === 'already_invited' ? (bg ? 'Вече има покана до този имейл.' : 'There is already an invite for this email.') : code === 'own_email' ? (bg ? 'Това е твоят имейл. Напиши имейла на родителя.' : 'That is your email. Enter your parent\'s email.') : (bg ? 'Не успяхме да изпратим поканата.' : 'Could not send the invite.') });
       return;
     }
     setEmail('');

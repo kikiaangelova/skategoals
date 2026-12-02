@@ -11,7 +11,7 @@ import { detectMessageLanguage } from '../../supabase/functions/skating-coach/me
 import { riskLevel, type RiskLevel } from '../../supabase/functions/skating-coach/risk-level';
 
 export type AIRole = 'coach' | 'psych';
-type Msg = { role: 'user' | 'assistant'; content: string; safety?: RiskLevel };
+type Msg = { role: 'user' | 'assistant'; content: string; safety?: RiskLevel; sig?: string };
 
 const ROLE_META: Record<AIRole, {
   nameKey: string; tagKey: string; disclaimerKey: string; greetingKey: string; placeholderKey: string;
@@ -70,14 +70,15 @@ export const SkatingAssistant = React.forwardRef<HTMLDivElement>(function Skatin
 
     let soFar = '';
     let safety: RiskLevel = 'none';
+    let sig: string | undefined;
     const upsert = (chunk: string) => {
       soFar += chunk;
       setThreads((prev) => {
         const cur = prev[targetRole];
         const last = cur[cur.length - 1];
         const updated = last?.role === 'assistant'
-          ? cur.map((m, i) => (i === cur.length - 1 ? { ...m, content: soFar, safety } : m))
-          : [...cur, { role: 'assistant' as const, content: soFar, safety }];
+          ? cur.map((m, i) => (i === cur.length - 1 ? { ...m, content: soFar, safety, sig } : m))
+          : [...cur, { role: 'assistant' as const, content: soFar, safety, sig }];
         return { ...prev, [targetRole]: updated };
       });
     };
@@ -94,7 +95,7 @@ export const SkatingAssistant = React.forwardRef<HTMLDivElement>(function Skatin
           'Content-Type': 'application/json',
           Authorization: `Bearer ${session.access_token}`,
         },
-        body: JSON.stringify({ messages: next.map(({ role, content }) => ({ role, content })), language, messageLanguage: detectMessageLanguage(text), role: targetRole }),
+        body: JSON.stringify({ messages: next.map(({ role, content, sig }) => ({ role, content, sig })), language, messageLanguage: detectMessageLanguage(text), role: targetRole }),
       });
 
       if (resp.status === 401) { upsert(t('ai.err.session')); return; }
@@ -120,6 +121,7 @@ export const SkatingAssistant = React.forwardRef<HTMLDivElement>(function Skatin
           if (json === '[DONE]') { done = true; break; }
           try {
             const parsed = JSON.parse(json);
+            if (typeof parsed.sig === 'string') sig = parsed.sig;
             if (parsed.risk_level) safety = parsed.risk_level;
             else if (parsed.safety) safety = riskLevel(parsed.safety);
             const c = parsed.choices?.[0]?.delta?.content;

@@ -20,17 +20,31 @@ Deno.serve(async (req) => {
   if (!user) return json({ error: 'auth' }, 401);
   let body: Record<string, unknown>;
   try { body = await req.json(); } catch { return json({ error: 'invalid' }, 400); }
-  const { data: me } = await admin.from('community_members').select('role,age,nickname,is_blocked').eq('user_id', user.id).maybeSingle();
+  const { data: me } = await admin.from('community_members').select('role,age,nickname,is_blocked,rules_accepted_at').eq('user_id', user.id).maybeSingle();
 
   if (body.action === 'request') {
     const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
     const locale = body.locale === 'en' ? 'en' : 'bg';
     if (!EMAIL.test(email) || email.length > 255) return json({ error: 'invalid_email' }, 400);
-    if (!me || me.role !== 'skater' || me.is_blocked) return json({ error: 'not_allowed' }, 403);
+    if (!me || me.role !== 'skater' || me.is_blocked || !me.rules_accepted_at) return json({ error: 'not_allowed' }, 403);
     if (email === (user.email ?? '').toLowerCase()) return json({ error: 'own_email' }, 400);
     const since = new Date(Date.now() - 86400000).toISOString();
     const { count } = await admin.from('parent_links').select('id', { count: 'exact', head: true }).eq('skater_id', user.id).gte('created_at', since);
     if ((count ?? 0) >= 3) return json({ error: 'rate_limited' }, 429);
+    // Invitations go to an address the skater types, so every path that could
+    // turn this into unwanted mail is capped on the server.
+    const week = new Date(Date.now() - 7 * 86400000).toISOString();
+    const month = new Date(Date.now() - 30 * 86400000).toISOString();
+    const [{ count: monthly }, { count: live }, { count: toAddress }, { count: suppressed }] = await Promise.all([
+      admin.from('parent_links').select('id', { count: 'exact', head: true }).eq('skater_id', user.id).gte('created_at', month),
+      admin.from('parent_links').select('id', { count: 'exact', head: true }).eq('skater_id', user.id).eq('parent_email', email)
+        .or(`status.eq.confirmed,and(status.eq.pending,created_at.gte."${week}")`),
+      admin.from('parent_links').select('id', { count: 'exact', head: true }).eq('parent_email', email).gte('created_at', week),
+      admin.from('suppressed_emails').select('id', { count: 'exact', head: true }).eq('email', email),
+    ]);
+    if ((live ?? 0) > 0) return json({ error: 'already_invited' }, 409);
+    if ((monthly ?? 0) >= 6 || (toAddress ?? 0) >= 2) return json({ error: 'rate_limited' }, 429);
+    if ((suppressed ?? 0) > 0) return json({ error: 'email_failed' }, 502);
     const token = Array.from(crypto.getRandomValues(new Uint8Array(32)), b => b.toString(16).padStart(2, '0')).join('');
     const { data: link, error } = await admin.from('parent_links').insert({ skater_id: user.id, parent_email: email, token_hash: await sha256(token) }).select('id').single();
     if (error || !link) return json({ error: 'save_failed' }, 500);

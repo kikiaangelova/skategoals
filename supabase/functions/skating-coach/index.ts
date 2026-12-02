@@ -10,6 +10,7 @@ import { conversationFlags, flagToCard, riskNote, tooSimilar, LEVEL1_FALLBACK_BG
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { structuredReplySchema } from './structured-reply.ts';
 import { riskFromLevel, type RiskLevel } from './risk-level.ts';
+import { signTurn, trustedTurns, type IncomingTurn } from './turn-signature.ts';
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -52,8 +53,8 @@ HOW TO USE THE ATHLETE CONTEXT BLOCK BELOW
 const MAX_MESSAGES = 30;
 const MAX_CHARS = 4000;
 
-const replyResponse = (content: string, level: RiskLevel, stream: boolean) => {
-  const metadata = { risk_level: level, safety: riskFromLevel(level) };
+const replyResponse = (content: string, level: RiskLevel, stream: boolean, sig: string) => {
+  const metadata = { risk_level: level, safety: riskFromLevel(level), sig };
   if (!stream) return json({ ...metadata, choices: [{ message: { role: 'assistant', content } }] });
   // Only validated prose reaches the UI, never the model's JSON envelope.
   return new Response(`data: ${JSON.stringify({ ...metadata, choices: [{ delta: { content } }] })}\n\ndata: [DONE]\n\n`, {
@@ -99,15 +100,19 @@ Deno.serve(async (req) => {
     if (!Array.isArray(messages) || messages.length === 0) return json({ error: "bad_request" }, 400);
     if (messages.length > MAX_MESSAGES) return json({ error: "conversation_too_long" }, 400);
 
-    const safeMessages: { role: string; content: string }[] = [];
+    const SIGNING_SECRET = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    if (!SIGNING_SECRET) return json({ error: "AI is not configured." }, 500);
+    const incoming: IncomingTurn[] = [];
     for (const m of messages) {
       const r = (m as { role?: unknown })?.role;
       const c = (m as { content?: unknown })?.content;
       if (r !== "user" && r !== "assistant") return json({ error: "bad_request" }, 400);
       if (typeof c !== "string" || !c.trim()) return json({ error: "bad_request" }, 400);
       if (c.length > MAX_CHARS) return json({ error: "message_too_long" }, 400);
-      safeMessages.push({ role: r, content: c });
+      incoming.push({ role: r, content: c, sig: (m as { sig?: unknown })?.sig });
     }
+    // Assistant turns count only when this server signed them for this athlete and role.
+    const safeMessages = await trustedTurns(SIGNING_SECRET, user.id, role, incoming);
 
     const latest = safeMessages[safeMessages.length - 1];
     if (latest?.role !== 'user') return json({ error: 'latest_message_must_be_user' }, 400);
@@ -169,7 +174,8 @@ Deno.serve(async (req) => {
       (contextBlock ? "\n\n" + contextBlock : "");
 
     const useStream = streamRequested !== false;
-    const fallback = () => isLevel1 ? replyResponse(LEVEL1_FALLBACK_BG, 'self_harm', useStream) : null;
+    const respond = async (content: string, level: RiskLevel) => replyResponse(content, level, useStream, await signTurn(SIGNING_SECRET, user.id, role, content));
+    const fallback = () => isLevel1 ? respond(LEVEL1_FALLBACK_BG, 'self_harm') : null;
     const baseMessages = [{ role: "system", content: systemContent }, ...safeMessages, ...(note ? [{ role: 'system', content: note }] : [])];
     const isRisky = !!note;
     let lastReply: { risk_level: RiskLevel; reply: string } | null = null;
@@ -213,7 +219,7 @@ Deno.serve(async (req) => {
       await logRisk(map[modelLevel]);
     }
     const card: RiskLevel = modelLevel !== 'none' ? modelLevel : flags.latest && flags.latest !== 'possible_figurative' ? keywordCard : 'none';
-    return replyResponse(lastReply.reply, card, useStream);
+    return await respond(lastReply.reply, card);
   } catch (e) {
     console.error("skating-coach error:", e);
     return json({ error: "unexpected_error" }, 500);

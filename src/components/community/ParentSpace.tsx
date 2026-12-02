@@ -22,7 +22,15 @@ const STATUS: Record<string, { bg: string; en: string }> = {
 export const ParentSpace: React.FC = () => {
   const { language } = useLanguage();
   const bg = language === 'bg';
+  const { user } = useAuth();
   const [tab, setTab] = useState<'child' | 'forum' | 'articles'>('child');
+  // The parent space opens only after a skater's invitation has been confirmed.
+  const [linked, setLinked] = useState<boolean | null>(null);
+  useEffect(() => {
+    if (!user) return;
+    supabase.from('parent_links').select('id', { count: 'exact', head: true }).eq('parent_id', user.id).eq('status', 'confirmed')
+      .then(({ count }) => setLinked((count ?? 0) > 0));
+  }, [user]);
   const chip = (on: boolean) => cn('rink-chip flex shrink-0 items-center gap-2', on && 'rink-chip-on');
   return (
     <div className="space-y-6">
@@ -31,12 +39,19 @@ export const ParentSpace: React.FC = () => {
         <p className="app-page-subtitle">{bg ? 'Отделно пространство само за родители. Децата не го виждат.' : 'A separate space just for parents. Skaters cannot see it.'}</p>
       </header>
       <RulesCard bg={bg} space="parent" />
+      {linked === null ? <Loader2 className="mx-auto h-6 w-6 animate-spin text-muted-foreground" /> : !linked ? (
+        <div className="rink-card space-y-2 px-6 py-8 text-center">
+          <p className="text-[17px] font-bold text-foreground">{bg ? 'Чакаме покана от детето ти' : 'Waiting for your skater\'s invite'}</p>
+          <p className="text-[15px] text-muted-foreground">{bg ? 'Пространството за родители се отваря, след като детето ти те покани от своя профил и потвърдиш поканата от имейла.' : 'The parent space opens once your skater invites you from their profile and you confirm the invite from the email.'}</p>
+        </div>
+      ) : <>
       <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
         <button type="button" aria-pressed={tab === 'child'} onClick={() => setTab('child')} className={chip(tab === 'child')}><Heart className="h-4 w-4" />{bg ? 'Моето дете' : 'My skater'}</button>
         <button type="button" aria-pressed={tab === 'forum'} onClick={() => setTab('forum')} className={chip(tab === 'forum')}><MessagesSquare className="h-4 w-4" />{bg ? 'Теми' : 'Topics'}</button>
         <button type="button" aria-pressed={tab === 'articles'} onClick={() => setTab('articles')} className={chip(tab === 'articles')}><BookOpen className="h-4 w-4" />{bg ? 'Статии' : 'Articles'}</button>
       </div>
       {tab === 'child' ? <ChildView bg={bg} /> : tab === 'forum' ? <Forum bg={bg} /> : <Articles bg={bg} />}
+      </>}
     </div>
   );
 };

@@ -211,7 +211,7 @@ const SkaterSpace: React.FC<{ bg: boolean; member: Member; onOpenSupport: () => 
   };
   const report = async (target: { post_id?: string; comment_id?: string }) => {
     const { error } = await supabase.from('community_reports').insert({ reporter_id: member.user_id, ...target });
-    toast({ title: error?.code === '23505' ? (bg ? 'Вече си сигнализирал това.' : 'You already reported this.') : error ? (bg ? 'Не успяхме да изпратим сигнала.' : 'Could not send the report.') : (bg ? 'Благодарим. Модератор ще погледне.' : 'Thanks. A moderator will take a look.') });
+    toast({ title: error?.code === '23505' ? (bg ? 'Вече си сигнализирал това.' : 'You already reported this.') : error?.message?.includes('report_rate_limit') ? (bg ? 'Стигна лимита за сигнали днес. Опитай утре.' : 'You reached today\'s report limit. Try tomorrow.') : error ? (bg ? 'Не успяхме да изпратим сигнала.' : 'Could not send the report.') : (bg ? 'Благодарим. Модератор ще погледне.' : 'Thanks. A moderator will take a look.') });
     loadFeed();
   };
   const joinChallenge = async (c: Challenge) => {
