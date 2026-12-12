@@ -14,6 +14,8 @@ describe('community access rules', () => {
   it('a skater who is not approved by a moderator waits, whatever age they typed', () => {
     expect(skaterGate({ role: 'skater', age: 16, approved_at: null }, false)).toBe('pending');
     expect(skaterGate({ role: 'skater', age: 12, approved_at: null }, true)).toBe('pending');
+    // Approval comes before the parent invite, because only approved skaters may send one.
+    expect(skaterGate({ role: 'skater', age: 12, approved_at: null }, false)).toBe('pending');
   });
   it('an approved skater gets in, and under 14 still needs a parent first', () => {
     expect(skaterGate({ role: 'skater', age: 16, approved_at: '2026-12-12T00:00:00Z' }, false)).toBe('open');

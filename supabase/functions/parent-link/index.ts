@@ -20,13 +20,14 @@ Deno.serve(async (req) => {
   if (!user) return json({ error: 'auth' }, 401);
   let body: Record<string, unknown>;
   try { body = await req.json(); } catch { return json({ error: 'invalid' }, 400); }
-  const { data: me } = await admin.from('community_members').select('role,age,nickname,is_blocked,rules_accepted_at').eq('user_id', user.id).maybeSingle();
+  const { data: me } = await admin.from('community_members').select('role,age,nickname,is_blocked,rules_accepted_at,approved_at').eq('user_id', user.id).maybeSingle();
 
   if (body.action === 'request') {
     const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
     const locale = body.locale === 'en' ? 'en' : 'bg';
     if (!EMAIL.test(email) || email.length > 255) return json({ error: 'invalid_email' }, 400);
-    if (!me || me.role !== 'skater' || me.is_blocked || !me.rules_accepted_at) return json({ error: 'not_allowed' }, 403);
+    // Only skaters a moderator has approved may send mail in the app's name.
+    if (!me || me.role !== 'skater' || me.is_blocked || !me.rules_accepted_at || !me.approved_at) return json({ error: 'not_allowed' }, 403);
     if (email === (user.email ?? '').toLowerCase()) return json({ error: 'own_email' }, 400);
     const since = new Date(Date.now() - 86400000).toISOString();
     const { count } = await admin.from('parent_links').select('id', { count: 'exact', head: true }).eq('skater_id', user.id).gte('created_at', since);
