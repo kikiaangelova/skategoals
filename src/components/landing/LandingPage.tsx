@@ -183,11 +183,11 @@ export const LandingPage: React.FC<LandingPageProps> = () => {
           <h2 className="mb-8 text-2xl font-bold text-foreground md:text-3xl">{language === 'bg' ? 'За родители и треньори' : 'For parents and coaches'}</h2>
           <dl className="border-t border-border">
             {(language === 'bg' ? [
-              ['Какво виждат родителите', 'Нищо, ако състезателят не реши да сподели.'],
-              ['За кого е', 'За кънкьори над 14 години, които се състезават или тепърва влизат в състезанията.'],
+              ['Какво виждат родителите', 'Само това, което фигуристът сам избере да сподели.'],
+              ['За кого е', 'За фигуристи на 14 и повече години, които се състезават или тепърва започват.'],
               ['А треньорът', 'SkateGoals никога не замества треньора. Помага на състезателя да идва на леда с по-ясни въпроси.'],
             ] : [
-              ['What parents see', 'Nothing, unless the skater chooses to share.'],
+              ['What parents see', 'Only what the skater chooses to share.'],
               ['Who it is for', 'Skaters aged 14 and older who compete or are moving into competition.'],
               ['What about the coach', 'SkateGoals never replaces the coach. It helps the skater come to practice with clearer questions.'],
             ]).map(([title, text]) => <div key={title} className="grid gap-3 border-b border-border py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-8"><dt className="text-base font-semibold text-foreground">{title}</dt><dd className="text-base leading-relaxed text-muted-foreground">{text}</dd></div>)}

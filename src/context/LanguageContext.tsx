@@ -140,10 +140,10 @@ export const dict: Dict = {
   'land.why.title': { en: 'Head, body and ice. In one place.', bg: 'Глава, тяло и лед. На едно място.' },
   'land.inside.kicker': { en: 'Inside SkateGoals', bg: 'Вътре в SkateGoals' },
   'land.inside.title': { en: 'Not another tracker.', bg: 'Повече от дневник на тренировките.' },
-  'land.inside.titleAccent': { en: 'A training log with a sport psychologist in it.', bg: 'Място, в което спортната психология е част от подготовката.' },
+  'land.inside.titleAccent': { en: 'A training log with sport psychology built in.', bg: 'Място, в което спортната психология е част от подготовката.' },
   'land.inside.sub': {
-    en: 'Goals, session notes, jumps, mood. And your AI Coach asking what a good psychologist would ask.',
-    bg: 'Цели, тренировки, скокове и настроение. Плюс въпросите, които един добър спортен психолог би ти задал.',
+    en: 'Goals, session notes, jumps, mood. Plus AI tools informed by sport psychology that ask useful questions.',
+    bg: 'Цели, тренировки, скокове и настроение. Плюс AI инструменти с насоки от спортната психология, които задават полезни въпроси.',
   },
   'land.note.label': { en: "Tonight's note", bg: 'Бележка за вечерта' },
   'land.note.text': {
@@ -152,7 +152,7 @@ export const dict: Dict = {
   },
   'land.community.kicker': { en: 'Skaters get skaters', bg: 'Фигуристите се разбират' },
   'land.community.title': { en: "The pressure isn't yours alone.", bg: 'Напрежението не е само твое.' },
-  'land.community.titleAccent': { en: 'Neither is the progress.', bg: 'Прогресът също.' },
+  'land.community.titleAccent': { en: 'Neither is the progress.', bg: 'Напредъкът също.' },
   'land.community.sub': {
     en: 'Real skaters, real seasons. The shaky warm-ups and the nights it finally clicks.',
     bg: 'Истински фигуристи, истински сезони. Треперещите загрявки и вечерите, в които най-накрая се получава.',
@@ -166,7 +166,7 @@ export const dict: Dict = {
   'feature.reflect.title': { en: 'Reflection', bg: 'Равносметка' },
   'feature.reflect.text': { en: 'Name the fear, the frustration and the small win. Entries are private by default.', bg: 'Назови страха, напрежението и малката победа. Записките са лични по подразбиране.' },
   'feature.coach.title': { en: 'your AI Coach', bg: 'AI подкрепа' },
-  'feature.coach.text': { en: 'An AI sport psychologist that reads your entries and asks the right question back.', bg: 'Спортен психолог с AI, който прочита записките ти и задава точния въпрос.' },
+  'feature.coach.text': { en: 'AI tools informed by sport psychology that read your entries and ask a useful question back. Not a substitute for professional care or your coach.', bg: 'AI инструменти с насоки от спортната психология, които четат записките ти и задават полезен въпрос. Не заместват специалист или треньора ти.' },
 
 
 
@@ -342,15 +342,15 @@ export const dict: Dict = {
   'about.title': { en: 'Written from experience. Built by a skater and her mom.', bg: 'Написано от личен опит. Направено от фигуристка и майка ѝ.' },
   'about.subtitle': { en: 'We made it because we missed a place to write down the real stuff after practice. No pressure, just for us.', bg: 'Създадохме го, защото ни липсваше място, където да записваме истинските неща след тренировка. Без напрежение, само за нас.' },
   'about.story.title': { en: 'Our Story', bg: 'Историята накратко' },
-  'about.story.lead': { en: 'It started simply: a 14-year-old skater wanted somewhere to write down how practice went. The jumps that worked, the ones that did not, and everything she was carrying off the ice. Her mom, a sport psychologist, helped turn it into an app. No big words, just the thing we were missing.', bg: 'Започна просто: 14-годишна фигуристка искаше къде да записва как е минала тренировката. Кои скокове стават, кои не, и всичко, което носи извън леда. Мама ѝ, спортен психолог, помогна да стане приложение. Без големи думи. Просто това, което ни липсваше.' },
+  'about.story.lead': { en: 'It started simply: a 14-year-old skater wanted somewhere to write down how practice went. The jumps that worked, the ones that did not, and everything she was carrying off the ice. Her mom, a trainer and mentor, helped turn it into an app. No big words, just the thing we were missing.', bg: 'Започна просто: 14-годишна фигуристка искаше къде да записва как е минала тренировката. Кои скокове стават, кои не, и всичко, което носи извън леда. Майка ѝ, обучител и ментор, помогна да стане приложение. Без големи думи. Просто това, което ни липсваше.' },
   'about.story.b1': { en: 'Write it down after practice', bg: 'Запис след всяка тренировка' },
-  'about.story.b2': { en: 'See what changes over a season', bg: 'Ясен поглед върху прогреса' },
+  'about.story.b2': { en: 'See what changes over a season', bg: 'Ясен поглед върху напредъка' },
   'about.story.b3': { en: 'Be steadier at competitions', bg: 'По-спокойна глава на състезания' },
   'about.mission.title': { en: 'Our Mission', bg: 'Защо го правим' },
   'about.mission.b1': { en: 'Help skaters train with intention', bg: 'За да тренираш с яснота' },
   'about.mission.b2': { en: 'Reflect with honesty', bg: 'За да си честен(на) пред себе си' },
   'about.mission.b3': { en: 'Grow with confidence', bg: 'За да растеш с увереност' },
-  'about.mission.b4': { en: 'Make mental prep as valued as ice time', bg: 'За да броим главата толкова, колкото и леда' },
+  'about.mission.b4': { en: 'Make mental prep as valued as ice time', bg: 'За да е психическата подготовка толкова важна, колкото часовете на леда' },
   'about.who.title': { en: "Who It's For", bg: 'За кого е' },
   'about.who.b1': { en: 'Beginners learning their first waltz jump', bg: 'Начинаещи с първите си елементи' },
   'about.who.b2': { en: 'Competitive skaters training for nationals', bg: 'Състезатели. От клуб до държавно' },
@@ -373,7 +373,7 @@ export const dict: Dict = {
   'how.step4.title': { en: 'Prepare and reset', bg: 'Подготви се и презареди' },
   'how.step4.desc': { en: 'Competition prep before a start, and short practical exercises for nerves, focus and getting back after a bad session.', bg: 'Подготовка преди старт и кратки практични упражнения за напрежение, фокус и връщане след слаба тренировка.' },
   'how.step5.title': { en: 'Review and adjust the goal', bg: 'Прегледай и коригирай целта' },
-  'how.step5.desc': { en: 'Progress shows what your sessions and reviews actually add up to, so the season goal stays realistic.', bg: 'Прогресът показва до какво водят тренировките и прегледите ти, за да остане целта за сезона реалистична.' },
+  'how.step5.desc': { en: 'Progress shows what your sessions and reviews actually add up to, so the season goal stays realistic.', bg: '„Напредък“ показва до какво водят тренировките и прегледите ти, за да остане целта за сезона реалистична.' },
   'how.cta.title': { en: 'Ready to start?', bg: 'Искаш ли да започнем?' },
   'how.cta.subtitle': { en: 'Create your free account and start journaling after your next session.', bg: 'Направи си безплатен профил и започни да записваш още след следващата тренировка.' },
   'how.cta.button': { en: 'Create Your Free Account', bg: 'Направи безплатен профил' },
@@ -593,7 +593,7 @@ export const dict: Dict = {
   'dash.tab.train': { en: 'Train', bg: 'Тренировка' },
   'dash.tab.mind': { en: 'Mind', bg: 'Психика' },
   'dash.tab.goals': { en: 'Goals', bg: 'Цели' },
-  'dash.tab.progress': { en: 'Progress', bg: 'Прогрес' },
+  'dash.tab.progress': { en: 'Progress', bg: 'Напредък' },
 
   // ───── Bottom navigation (mobile shell) ─────
   'bottomNav.home': { en: 'Home', bg: 'Начало' },
@@ -641,7 +641,7 @@ export const dict: Dict = {
   'dash.jumpTracker.subtitle': { en: 'Log them. See the pattern.', bg: 'Записвай ги. Виж модела.' },
   'dash.dailyJournal.title': { en: 'Daily journal', bg: 'Дневник' },
   'dash.dailyJournal.subtitle': { en: 'Today, in your own words.', bg: 'Днес. Със собствените ти думи.' },
-  'dash.progress.title': { en: 'Progress', bg: 'Прогрес' },
+  'dash.progress.title': { en: 'Progress', bg: 'Напредък' },
   'dash.progress.subtitle': { en: 'See how far you’ve come.', bg: 'Виж изминатия път.' },
   'dash.journey.title': { en: 'Your progress', bg: 'Твоят път' },
   'dash.journey.subtitle': { en: 'The bigger picture.', bg: 'По-голямата картина.' },
@@ -684,7 +684,7 @@ export const dict: Dict = {
   'onb.details.note': { en: 'Optional. Stored privately.', bg: 'По желание. Пази се лично.' },
   'onb.details.cta.start': { en: 'Let’s go', bg: 'Тръгваме' },
   'onb.details.cta.starting': { en: 'Setting up…', bg: 'Подготвяме…' },
-  'onb.details.footer': { en: 'Progress, not perfection.', bg: 'Прогрес, не съвършенство.' },
+  'onb.details.footer': { en: 'Progress, not perfection.', bg: 'Напредък, не съвършенство.' },
 
   'onb.toast.welcome.title': { en: 'Welcome to SkateGoals 💙', bg: 'Здравей в SkateGoals 💙' },
   'onb.toast.welcome.desc': { en: 'Your story starts here. One session at a time.', bg: 'Историята ти започва тук. Тренировка по тренировка.' },
@@ -948,7 +948,7 @@ export const dict: Dict = {
   'streak.pause.title': { en: 'A gentle pause', bg: 'Мека пауза' },
   'streak.pause.intro': {
     en: 'Rest, recovery, exams, travel. Life happens. Pausing isn’t failing. Your progress stays safe.',
-    bg: 'Почивка, възстановяване, изпити, пътуване. Животът се случва. Паузата не е провал. Прогресът ти остава.',
+    bg: 'Почивка, възстановяване, изпити, пътуване. Животът се случва. Паузата не е провал. Напредъкът ти остава.',
   },
   'streak.pause.reasonLabel': { en: 'What’s happening?', bg: 'Какво се случва?' },
   'streak.pause.durationLabel': { en: 'For how long?', bg: 'За колко време?' },
@@ -1076,7 +1076,7 @@ export const dict: Dict = {
   'goalsX.create':          { en: 'Create Goal',                            bg: 'Запази целта' },
   'goalsX.empty.title':     { en: 'No goals yet',                           bg: 'Още нямаш цели' },
   'goalsX.empty.body':      { en: 'Create your first goal to start tracking progress', bg: 'Сложи си първата цел и започни да я следваш' },
-  'goalsX.progress':        { en: 'Progress',                               bg: 'Прогрес' },
+  'goalsX.progress':        { en: 'Progress',                               bg: 'Напредък' },
   'goalsX.target':          { en: 'Target',                                 bg: 'Срок' },
 
   // ───── Journey view ─────

@@ -24,7 +24,7 @@ export function ComebackCheckin() {
       <div className="space-y-2"><Label htmlFor="comeback-train">{bg ? 'Какво мога да тренирам тази седмица' : 'What I can still train this week'}</Label><Input id="comeback-train" value={canTrain} onChange={e => setCanTrain(e.target.value)} required maxLength={500} className="h-11" /><p className="text-xs text-muted-foreground">{bg ? 'Например: визуализация, правилник и хореография, работа на сухо, разрешена от лекаря или физиотерапевта.' : 'For example: visualization, rules and choreography, off-ice work allowed by my doctor or physio.'}</p></div>
       <div className="space-y-2"><Label htmlFor="comeback-forward">{bg ? 'Какво очаквам с нетърпение' : 'What I am looking forward to'}</Label><Input id="comeback-forward" value={lookingForward} onChange={e => setLookingForward(e.target.value)} required maxLength={500} className="h-11" /></div>
       <Button disabled={save.isPending} className="min-h-11">{save.isPending ? (bg ? 'Записва се…' : 'Saving…') : (bg ? 'Запази равносметката' : 'Save check-in')}</Button>
-      {saved && <p role="status" className="text-sm">{bg ? 'Запазено лично. Виж в „Прогрес“.' : 'Saved privately. View it in Progress.'}</p>}
+      {saved && <p role="status" className="text-sm">{bg ? 'Запазено лично. Виж в „Напредък“.' : 'Saved privately. View it in Progress.'}</p>}
       {save.isError && <p role="alert" className="text-sm text-destructive">{bg ? 'Не се записа. Записката остава тук. Опитай пак.' : 'Not saved. Your draft is still here. Try again.'}</p>}
     </form>
   </section>;

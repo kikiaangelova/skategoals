@@ -10,9 +10,9 @@ export const PHASE3_DICT: Record<string, { en: string; bg: string }> = {
   },
   'fb.form.title': { en: 'Send feedback', bg: 'Изпрати обратна връзка' },
   'fb.name': { en: 'Name', bg: 'Име' },
-  'fb.namePh': { en: 'How we should call you', bg: 'Как да се обръщаме към теб' },
-  'fb.category': { en: 'Category (optional)', bg: 'Категория (по избор)' },
-  'fb.categoryPh': { en: 'Advanced Novice, Junior, Senior, Other', bg: 'Advanced Novice, Junior, Senior, Друго' },
+  'fb.namePh': { en: 'What should we call you?', bg: 'Как да се обръщаме към теб?' },
+  'fb.category': { en: 'Category (optional)', bg: 'Категория (по желание)' },
+  'fb.categoryPh': { en: 'Advanced Novice, Junior, Senior, Other', bg: 'Напреднали деца, девойки и юноши, жени и мъже, друго' },
   'fb.message': { en: 'Your feedback', bg: 'Твоята обратна връзка' },
   'fb.messagePh': {
     en: 'What would make SkateGoals more useful after training?',
@@ -23,7 +23,7 @@ export const PHASE3_DICT: Record<string, { en: string; bg: string }> = {
   'fb.thanks': { en: 'Thanks. We read every message.', bg: 'Благодарим. Четем всяко съобщение.' },
   'fb.thanksSub': {
     en: 'Your feedback is stored privately for the SkateGoals team.',
-    bg: 'Обратната връзка се пази лично за екипа на SkateGoals.',
+    bg: 'Обратната връзка я вижда само екипът на SkateGoals.',
   },
   'fb.another': { en: 'Send another', bg: 'Изпрати друго' },
   'fb.signin': { en: 'Sign in to send feedback', bg: 'Влез в профила си, за да изпратиш обратна връзка' },
@@ -37,7 +37,7 @@ export const PHASE3_DICT: Record<string, { en: string; bg: string }> = {
   // ── Contact adjustments ──
   'contact.form.mode': {
     en: 'Signed-in athletes can send feedback straight to the team.',
-    bg: 'Влезли състезатели могат да пишат директно на екипа.',
+    bg: 'След вход в профила можеш да пишеш директно на екипа.',
   },
   'contact.channel.title': { en: 'How to reach us', bg: 'Как да се свържеш с нас' },
   'contact.channel.desc': {

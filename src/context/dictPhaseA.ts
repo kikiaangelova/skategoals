@@ -118,7 +118,7 @@ export const PHASEA_DICT: Record<string, { en: string; bg: string }> = {
   // ── Section labels for reused surfaces ──
   'a.goals.title': { en: 'Goals', bg: 'Цели' },
   'a.goals.sub': { en: 'Season goal → this week → next action.', bg: 'Цел за сезона → фокус за седмицата → следваща стъпка.' },
-  'a.prog.title': { en: 'Progress', bg: 'Прогрес' },
+  'a.prog.title': { en: 'Progress', bg: 'Напредък' },
   'a.prog.sub': { en: 'What your training and reviews show over time.', bg: 'Как се променят тренировките ти с времето.' },
   'a.more.label': { en: 'Tools', bg: 'Инструменти' },
   'a.more.hint': { en: 'Timer, jumps, calendar', bg: 'Таймер, скокове и календар' },

@@ -22,7 +22,7 @@ const Features: React.FC = () => {
   const parts = [
     { key: 'training', items: language === 'bg' ? ['Запис на тренировки на лед и на сухо.', 'Проследяване на елементи и скокове.', 'Таймер за тренировката.'] : ['On-ice and off-ice training log.', 'Element and jump tracking.', 'Session timer.'] },
     { key: 'goals', items: language === 'bg' ? ['Цели за сезона.', 'Седмични цели с конкретни следващи стъпки.'] : ['Season goals.', 'Weekly goals with concrete next steps.'] },
-    { key: 'mind', items: language === 'bg' ? ['Запис на настроението, нервите и фокуса.', 'Дишане в спокойно темпо.', 'Визуализация на програмата.'] : ['Mind check for mood, nerves and focus.', 'Paced breathing.', 'Program visualization.'] },
+    { key: 'mind', items: language === 'bg' ? ['Запис на настроението, напрежението и фокуса.', 'Дишане в спокойно темпо.', 'Визуализация на програмата.'] : ['Mind check for mood, nerves and focus.', 'Paced breathing.', 'Program visualization.'] },
     { key: 'comp', items: language === 'bg' ? ['Рутина за подготовка преди старт.', 'Равносметка след състезанието.'] : ['Competition preparation routine.', 'Post-event reflection.'] },
     { key: 'progress', items: language === 'bg' ? ['Седмичен преглед на тренировките и следващия фокус.', 'Преглед на записаните тренировки, цели и елементи.'] : ['Weekly review of training and next focus.', 'Progress view of logged sessions, goals and elements.'] },
   ];

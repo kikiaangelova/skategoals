@@ -30,7 +30,7 @@ const FEATURES = (bg: boolean) => [
   },
   {
     icon: TrendingUp,
-    title: bg ? 'Прогрес' : 'Progress',
+    title: bg ? 'Напредък' : 'Progress',
     description: bg
       ? 'Прости графики за настроение, енергия и тренировки във времето.'
       : 'Simple charts for mood, energy, and training over time.',

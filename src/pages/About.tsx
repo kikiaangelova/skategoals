@@ -20,7 +20,7 @@ const About: React.FC = () => {
   const copy = bg
     ? {
         eyebrow: 'За SkateGoals',
-        title: 'Построено от една реална нужда край пързалката.',
+        title: 'Родено от истинска нужда край пързалката.',
         intro:
           'SkateGoals не започна като стартъп идея. Започна между една млада фигуристка и нейната майка, от нуждата да събират на едно място треньорската обратна връзка, тренировките, мислите след леда и целите напред.',
         whyEyebrow: 'Началото',
@@ -32,17 +32,17 @@ const About: React.FC = () => {
         principlesEyebrow: 'Принципи',
         principlesTitle: 'Как строим продукта.',
         principles: [
-          { h: 'Спортистът е собственик на данните', p: 'Без табла за родители и треньори. Ти решаваш какво излиза навън.' },
+          { h: 'Записките са твои', p: 'Записките и равносметките ти са лични по подразбиране. Ти решаваш какво да споделиш.' },
           { h: 'Инструмент, не дневниче', p: 'Кратко, ясно, използваемо между два прогона на пързалката.' },
-          { h: 'Психиката е част от подготовката', p: 'Увереността, фокусът и нервите се тренират. Без псевдонаука и празни мотивационни фрази.' },
+          { h: 'Психиката е част от подготовката', p: 'Увереността, фокусът и справянето с напрежението се тренират. Без псевдонаука и празни мотивационни фрази.' },
           { h: 'Честни граници', p: 'AI подкрепата е AI. Не е психолог, лекар или твоят треньор. Казваме го ясно.' },
-          { h: 'Без класации', p: 'Няма лента с публикации, точки и сравнение с други хора. Сравняваш се със себе си отпреди месец.' },
-          { h: 'Два езика, написани отделно', p: 'Английски и български, писани нативно, не преведени машинно.' },
+          { h: 'Без класации', p: 'Няма точки и няма класиране спрямо други. Сравняваш се със себе си отпреди месец.' },
+          { h: 'Два езика, написани отделно', p: 'Английски и български, всеки написан така, както се говори.' },
         ],
         forEyebrow: 'За кого е',
         forTitle: 'Фигуристи на 14 и повече години, които влизат в сериозния спорт.',
         forBody:
-          'Ако тренираш редовно, състезаваш се и искаш да разбираш собствения си прогрес, това е за теб. SkateGoals е за кънкьори на 14 и повече години.',
+          'Ако тренираш редовно, състезаваш се и искаш да виждаш собствения си напредък, това е за теб. SkateGoals е за фигуристи на 14 и повече години.',
         pilotEyebrow: 'Пилотна фаза',
         pilotBody:
           'SkateGoals се подготвя за пилотно тестване със състезаващи се фигуристи. Обратната връзка ще определя какво следва.',
@@ -62,12 +62,12 @@ const About: React.FC = () => {
         principlesEyebrow: 'Principles',
         principlesTitle: 'How we build it.',
         principles: [
-          { h: 'The athlete owns the data', p: 'No parent or coach dashboards. You decide what leaves the app.' },
+          { h: 'Your entries are yours', p: 'Training notes and reflections are private by default. You decide what to share.' },
           { h: 'A tool, not a diary', p: 'Short, clear, usable between two run-throughs at the rink.' },
           { h: 'Mental work is training', p: 'Confidence, focus and nerves are trainable. No pseudo-science or empty motivation.' },
           { h: 'Honest limits', p: 'AI support is AI. It is not a psychologist, doctor or your coach. We say so clearly.' },
-          { h: 'No leaderboards', p: 'No feed, no points, no comparing yourself to strangers. You compare to you, a month ago.' },
-          { h: 'Two languages, written separately', p: 'English and Bulgarian written natively, not machine-translated.' },
+          { h: 'No leaderboards', p: 'No points and no ranking against other skaters. You compare to you, a month ago.' },
+          { h: 'Two languages, written separately', p: 'English and Bulgarian, each written the way it is actually spoken.' },
         ],
         forEyebrow: 'Who it’s for',
         forTitle: 'Skaters aged 14 and older moving into serious competition.',
@@ -120,7 +120,7 @@ const About: React.FC = () => {
             <h2 className="text-2xl md:text-3xl font-bold mb-6">{bg ? 'Кой стои зад SkateGoals' : 'Who builds SkateGoals'}</h2>
             <div className="flex flex-col gap-6 sm:flex-row">
               <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full border border-border bg-muted text-xl font-semibold" aria-hidden>KA</div>
-              <p className="text-base text-foreground/80 leading-relaxed">{bg ? 'Направено на пързалката, не в офис. Кирилка Ангелова: треньор, ментор от 2010 г., спортен психолог и майка на състезателка. SkateGoals е това, което ни трябваше след тренировка и не намерихме.' : "Made at the rink, not in an office. Kirilka Angelova: trainer, mentor since 2010, sport psychologist and a skater's mom. SkateGoals is what we needed after practice and could not find."}</p>
+              <p className="text-base text-foreground/80 leading-relaxed">{bg ? 'Направено на пързалката, не в офис. Кирилка Ангелова: обучител, ментор на млади хора от 2010 г. и майка на състезателка. SkateGoals е това, което ни трябваше след тренировка и не намерихме.' : "Made at the rink, not in an office. Kirilka Angelova: trainer, mentor to young people since 2010 and a skater's mom. SkateGoals is what we needed after practice and could not find."}</p>
             </div>
           </div>
         </section>

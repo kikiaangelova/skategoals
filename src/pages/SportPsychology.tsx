@@ -20,7 +20,7 @@ const SportPsychology: React.FC = () => {
     { icon: Brain, en: ['Before you skate', 'Choose a focus and a short routine before stepping onto the ice.'], bg: ['Преди да излезеш на леда', 'Избери фокус и кратка рутина, преди да стъпиш на леда.'] },
     { icon: Eye, en: ['Rehearse the program', 'Mentally rehearse the program and the moments you want to focus on.'], bg: ['Преговор на програмата', 'Мислено премини през програмата и моментите, върху които искаш да се съсредоточиш.'] },
     { icon: Shield, en: ['Confidence after a fall', 'Reflect on the fall and choose what to focus on next.'], bg: ['Увереност след падане', 'Осмисли падането и избери върху какво да насочиш вниманието си след него.'] },
-    { icon: Flame, en: ['Competition nerves', 'Notice the nerves and prepare a routine for the minutes before your start.'], bg: ['Нерви преди състезание', 'Разпознай напрежението и подготви рутина за минутите преди старта.'] },
+    { icon: Flame, en: ['Competition nerves', 'Notice the nerves and prepare a routine for the minutes before your start.'], bg: ['Напрежение преди състезание', 'Разпознай напрежението и подготви рутина за минутите преди старта.'] },
     { icon: Heart, en: ['After a hard session', 'Name what was difficult and what you want to carry into the next practice.'], bg: ['След тежка тренировка', 'Назови кое беше трудно и какво искаш да вземеш със себе си за следващата тренировка.'] },
     { icon: Zap, en: ['Focus through a program', 'Choose attention cues and a way to refocus after a mistake.'], bg: ['Фокус през цялата програма', 'Избери опорни моменти за вниманието и начин да върнеш фокуса след грешка.'] },
   ];
@@ -46,7 +46,7 @@ const SportPsychology: React.FC = () => {
           <div className="max-w-3xl mx-auto text-center">
             <p className="text-xs font-semibold tracking-[0.2em] uppercase text-primary mb-3">{t('psy.eyebrow')}</p>
             <h1 className="text-2xl md:text-4xl lg:text-5xl font-bold tracking-tight text-foreground font-serif mb-4">
-              {language === 'bg' ? 'Нервите са нормални. Това, което правиш с тях, се тренира.' : 'Nerves are normal. You can train what you do with them.'}
+              {language === 'bg' ? 'Напрежението е нормално. Това как се справяш с него се тренира.' : 'Nerves are normal. You can train what you do with them.'}
             </h1>
             <p className="text-sm md:text-lg text-muted-foreground leading-relaxed max-w-xl mx-auto">
               {language === 'bg' ? 'Кратки и практични инструменти преди тренировка, преди старт и след тежък ден.' : 'Short, practical tools for before practice, before a start and after a hard day.'}
@@ -89,8 +89,8 @@ const SportPsychology: React.FC = () => {
           <div className="max-w-5xl mx-auto grid gap-10 md:grid-cols-2">
             <div className="space-y-4">
               <h2 className="text-2xl font-bold">{language === 'bg' ? 'Връщане след травма' : 'Coming back from injury'}</h2>
-              <p className="text-base leading-relaxed text-muted-foreground">{language === 'bg' ? 'Травмата отнема леда за известно време, но не и кънкьора. Следи как е главата ти, тренирай това, което можеш, и се върни подготвен/а.' : 'An injury takes the ice away for a while, not the skater. Track how your head is doing, keep training what you can, and walk back in ready.'}</p>
-              <ul className="divide-y divide-border">{(language === 'bg' ? ['Седмична равносметка', 'Разговор за връщането след травма', 'Личен преглед в „Прогрес“'] : ['Weekly comeback check-in', 'Injury conversation starters', 'Private trend in Progress']).map(item => <li key={item} className="py-3 text-sm">{item}</li>)}</ul>
+              <p className="text-base leading-relaxed text-muted-foreground">{language === 'bg' ? 'Травмата може да те извади от леда за известно време. Тук можеш да следиш как се чувстваш и да се подготвиш психически за връщането. Кога и как да тренираш отново решават лекарят, физиотерапевтът и треньорът ти.' : 'An injury can keep you off the ice for a while. Here you can keep track of how you feel and get mentally ready for your return. When and how you train again is decided by your doctor, physio and coach.'}</p>
+              <ul className="divide-y divide-border">{(language === 'bg' ? ['Седмична равносметка', 'Разговор за връщането след травма', 'Личен преглед в „Напредък“'] : ['Weekly comeback check-in', 'Injury conversation starters', 'Private trend in Progress']).map(item => <li key={item} className="py-3 text-sm">{item}</li>)}</ul>
               <p className="text-sm text-muted-foreground">{injuryNote[language]}</p>
             </div>
             <div className="space-y-4">

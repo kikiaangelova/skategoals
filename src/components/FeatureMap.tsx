@@ -39,7 +39,7 @@ export const FeatureMap: React.FC<Props> = ({ onOpen }) => {
     { icon: Timer, label: L('Session timer', 'Таймер'), hint: L('Time your ice time', 'Засичай времето на леда'), dest: { tab: 'train', sub: 'timer' }, tone: 'text-mint-foreground bg-mint/30' },
     { icon: CalendarCheck, label: L('Weekly goals', 'Седмични цели'), hint: L('Hours, sessions, jumps', 'Часове, тренировки, скокове'), dest: { tab: 'goals', sub: 'weekly' }, tone: 'text-lavender-foreground bg-lavender/30' },
     { icon: Target, label: L('Season plan', 'План за сезона'), hint: L('Bigger goals, step by step', 'Големите цели, стъпка по стъпка'), dest: { tab: 'goals', sub: 'plan' }, tone: 'text-lavender-foreground bg-lavender/30' },
-    { icon: TrendingUp, label: L('Progress', 'Прогрес'), hint: L('Patterns and consistency', 'Модели и постоянство'), dest: { tab: 'progress', sub: 'progress' }, tone: 'text-sky-foreground bg-sky/30' },
+    { icon: TrendingUp, label: L('Progress', 'Напредък'), hint: L('Patterns and consistency', 'Модели и постоянство'), dest: { tab: 'progress', sub: 'progress' }, tone: 'text-sky-foreground bg-sky/30' },
     { icon: Compass, label: L('Your timeline', 'Целият път'), hint: L('Everything you logged', 'Всичко, което си записал(а)'), dest: { tab: 'progress', sub: 'journey' }, tone: 'text-sky-foreground bg-sky/30' },
     { icon: BookHeart, label: L('Quotes', 'Цитати'), hint: L('Something to hold on to', 'Нещо, за което да се хванеш'), dest: { tab: 'mind', sub: 'inspire' }, tone: 'text-peach-foreground bg-peach/40' },
   ];

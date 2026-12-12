@@ -8,7 +8,7 @@ export const PHASE1_DICT: Record<string, Phase1Entry> = {
   'nav5.training': { en: 'Training', bg: 'Тренировки' },
   'nav5.goals':    { en: 'Goals',    bg: 'Цели' },
   'nav5.mind':     { en: 'Mind',     bg: 'Психика' },
-  'nav5.progress': { en: 'Progress', bg: 'Прогрес' },
+  'nav5.progress': { en: 'Progress', bg: 'Напредък' },
   'nav5.community': { en: 'Community', bg: 'Общност' },
 
   // ── Today / performance center ──
@@ -40,7 +40,7 @@ export const PHASE1_DICT: Record<string, Phase1Entry> = {
   },
   'ai.coach.placeholder': { en: 'What are you working on?', bg: 'По какво работиш?' },
   'ai.coach.s1': { en: 'Help me define one focus for this week', bg: 'Помогни ми да определя един фокус за тази седмица' },
-  'ai.coach.s2': { en: 'My training feels unfocused lately', bg: 'Тренировките ми са разфокусирани напоследък' },
+  'ai.coach.s2': { en: 'My training feels unfocused lately', bg: 'Напоследък ми е трудно да се концентрирам на тренировка' },
   'ai.coach.s3': { en: 'Help me organize priorities around my coach’s competition plan', bg: 'Скоро имам старт. Помогни ми да реша кое е най-важно' },
   'ai.coach.s4': { en: 'Review what I followed through on this week', bg: 'Нека прегледаме какво изпълних тази седмица' },
 
@@ -48,7 +48,7 @@ export const PHASE1_DICT: Record<string, Phase1Entry> = {
   'ai.psych.tag':  { en: 'Pressure · confidence · focus', bg: 'Напрежение · увереност · фокус' },
   'ai.psych.desc': {
     en: 'Reflect on pressure, attention, confidence, and resets after difficult sessions.',
-    bg: 'Когато те е напрегнато, губиш фокус или искаш да се отърсиш от трудна тренировка.',
+    bg: 'Когато усещаш напрежение, губиш фокус или искаш да се отърсиш от трудна тренировка.',
   },
   'ai.psych.open': { en: 'Start a conversation', bg: 'Започни разговор' },
   'ai.psych.greeting': {

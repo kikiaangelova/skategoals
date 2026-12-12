@@ -83,7 +83,7 @@ export const PHASE2_DICT: Record<string, { en: string; bg: string }> = {
   'ob.area.confidence': { en: 'Confidence', bg: 'Увереност' },
   'ob.area.consistency': { en: 'Consistency', bg: 'Постоянство' },
   'ob.area.focus': { en: 'Focus', bg: 'Фокус' },
-  'ob.area.nerves': { en: 'Competition nerves', bg: 'Нерви на състезание' },
+  'ob.area.nerves': { en: 'Competition nerves', bg: 'Напрежение по време на състезание' },
   'ob.area.goals': { en: 'Goals and planning', bg: 'Цели и планиране' },
   'ob.area.motivation': { en: 'Motivation', bg: 'Мотивация' },
   'ob.area.reset': { en: 'Reset after a difficult session', bg: 'Рестарт след трудна тренировка' },
@@ -108,7 +108,7 @@ export const PHASE2_DICT: Record<string, { en: string; bg: string }> = {
   'lp.h1.b': { en: 'when you leave the ice.', bg: 'и извън леда.' },
   'lp.sub': {
     en: 'SkateGoals connects what happens on the ice with what you do next: goals, reflection, competition prep, confidence and progress, in one place that belongs to you.',
-    bg: 'SkateGoals свързва случилото се на леда с това, което идва след него: цели, рефлексия, подготовка за старт, увереност и прогрес, на едно място, което е твое.',
+    bg: 'SkateGoals свързва случилото се на леда с това, което идва след него: цели, равносметка, подготовка за старт, увереност и напредък. Всичко на едно място, което е само твое.',
   },
   'lp.cta': { en: 'Create your account', bg: 'Създай профил' },
   'lp.cta2': { en: 'See what’s inside', bg: 'Виж какво има вътре' },
@@ -121,10 +121,10 @@ export const PHASE2_DICT: Record<string, { en: string; bg: string }> = {
   'lp.connect.goals': { en: 'Goals', bg: 'Цели' },
   'lp.connect.goalsText': { en: 'Season targets broken into this week and today.', bg: 'Целите за сезона, разбити на тази седмица и днес.' },
   'lp.connect.mind': { en: 'Mind', bg: 'Психика' },
-  'lp.connect.mindText': { en: 'Confidence, focus and nerves treated as trainable, not as luck.', bg: 'Увереност, фокус и нерви, трениращи се, не въпрос на късмет.' },
+  'lp.connect.mindText': { en: 'Confidence, focus and nerves treated as trainable, not as luck.', bg: 'Увереността, фокусът и спокойствието под напрежение се тренират. Не са въпрос на късмет.' },
   'lp.connect.comp': { en: 'Competition', bg: 'Състезание' },
   'lp.connect.compText': { en: 'Prepare for the parts that only happen on competition day.', bg: 'Подготовка за нещата, които се случват само в деня на старта.' },
-  'lp.connect.progress': { en: 'Progress', bg: 'Прогрес' },
+  'lp.connect.progress': { en: 'Progress', bg: 'Напредък' },
   'lp.connect.progressText': { en: 'Weekly review, so a season is more than a feeling.', bg: 'Седмичен преглед, за да не е сезонът само усещане.' },
 
   'lp.ai.kicker': { en: 'Two AI roles', bg: 'Две AI роли' },
@@ -132,7 +132,7 @@ export const PHASE2_DICT: Record<string, { en: string; bg: string }> = {
   'lp.ai.coachDoes': { en: 'What it does', bg: 'Какво прави' },
   'lp.ai.coachList': {
     en: 'Turns your season goal into weekly priorities · reviews consistency · asks what your coach is emphasising · plans the weeks before a competition',
-    bg: 'Превръща целта за сезона в седмични приоритети · преглежда постоянството · пита какво набляга треньорът ти · планира седмиците преди старт',
+    bg: 'Превръща целта за сезона в седмични приоритети · преглежда постоянството · пита на какво набляга треньорът ти · планира седмиците преди старт',
   },
   'lp.ai.coachNot': {
     en: 'It does not correct technique or prescribe training load. Your coach does that.',
@@ -140,7 +140,7 @@ export const PHASE2_DICT: Record<string, { en: string; bg: string }> = {
   },
   'lp.ai.psychList': {
     en: 'Nerves before you skate · focus through a program · confidence after a fall · reset after a hard session · a routine for competition day',
-    bg: 'Нерви преди изява · фокус през програмата · увереност след падане · рестарт след тежка тренировка · рутина за деня на старта',
+    bg: 'Напрежение преди излизане на леда · фокус през програмата · увереност след падане · рестарт след тежка тренировка · рутина за деня на старта',
   },
   'lp.ai.psychNot': {
     en: 'Sport-psychology-informed AI support. Not a psychologist, not therapy, not an emergency service.',
@@ -152,16 +152,16 @@ export const PHASE2_DICT: Record<string, { en: string; bg: string }> = {
   'lp.loop.title': { en: 'Train → Track → Reflect → Goal → Prepare → Reset', bg: 'Тренирай → Записвай → Осмисли → Цел → Подготви се → Рестарт' },
   'lp.loop.sub': {
     en: 'Each step feeds the next one. That is the whole product.',
-    bg: 'Всяка стъпка захранва следващата. Това е целият продукт.',
+    bg: 'Всяка стъпка води към следващата. Това е цялата идея.',
   },
 
   'lp.priv.kicker': { en: 'Your space', bg: 'Твоето пространство' },
   'lp.priv.title': { en: 'Written for you, not for an audience.', bg: 'Пишеш за себе си, не за публика.' },
   'lp.priv.text': {
-    en: 'Your entries are private by default. No feed, no scores, no ranking, no coach or parent dashboard. You decide what you take out of the app and tell someone.',
-    bg: 'Записките ти са лични по подразбиране. Няма лента с публикации, оценки, класация, табло за треньор или родител. Ти решаваш какво да извадиш навън и на кого да го кажеш.',
+    en: 'Your training notes and reflections are private by default. No scores and no ranking. You decide what you share and with whom.',
+    bg: 'Записките и равносметките ти са лични по подразбиране. Няма оценки и няма класация. Ти решаваш какво да споделиш и с кого.',
   },
-  'lp.final.title': { en: 'Set up your season in a few minutes.', bg: 'Настрой сезона си за няколко минути.' },
+  'lp.final.title': { en: 'Set up your season in a few minutes.', bg: 'Подготви сезона си за няколко минути.' },
   'lp.final.sub': { en: 'SkateGoals is being prepared for pilot testing with competitive skaters. Feedback will shape what comes next.', bg: 'SkateGoals се подготвя за пилотно тестване със състезаващи се фигуристи. Обратната връзка ще определя какво следва.' },
   'lp.final.back': { en: 'I already have an account', bg: 'Вече имам профил' },
 
@@ -169,7 +169,7 @@ export const PHASE2_DICT: Record<string, { en: string; bg: string }> = {
   'aisup.title': { en: 'AI support in SkateGoals', bg: 'AI подкрепата в SkateGoals' },
   'aisup.sub': {
     en: 'Two roles, two separate conversations. One helps you plan. The other helps you handle the pressure.',
-    bg: 'Две роли, два отделни разговора. Едната помага да планираш, другата, да се справиш с напрежението.',
+    bg: 'Две роли, два отделни разговора. Едната ти помага да планираш, а другата да се справяш с напрежението.',
   },
   'aisup.does': { en: 'Helps with', bg: 'Помага с' },
   'aisup.doesnt': { en: 'Does not do', bg: 'Не прави' },
@@ -183,7 +183,7 @@ export const PHASE2_DICT: Record<string, { en: string; bg: string }> = {
   },
   'aisup.psych.does': {
     en: 'Nerves and pressure before skating|Focus and attention through a program|Confidence after mistakes and falls|Reset after a hard session|Routines for competition day',
-    bg: 'Нерви и напрежение преди изява|Фокус и внимание през програмата|Увереност след грешки и падания|Рестарт след тежка тренировка|Рутини за деня на старта',
+    bg: 'Притеснение и напрежение преди излизане на леда|Фокус и внимание през програмата|Увереност след грешки и падания|Рестарт след тежка тренировка|Рутини за деня на старта',
   },
   'aisup.psych.doesnt': {
     en: 'Therapy or counselling|Diagnosis or clinical labels|Emergency or crisis support|Claiming to be a psychologist',

@@ -205,7 +205,7 @@ export const SkatingGoals: React.FC = () => {
               <span className="text-muted-foreground">
                 {steps.length > 0
                   ? `${stepsDone}/${steps.length} ${isBG ? 'стъпки' : 'steps'}`
-                  : (isBG ? 'Прогрес' : 'Progress')}
+                  : (isBG ? 'Напредък' : 'Progress')}
               </span>
               <span className={`font-semibold ${tone.accent}`}>{progress}%</span>
             </div>
