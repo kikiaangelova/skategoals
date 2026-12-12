@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { canJoinSkaterSpace, PHRASES, REACTIONS, SHAREABLE } from './communityCopy';
+import { canJoinSkaterSpace, skaterGate, PHRASES, REACTIONS, SHAREABLE } from './communityCopy';
 
 describe('community access rules', () => {
   it('skaters under 14 cannot join the skater space yet', () => {
@@ -10,6 +10,14 @@ describe('community access rules', () => {
   });
   it('parents never join the skater space', () => {
     expect(canJoinSkaterSpace('parent', 40)).toBe(false);
+  });
+  it('a skater who is not approved by a moderator waits, whatever age they typed', () => {
+    expect(skaterGate({ role: 'skater', age: 16, approved_at: null }, false)).toBe('pending');
+    expect(skaterGate({ role: 'skater', age: 12, approved_at: null }, true)).toBe('pending');
+  });
+  it('an approved skater gets in, and under 14 still needs a parent first', () => {
+    expect(skaterGate({ role: 'skater', age: 16, approved_at: '2026-12-12T00:00:00Z' }, false)).toBe('open');
+    expect(skaterGate({ role: 'skater', age: 12, approved_at: '2026-12-12T00:00:00Z' }, false)).toBe('needs_parent');
   });
   it('comments are limited to the four ready phrases and reactions to four icons', () => {
     expect(Object.keys(PHRASES)).toEqual(['bravo', 'me_too', 'you_can', 'share_how']);

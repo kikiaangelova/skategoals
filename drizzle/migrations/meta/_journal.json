@@ -120,6 +120,13 @@
       "when": 1797076382343,
       "tag": "0016_harden_community_checks_reports_challenges",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1797076588468,
+      "tag": "0017_community_member_approval",
+      "breakpoints": true
     }
   ]
 }

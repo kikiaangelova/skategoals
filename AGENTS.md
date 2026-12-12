@@ -24,3 +24,4 @@ Public motion is CSS plus route-scoped IntersectionObserver mounted through Navb
 - Community reports only queue content for a moderator and never change a post or comment by themselves; the admin queue therefore lists reported items that are still published, so reports are never lost.
 - Challenge progress changes only through community_challenge_step (one step per day, capped at the target); the browser has no update right on participation rows, so nobody can claim a finished challenge.
 - community_can_* checks answer only for the calling account or the service role, and parent-link never reads the suppression list itself, so no caller can probe another account or address.
+- Skater-space access needs community_members.approved_at, which only an admin can set (the guard trigger nulls it for everyone else); every skater read or write goes through community_can_participate, so self-declared role and age never grant access alone.

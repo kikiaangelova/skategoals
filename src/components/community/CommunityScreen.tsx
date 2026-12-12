@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Snowflake, Star, Moon, Sun, Zap, Feather, Wind, Mountain, Flame, Hand, Heart, Flag, Trophy, HelpCircle, Users, Lock, Plus, Loader2, ShieldCheck } from 'lucide-react';
+import { Snowflake, Star, Moon, Sun, Zap, Feather, Wind, Mountain, Flame, Hand, Heart, Flag, Trophy, HelpCircle, Users, Lock, Plus, Loader2, ShieldCheck, Clock } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
@@ -11,9 +11,9 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { ParentLinkCard } from './ParentLinkCard';
 import { ParentSpace } from './ParentSpace';
 import { RulesCard } from './RulesCard';
-import { TEMPLATES, PHRASES, REACTIONS, REACTION_LABEL, DISCIPLINES, RULES, PARENT_RULES, canJoinSkaterSpace, type TemplateKey, type PhraseKey, type ReactionKind } from './communityCopy';
+import { TEMPLATES, PHRASES, REACTIONS, REACTION_LABEL, DISCIPLINES, RULES, PARENT_RULES, skaterGate, type TemplateKey, type PhraseKey, type ReactionKind } from './communityCopy';
 
-type Member = { user_id: string; role: string; age: number; nickname: string; avatar_key: string; discipline: string | null; rules_accepted_at: string | null; is_blocked: boolean };
+type Member = { user_id: string; role: string; age: number; nickname: string; avatar_key: string; discipline: string | null; rules_accepted_at: string | null; is_blocked: boolean; approved_at: string | null };
 type Group = { id: string; name: string; is_general: boolean };
 type Post = { id: string; kind: 'win' | 'question'; template_key: TemplateKey | null; body: string | null; status: string; created_at: string; mine: boolean; nickname: string; avatar_key: string; discipline: keyof typeof DISCIPLINES | null; club: string | null; reactions: Partial<Record<ReactionKind, number>>; my_reactions: ReactionKind[]; comments: { id: string; phrase_key: PhraseKey; nickname: string; avatar_key: string }[] };
 type Challenge = { id: string; title_bg: string; title_en: string; target: number; ends_on: string; participants: number; total_progress: number; my_progress: number | null };
@@ -61,7 +61,9 @@ export const CommunityScreen: React.FC<{ onOpenSupport: () => void }> = ({ onOpe
   );
   if (member.is_blocked) return <Notice icon={<Lock className="h-8 w-8 text-muted-foreground" />} title={bg ? 'Достъпът ти е спрян' : 'Your access is paused'} text={bg ? 'Достъпът до общността е спрян от модератор. Дневникът и всичко останало работят както досега.' : 'A moderator paused your community access. Your log and everything else work as usual.'} />;
   if (member.role === 'parent') return <ParentSpace />;
-  if (!canJoinSkaterSpace(member.role, member.age) && !hasParent) return <><Notice icon={<ShieldCheck className="h-8 w-8 text-accent-ink" />} title={bg ? 'Нужно е съгласие от родител' : 'A parent needs to agree first'} text={bg ? 'Под 14 години общността се отключва, след като родител потвърди. Покани родител отдолу. Дневникът, целите и AI помощниците работят и сега.' : 'Under 14, the community unlocks once a parent confirms. Invite a parent below. Your log, goals and AI helpers already work.'} /><div className="mt-6"><ParentLinkCard bg={bg} underAge onChange={load} /></div></>;
+  const gate = skaterGate(member, hasParent);
+  if (gate === 'needs_parent') return <><Notice icon={<ShieldCheck className="h-8 w-8 text-accent-ink" />} title={bg ? 'Нужно е съгласие от родител' : 'A parent needs to agree first'} text={bg ? 'Под 14 години общността се отключва, след като родител потвърди. Покани родител отдолу. Дневникът, целите и AI помощниците работят и сега.' : 'Under 14, the community unlocks once a parent confirms. Invite a parent below. Your log, goals and AI helpers already work.'} /><div className="mt-6"><ParentLinkCard bg={bg} underAge onChange={load} /></div></>;
+  if (gate === 'pending') return <Notice icon={<Clock className="h-8 w-8 text-accent-ink" />} title={bg ? 'Чакаме одобрение' : 'Waiting for approval'} text={bg ? 'Модератор преглежда всяка нова заявка, за да остане общността само за фигуристи. Щом те одобри, влизаш направо. Дневникът, целите и AI помощниците работят и сега.' : 'A moderator checks every new request so the community stays skaters only. Once you are approved, you are in. Your log, goals and AI helpers already work.'} />;
   return <SkaterSpace bg={bg} member={member} onOpenSupport={onOpenSupport} />;
 };
 

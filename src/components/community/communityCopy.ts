@@ -74,3 +74,6 @@ export const SHAREABLE = ['share_streak', 'share_elements', 'share_goals'] as co
 /** Minimum age to join the skater community without a confirmed parent (Bulgaria: 14). */
 export const MIN_INDEPENDENT_AGE = 14;
 export const canJoinSkaterSpace = (role: string, age: number) => role === 'skater' && age >= MIN_INDEPENDENT_AGE;
+/** What a skater sees: the server decides access, this only picks the matching screen. */
+export const skaterGate = (m: { role: string; age: number; approved_at: string | null }, hasParent: boolean): 'needs_parent' | 'pending' | 'open' =>
+  !canJoinSkaterSpace(m.role, m.age) && !hasParent ? 'needs_parent' : !m.approved_at ? 'pending' : 'open';

@@ -16,6 +16,7 @@ type Article = { id: string; title_bg: string; title_en: string; body_bg: string
 type QPost = { id: string; author_id: string; kind: string; template_key: TemplateKey | null; body: string | null; status: string; flags: string[]; created_at: string };
 type QComment = { id: string; author_id: string; phrase_key: PhraseKey; status: string };
 type Group = { id: string; name: string; invite_code: string | null; is_general: boolean };
+type Pending = { user_id: string; nickname: string; age: number; discipline: string | null; name: string | null; club: string | null; email: string | null };
 type Challenge = { id: string; title_bg: string; title_en: string; target: number; ends_on: string };
 
 const FLAG_LABEL: Record<string, { bg: string; en: string }> = {
@@ -35,6 +36,7 @@ export const AdminCommunity: React.FC = () => {
   const [names, setNames] = useState<Record<string, { nickname: string; is_blocked: boolean }>>({});
   const [groups, setGroups] = useState<Group[]>([]);
   const [challenges, setChallenges] = useState<Challenge[]>([]);
+  const [pending, setPending] = useState<Pending[]>([]);
   const [club, setClub] = useState('');
   const [ch, setCh] = useState({ bg: '', en: '', target: '5', ends: '' });
   const [pPosts, setPPosts] = useState<PItem[]>([]);
@@ -50,6 +52,7 @@ export const AdminCommunity: React.FC = () => {
       supabase.from('community_groups').select('id,name,invite_code,is_general').order('created_at'),
       supabase.from('community_challenges').select('id,title_bg,title_en,target,ends_on').order('ends_on', { ascending: false }).limit(20),
     ]);
+    supabase.rpc('community_pending_members').then(({ data }) => setPending(((data as unknown as Pending[]) ?? [])));
     const [pp, pc, pr, ar] = await Promise.all([
       supabase.from('parent_posts').select('id,author_id,body,status,flags,topic').in('status', ['pending', 'hidden']).order('created_at'),
       supabase.from('parent_comments').select('id,author_id,body,status,flags,post_id').in('status', ['pending', 'hidden']).order('created_at'),
@@ -104,6 +107,7 @@ export const AdminCommunity: React.FC = () => {
   };
   const publishArticle = async (id: string, published: boolean) => done((await supabase.from('parent_articles').update({ published }).eq('id', id)).error);
   const deleteArticle = async (id: string) => { if (window.confirm(bg ? 'Да изтрия ли статията?' : 'Delete this article?')) done((await supabase.from('parent_articles').delete().eq('id', id)).error); };
+  const approve = async (uid: string) => done((await supabase.from('community_members').update({ approved_at: new Date().toISOString() }).eq('user_id', uid)).error);
   const block = async (uid: string, value: boolean) => done((await supabase.from('community_members').update({ is_blocked: value }).eq('user_id', uid)).error);
   const addClub = async () => { done((await supabase.from('community_groups').insert({ name: club.trim(), invite_code: newCode() })).error); setClub(''); };
   const addChallenge = async () => {
@@ -122,6 +126,20 @@ export const AdminCommunity: React.FC = () => {
   return (
     <section className="space-y-6">
       <h2 className="flex items-center gap-2 text-lg font-semibold"><ShieldAlert className="h-5 w-5" />{bg ? 'Общност: модерация' : 'Community moderation'}</h2>
+      <Card>
+        <CardHeader><CardTitle className="text-base">{bg ? 'Фигуристи, които чакат одобрение' : 'Skaters waiting for approval'} ({pending.length})</CardTitle></CardHeader>
+        <CardContent className="space-y-4">
+          {pending.length === 0 && <p className="text-sm text-muted-foreground">{bg ? 'Няма чакащи.' : 'Nobody is waiting.'}</p>}
+          {pending.map(m => (
+            <div key={m.user_id} className="space-y-2 rounded-xl border border-border p-4">
+              <p className="font-semibold">{m.nickname}{m.name ? ` (${m.name})` : ''}</p>
+              <p className="break-words text-sm text-muted-foreground">{[`${m.age} ${bg ? 'г.' : 'y'}`, m.club, m.email].filter(Boolean).join(' · ')}</p>
+              <div className="flex gap-2"><Button className="h-11" onClick={() => approve(m.user_id)}>{bg ? 'Одобри' : 'Approve'}</Button><Button className="h-11" variant="outline" onClick={() => block(m.user_id, true)}>{bg ? 'Откажи' : 'Decline'}</Button></div>
+            </div>
+          ))}
+        </CardContent>
+      </Card>
+
       <Card>
         <CardHeader><CardTitle className="text-base">{bg ? 'Опашка за преглед и сигнали' : 'Review queue and reports'} ({posts.length + comments.length})</CardTitle></CardHeader>
         <CardContent className="space-y-4">

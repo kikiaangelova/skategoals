@@ -214,6 +214,7 @@ export type Database = {
       community_members: {
         Row: {
           age: number
+          approved_at: string | null
           avatar_key: string
           created_at: string
           discipline: string | null
@@ -226,6 +227,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           age: number
+          approved_at?: string | null
           avatar_key?: string
           created_at?: string
           discipline?: string | null
@@ -237,6 +239,7 @@ export type Database = {
         }
         Update: {
           age?: number
+          approved_at?: string | null
           avatar_key?: string
           created_at?: string
           discipline?: string | null
@@ -1420,6 +1423,10 @@ export type Database = {
       }
       community_feed: { Args: { _group: string }; Returns: Json }
       community_join_group: { Args: { _code: string }; Returns: string }
+      community_pending_members: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       delete_email: {
         Args: { message_id: number; queue_name: string }
         Returns: boolean
