@@ -18,3 +18,5 @@ Public motion is CSS plus route-scoped IntersectionObserver mounted through Navb
 - Every post-sign-in target goes through safeNextPath (src/lib/safeNext), which accepts only /dashboard with a query or /parent-confirm, so a crafted next can never leave the site or reach another page.
 - For crawler user agents (isCrawlerUserAgent) the address alone decides the public language and no language redirect runs, so an English address is always read in English; human visitors keep the saved or browser language redirect.
 - Seo removes the starter index.html defaults for the tags it sets, so each rendered page has one description, canonical and og/twitter set; keep those defaults in index.html for fetchers that do not run the page.
+- Goal saves pass their category through goalCategoryForSave (src/lib/goalCategory) because the goals table accepts only skills, fitness, mental, competition and other; screens keep their own category names.
+- A tone on the same element as .authenticated-app needs its own .authenticated-app.tone-* rule, and tinted drawers layer the gradient over a solid background, so the AI chat drawer can never render see-through.

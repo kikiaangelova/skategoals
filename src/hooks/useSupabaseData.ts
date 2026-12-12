@@ -1,4 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { goalCategoryForSave } from '@/lib/goalCategory';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/context/AuthContext';
 import { JournalEntry, SkaterProfile, TrainingSession, JumpAttempt, WeeklyGoal, TrainingActivity } from '@/types/journal';
@@ -446,7 +447,7 @@ export const useAddGoal = () => {
           user_id: user.id,
           title: goal.title,
           description: goal.description || null,
-          category: goal.category,
+          category: goalCategoryForSave(goal.category),
           timeframe: goal.timeframe,
           target_date: goal.targetDate || null,
           progress: 0,
@@ -485,7 +486,7 @@ export const useUpdateGoal = () => {
       } = {};
       if (updates.title !== undefined) dbUpdates.title = updates.title;
       if (updates.description !== undefined) dbUpdates.description = updates.description;
-      if (updates.category !== undefined) dbUpdates.category = updates.category;
+      if (updates.category !== undefined) dbUpdates.category = goalCategoryForSave(updates.category);
       if (updates.timeframe !== undefined) dbUpdates.timeframe = updates.timeframe;
       if (updates.targetDate !== undefined) dbUpdates.target_date = updates.targetDate;
       if (updates.progress !== undefined) dbUpdates.progress = updates.progress;
