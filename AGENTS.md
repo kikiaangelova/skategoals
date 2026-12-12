@@ -21,3 +21,6 @@ Public motion is CSS plus route-scoped IntersectionObserver mounted through Navb
 - Goal saves pass their category through goalCategoryForSave (src/lib/goalCategory) because the goals table accepts only skills, fitness, mental, competition and other; screens keep their own category names.
 - A tone on the same element as .authenticated-app needs its own .authenticated-app.tone-* rule, and tinted drawers layer the gradient over a solid background, so the AI chat drawer can never render see-through.
 - Draft legal texts live in src/lib/legalDrafts.ts and render only on the noindex /legal-drafts page, outside localePaths, the sitemap, navigation and any acceptance flow; undecided facts stay as TBD markers, so nothing unreviewed reads as terms in force.
+- Community reports only queue content for a moderator and never change a post or comment by themselves; the admin queue therefore lists reported items that are still published, so reports are never lost.
+- Challenge progress changes only through community_challenge_step (one step per day, capped at the target); the browser has no update right on participation rows, so nobody can claim a finished challenge.
+- community_can_* checks answer only for the calling account or the service role, and parent-link never reads the suppression list itself, so no caller can probe another account or address.

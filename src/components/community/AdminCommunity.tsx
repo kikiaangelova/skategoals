@@ -56,16 +56,27 @@ export const AdminCommunity: React.FC = () => {
       supabase.from('parent_reports').select('post_id,comment_id').eq('resolved', false),
       supabase.from('parent_articles').select('id,title_bg,title_en,body_bg,body_en,published').order('created_at', { ascending: false }),
     ]);
-    const ppl = (pp.data ?? []) as PItem[]; const pcl = (pc.data ?? []) as PItem[];
+    // Reports no longer hide anything on their own, so reported items that are
+    // still visible join the queue for a moderator to decide.
+    const ids = (rows: { post_id: string | null; comment_id: string | null }[] | null, k: 'post_id' | 'comment_id') => [...new Set((rows ?? []).map(x => x[k]).filter(Boolean) as string[])];
+    const pick = <T,>(q: PromiseLike<{ data: unknown }> | null) => (q ? q.then(x => (x.data ?? []) as T[]) : Promise.resolve([] as T[]));
+    const rp = ids(r.data, 'post_id'), rc = ids(r.data, 'comment_id'), prp = ids(pr.data, 'post_id'), prc = ids(pr.data, 'comment_id');
+    const [xp, xc, xpp, xpc] = await Promise.all([
+      pick<QPost>(rp.length ? supabase.from('community_posts').select('id,author_id,kind,template_key,body,status,flags,created_at').eq('status', 'published').in('id', rp) : null),
+      pick<QComment>(rc.length ? supabase.from('community_comments').select('id,author_id,phrase_key,status').eq('status', 'published').in('id', rc) : null),
+      pick<PItem>(prp.length ? supabase.from('parent_posts').select('id,author_id,body,status,flags,topic').eq('status', 'published').in('id', prp) : null),
+      pick<PItem>(prc.length ? supabase.from('parent_comments').select('id,author_id,body,status,flags,post_id').eq('status', 'published').in('id', prc) : null),
+    ]);
+    const ppl = [...((pp.data ?? []) as PItem[]), ...xpp]; const pcl = [...((pc.data ?? []) as PItem[]), ...xpc];
     setPPosts(ppl); setPComments(pcl); setArticles((ar.data ?? []) as Article[]);
-    const ps = (p.data ?? []) as QPost[]; const cs = (c.data ?? []) as QComment[];
+    const ps = [...((p.data ?? []) as QPost[]), ...xp]; const cs = [...((c.data ?? []) as QComment[]), ...xc];
     setPosts(ps); setComments(cs); setGroups((g.data ?? []) as Group[]); setChallenges((cc.data ?? []) as Challenge[]);
     const counts: Record<string, number> = {};
     for (const x of [...(r.data ?? []), ...(pr.data ?? [])]) { const k = (x.post_id ?? x.comment_id) as string; counts[k] = (counts[k] ?? 0) + 1; }
     setReports(counts);
-    const ids = [...new Set([...ps, ...cs, ...ppl, ...pcl].map(x => x.author_id))];
-    if (ids.length) {
-      const { data } = await supabase.from('community_members').select('user_id,nickname,is_blocked').in('user_id', ids);
+    const authorIds = [...new Set([...ps, ...cs, ...ppl, ...pcl].map(x => x.author_id))];
+    if (authorIds.length) {
+      const { data } = await supabase.from('community_members').select('user_id,nickname,is_blocked').in('user_id', authorIds);
       setNames(Object.fromEntries((data ?? []).map(m => [m.user_id, { nickname: m.nickname, is_blocked: m.is_blocked }])));
     }
   }, []);
@@ -118,7 +129,7 @@ export const AdminCommunity: React.FC = () => {
           {posts.map(p => (
             <div key={p.id} className="space-y-2 rounded-xl border border-border p-4">
               <Author uid={p.author_id} />
-              <p className="text-xs text-muted-foreground">{p.status === 'hidden' ? (bg ? 'Скрита след сигнали' : 'Hidden after reports') : (bg ? 'Задържана от филтъра' : 'Held by the filter')}
+              <p className="text-xs text-muted-foreground">{p.status === 'hidden' ? (bg ? 'Скрита след сигнали' : 'Hidden after reports') : p.status === 'published' ? (bg ? 'Сигнализирана, още се вижда' : 'Reported, still visible') : (bg ? 'Задържана от филтъра' : 'Held by the filter')}
                 {p.flags.length > 0 && `: ${p.flags.map(f => FLAG_LABEL[f]?.[bg ? 'bg' : 'en'] ?? f).join(', ')}`}{reports[p.id] ? ` · ${bg ? 'сигнали' : 'reports'}: ${reports[p.id]}` : ''}</p>
               {p.template_key && <p className="font-semibold">{TEMPLATES[p.template_key][bg ? 'bg' : 'en']}</p>}
               {p.body && <p className="whitespace-pre-wrap break-words">{p.body}</p>}
@@ -128,9 +139,9 @@ export const AdminCommunity: React.FC = () => {
           {comments.map(c => (
             <div key={c.id} className="space-y-2 rounded-xl border border-border p-4">
               <Author uid={c.author_id} />
-              <p className="text-xs text-muted-foreground">{bg ? 'Коментар, скрит след сигнали' : 'Comment hidden after reports'}</p>
+              <p className="text-xs text-muted-foreground">{c.status === 'published' ? (bg ? 'Сигнализиран коментар, още се вижда' : 'Reported comment, still visible') : (bg ? 'Коментар, скрит след сигнали' : 'Comment hidden after reports')}{reports[c.id] ? ` · ${bg ? 'сигнали' : 'reports'}: ${reports[c.id]}` : ''}</p>
               <p>{PHRASES[c.phrase_key][bg ? 'bg' : 'en']}</p>
-              <div className="flex gap-2"><Button className="h-11" onClick={() => decideComment(c.id, 'published')}>{bg ? 'Върни' : 'Restore'}</Button><Button className="h-11" variant="outline" onClick={() => decideComment(c.id, 'rejected')}>{bg ? 'Премахни' : 'Remove'}</Button></div>
+              <div className="flex gap-2"><Button className="h-11" onClick={() => decideComment(c.id, 'published')}>{c.status === 'published' ? (bg ? 'Остави' : 'Keep') : (bg ? 'Върни' : 'Restore')}</Button><Button className="h-11" variant="outline" onClick={() => decideComment(c.id, 'rejected')}>{bg ? 'Премахни' : 'Remove'}</Button></div>
             </div>
           ))}
         </CardContent>
@@ -143,7 +154,7 @@ export const AdminCommunity: React.FC = () => {
           {[...pPosts.map(x => ({ ...x, table: 'parent_posts' as const })), ...pComments.map(x => ({ ...x, table: 'parent_comments' as const }))].map(x => (
             <div key={x.id} className="space-y-2 rounded-xl border border-border p-4">
               <Author uid={x.author_id} />
-              <p className="text-xs text-muted-foreground">{x.table === 'parent_posts' ? (x.topic ? PARENT_TOPICS[x.topic][bg ? 'bg' : 'en'] : '') : (bg ? 'Коментар' : 'Comment')} · {x.status === 'hidden' ? (bg ? 'скрита след сигнали' : 'hidden after reports') : (bg ? 'задържана от филтъра' : 'held by the filter')}
+              <p className="text-xs text-muted-foreground">{x.table === 'parent_posts' ? (x.topic ? PARENT_TOPICS[x.topic][bg ? 'bg' : 'en'] : '') : (bg ? 'Коментар' : 'Comment')} · {x.status === 'hidden' ? (bg ? 'скрита след сигнали' : 'hidden after reports') : x.status === 'published' ? (bg ? 'сигнализирана, още се вижда' : 'reported, still visible') : (bg ? 'задържана от филтъра' : 'held by the filter')}
                 {x.flags.length > 0 && `: ${x.flags.map(f => FLAG_LABEL[f]?.[bg ? 'bg' : 'en'] ?? f).join(', ')}`}{reports[x.id] ? ` · ${bg ? 'сигнали' : 'reports'}: ${reports[x.id]}` : ''}</p>
               <p className="whitespace-pre-wrap break-words">{x.body}</p>
               <div className="flex gap-2"><Button className="h-11" onClick={() => decideParent(x.table, x.id, 'published')}>{bg ? 'Одобри' : 'Approve'}</Button><Button className="h-11" variant="outline" onClick={() => decideParent(x.table, x.id, 'rejected')}>{bg ? 'Отхвърли' : 'Reject'}</Button></div>

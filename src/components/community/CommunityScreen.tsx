@@ -219,7 +219,9 @@ const SkaterSpace: React.FC<{ bg: boolean; member: Member; onOpenSupport: () => 
     if (error) return fail(); showSpark(); loadChallenges();
   };
   const step = async (c: Challenge) => {
-    const { error } = await supabase.from('community_challenge_participants').update({ progress: (c.my_progress ?? 0) + 1 }).match({ challenge_id: c.id, user_id: member.user_id });
+    // The server moves progress one step, at most once a day; the app never sends a number.
+    const { error } = await supabase.rpc('community_challenge_step', { _challenge: c.id });
+    if (error?.message?.includes('already_today')) { toast({ title: bg ? 'За днес вече отбеляза. Утре пак.' : 'Already counted for today. Come back tomorrow.' }); return; }
     if (error) return fail(); if ((c.my_progress ?? 0) + 1 >= c.target) showSpark(); loadChallenges();
   };
 

@@ -52,6 +52,7 @@ export type Database = {
         Row: {
           challenge_id: string
           joined_at: string
+          last_step_on: string | null
           progress: number
           user_id: string
         }
@@ -59,12 +60,14 @@ export type Database = {
         Insert: {
           challenge_id: string
           joined_at?: string
+          last_step_on?: string | null
           progress?: number
           user_id: string
         }
         Update: {
           challenge_id?: string
           joined_at?: string
+          last_step_on?: string | null
           progress?: number
           user_id?: string
         }
@@ -1410,6 +1413,10 @@ export type Database = {
       community_challenge_list: {
         Args: Record<PropertyKey, never>
         Returns: Json
+      }
+      community_challenge_step: {
+        Args: { _challenge: string }
+        Returns: number
       }
       community_feed: { Args: { _group: string }; Returns: Json }
       community_join_group: { Args: { _code: string }; Returns: string }

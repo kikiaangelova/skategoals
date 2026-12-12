@@ -35,16 +35,16 @@ Deno.serve(async (req) => {
     // turn this into unwanted mail is capped on the server.
     const week = new Date(Date.now() - 7 * 86400000).toISOString();
     const month = new Date(Date.now() - 30 * 86400000).toISOString();
-    const [{ count: monthly }, { count: live }, { count: toAddress }, { count: suppressed }] = await Promise.all([
+    const [{ count: monthly }, { count: live }, { count: toAddress }] = await Promise.all([
       admin.from('parent_links').select('id', { count: 'exact', head: true }).eq('skater_id', user.id).gte('created_at', month),
       admin.from('parent_links').select('id', { count: 'exact', head: true }).eq('skater_id', user.id).eq('parent_email', email)
         .or(`status.eq.confirmed,and(status.eq.pending,created_at.gte."${week}")`),
       admin.from('parent_links').select('id', { count: 'exact', head: true }).eq('parent_email', email).gte('created_at', week),
-      admin.from('suppressed_emails').select('id', { count: 'exact', head: true }).eq('email', email),
     ]);
     if ((live ?? 0) > 0) return json({ error: 'already_invited' }, 409);
     if ((monthly ?? 0) >= 6 || (toAddress ?? 0) >= 2) return json({ error: 'rate_limited' }, 429);
-    if ((suppressed ?? 0) > 0) return json({ error: 'email_failed' }, 502);
+    // Opted-out addresses are skipped by the email sender itself; the reply here
+    // is the same either way, so nobody can learn whether an address opted out.
     const token = Array.from(crypto.getRandomValues(new Uint8Array(32)), b => b.toString(16).padStart(2, '0')).join('');
     const { data: link, error } = await admin.from('parent_links').insert({ skater_id: user.id, parent_email: email, token_hash: await sha256(token) }).select('id').single();
     if (error || !link) return json({ error: 'save_failed' }, 500);
