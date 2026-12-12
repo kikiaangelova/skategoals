@@ -1033,7 +1033,7 @@
   background-size: 3px 3px;
 }
 .public-energy :is(section.bg-primary, .edge-hero) .editorial-kicker { color: hsl(var(--electric-ice)); opacity: 1; }
-.public-energy section h2 { font-size: 2.25rem; line-height: 1.08; letter-spacing: 0; }
+.public-energy section h2:not(.public-subheading) { font-size: 2.25rem; line-height: 1.08; letter-spacing: 0; }
 .public-energy .energy-primary-button { transition: transform 150ms, background-color 150ms; }
 .public-energy .energy-primary-button svg { transition: transform 200ms; color: hsl(var(--public-highlight)); }
 .public-energy .energy-primary-button:hover svg { transform: translateX(4px); }
@@ -1058,7 +1058,7 @@
 .energy-part h3::after { content: ''; display: block; width: 2rem; height: 2px; margin-top: 0.75rem; background: hsl(var(--public-highlight)); transition: width 200ms; }
 .energy-part:hover h3::after { width: 4rem; }
 .energy-sticky-cta { padding-bottom: calc(0.75rem + env(safe-area-inset-bottom)); --public-highlight: var(--electric-ink); }
-@media (min-width: 1024px) { .public-energy section h2 { font-size: 3rem; } .energy-part:hover { transform: translateY(-4px); } }
+@media (min-width: 1024px) { .public-energy section h2:not(.public-subheading) { font-size: 3rem; } .energy-part:hover { transform: translateY(-4px); } }
 @media (max-width: 639px) {
   .public-energy .edge-hero > div { position: relative; min-height: 780px; }
   .public-energy .energy-hero-copy { padding-top: 16rem; padding-bottom: 2rem; justify-content: flex-end; }

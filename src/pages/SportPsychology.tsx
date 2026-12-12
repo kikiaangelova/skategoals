@@ -65,7 +65,7 @@ const SportPsychology: React.FC = () => {
                  <div className="mb-4 flex h-9 w-9 items-center justify-center border border-border">
                   <topic.icon className="w-4 h-4 text-primary" />
                 </div>
-                <h3 className="text-sm font-semibold text-foreground mb-1.5 font-serif">{topic[language][0]}</h3>
+                <h2 className="public-subheading text-sm font-semibold text-foreground mb-1.5 font-serif">{topic[language][0]}</h2>
                 <p className="text-xs text-muted-foreground leading-relaxed mb-4 flex-1">{topic[language][1]}</p>
                 <Button
                   size="sm"
