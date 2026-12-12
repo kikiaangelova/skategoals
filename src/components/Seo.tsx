@@ -1,5 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
+import { useLocation } from 'react-router-dom';
+import { isBgPath, isLocalizedPublicPath, localizePath } from '@/lib/localePaths';
 
 const SITE = 'https://skategoals.com';
 
@@ -29,7 +31,14 @@ export const Seo: React.FC<SeoProps> = ({
   jsonLd,
   noindex = false,
 }) => {
-  const url = `${SITE}${path.startsWith('/') ? path : `/${path}`}`;
+  const { pathname } = useLocation();
+  const clean = path.startsWith('/') ? path : `/${path}`;
+  // Public pages have an English and a Bulgarian address; each names itself as canonical.
+  const localized = !noindex && isLocalizedPublicPath(clean);
+  const enUrl = `${SITE}${localizePath(clean, 'en')}`;
+  const bgUrl = `${SITE}${localizePath(clean, 'bg')}`;
+  const bg = localized && isBgPath(pathname);
+  const url = localized ? (bg ? bgUrl : enUrl) : `${SITE}${clean}`;
   const ogImage = image ? (image.startsWith('http') ? image : `${SITE}${image}`) : `${SITE}/og-image.png`;
   const ldArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
@@ -39,6 +48,10 @@ export const Seo: React.FC<SeoProps> = ({
       <meta name="description" content={description} />
       {noindex && <meta name="robots" content="noindex, nofollow" />}
       <link rel="canonical" href={url} />
+      {localized && <link rel="alternate" hrefLang="en" href={enUrl} />}
+      {localized && <link rel="alternate" hrefLang="bg" href={bgUrl} />}
+      {localized && <link rel="alternate" hrefLang="x-default" href={enUrl} />}
+      {localized && <meta property="og:locale" content={bg ? 'bg_BG' : 'en_US'} />}
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={url} />

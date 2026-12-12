@@ -8,6 +8,8 @@ SkateGoals is built by Kirilka Angelova, trainer, mentor and founder, who holds 
 
 ## Pages
 
+Each page below also has a Bulgarian version at the same address under /bg, for example https://skategoals.com/bg/about.
+
 - [Home](https://skategoals.com/): What SkateGoals is, who it is for and what is inside.
 - [About](https://skategoals.com/about): Why SkateGoals exists, who builds it and the principles behind it.
 - [How It Works](https://skategoals.com/how-it-works): The steps from logging a session to preparing for a competition.

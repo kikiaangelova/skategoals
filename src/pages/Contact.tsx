@@ -8,7 +8,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Mail, MessageSquare, Send, CheckCircle2 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { LocaleLink as Link } from '@/components/LocaleLink';
 import { supabase } from '@/integrations/supabase/client';
 import { Checkbox } from '@/components/ui/checkbox';
 import { contactMessageSchema } from '@/lib/contactMessage';
@@ -62,7 +62,11 @@ const Contact: React.FC = () => {
     <div className={isDarkMode ? "dark" : ""}>
       <div className="public-editorial min-h-screen bg-background">
         <Navbar isDarkMode={isDarkMode} onToggleDarkMode={() => setIsDarkMode(!isDarkMode)} />
-        <Seo title="Contact SkateGoals. Get in Touch" description="Questions about SkateGoals, your account or your data? Contact the SkateGoals team." path="/contact" />
+        <Seo
+          title={language === 'bg' ? 'Контакт със SkateGoals | Пиши ни' : 'Contact SkateGoals | Get in touch'}
+          description={language === 'bg' ? 'Имаш въпрос за SkateGoals, за профила си или за данните си? Пиши на екипа на SkateGoals, приложението за фигуристи.' : 'Questions about SkateGoals, your account or your data? Write to the team behind the figure skating app.'}
+          path="/contact"
+        />
 
         <section className="px-6 md:px-12 pt-20 pb-24 md:pt-28 md:pb-32">
           <div className="max-w-5xl mx-auto">

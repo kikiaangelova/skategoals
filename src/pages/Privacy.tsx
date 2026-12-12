@@ -3,7 +3,7 @@ import { Seo } from '@/components/Seo';
 import { Navbar } from '@/components/landing/Navbar';
 import { Footer } from '@/components/landing/Footer';
 import { Shield, Lock, Eye, Mail, Users, Bot, Mic, MessagesSquare, Cookie, Trash2 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { LocaleLink as Link } from '@/components/LocaleLink';
 import { useLanguage } from '@/context/LanguageContext';
 
 const Privacy: React.FC = () => {

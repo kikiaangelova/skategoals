@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Seo } from '@/components/Seo';
 import { Navbar } from '@/components/landing/Navbar';
 import { Footer } from '@/components/landing/Footer';
-import { Link } from 'react-router-dom';
+import { LocaleLink as Link } from '@/components/LocaleLink';
 import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/context/LanguageContext';

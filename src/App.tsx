@@ -8,6 +8,7 @@ import { BrowserRouter, Routes, Route, Navigate, useSearchParams } from "react-r
 import { AuthProvider, useAuth } from "@/context/AuthContext";
 import { LanguageProvider, useLanguage } from "@/context/LanguageContext";
 import { LanguageSync } from "@/components/LanguageSync";
+import { PublicLocaleSync } from "@/components/PublicLocaleSync";
 import { SkatingAssistant } from "@/components/SkatingAssistant";
 import Index from "./pages/Index";
 import Auth from "./pages/Auth";
@@ -73,6 +74,17 @@ const AppRoutes = () => {
       <Route path="/coach-profile" element={<Navigate to="/ai-support" replace />} />
       <Route path="/contact" element={<Contact />} />
       <Route path="/pilot" element={<Pilot />} />
+      {/* Bulgarian addresses of the same public pages */}
+      <Route path="/bg" element={<Home />} />
+      <Route path="/bg/about" element={<About />} />
+      <Route path="/bg/how-it-works" element={<HowItWorks />} />
+      <Route path="/bg/features" element={<Features />} />
+      <Route path="/bg/sport-psychology" element={<SportPsychology />} />
+      <Route path="/bg/ai-support" element={<AiSupport />} />
+      <Route path="/bg/contact" element={<Contact />} />
+      <Route path="/bg/pilot" element={<Pilot />} />
+      <Route path="/bg/privacy" element={<Privacy />} />
+      <Route path="/bg/feedback" element={<Feedback />} />
       <Route path="/unsubscribe" element={<Unsubscribe />} />
       <Route path="/parent-confirm" element={<ParentConfirm />} />
       {/* Legacy journal links enter the single authenticated product shell. */}
@@ -140,6 +152,7 @@ const App = () => {
           <Sonner />
           <BrowserRouter>
             <OfflineBanner />
+            <PublicLocaleSync />
             <AppRoutes />
             <SkatingAssistant />
           </BrowserRouter>

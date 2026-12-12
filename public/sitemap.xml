@@ -1,47 +1,146 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://skategoals.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skategoals.com/"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://skategoals.com/bg"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skategoals.com/"/>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://skategoals.com/bg</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skategoals.com/"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://skategoals.com/bg"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skategoals.com/"/>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://skategoals.com/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skategoals.com/about"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://skategoals.com/bg/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skategoals.com/about"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://skategoals.com/bg/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skategoals.com/about"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://skategoals.com/bg/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skategoals.com/about"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://skategoals.com/how-it-works</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skategoals.com/how-it-works"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://skategoals.com/bg/how-it-works"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skategoals.com/how-it-works"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://skategoals.com/bg/how-it-works</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skategoals.com/how-it-works"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://skategoals.com/bg/how-it-works"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skategoals.com/how-it-works"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://skategoals.com/features</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skategoals.com/features"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://skategoals.com/bg/features"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skategoals.com/features"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://skategoals.com/bg/features</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skategoals.com/features"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://skategoals.com/bg/features"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skategoals.com/features"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://skategoals.com/sport-psychology</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skategoals.com/sport-psychology"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://skategoals.com/bg/sport-psychology"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skategoals.com/sport-psychology"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://skategoals.com/bg/sport-psychology</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skategoals.com/sport-psychology"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://skategoals.com/bg/sport-psychology"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skategoals.com/sport-psychology"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://skategoals.com/ai-support</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skategoals.com/ai-support"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://skategoals.com/bg/ai-support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skategoals.com/ai-support"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://skategoals.com/bg/ai-support</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skategoals.com/ai-support"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://skategoals.com/bg/ai-support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skategoals.com/ai-support"/>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://skategoals.com/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skategoals.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://skategoals.com/bg/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skategoals.com/contact"/>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://skategoals.com/bg/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skategoals.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://skategoals.com/bg/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skategoals.com/contact"/>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://skategoals.com/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skategoals.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://skategoals.com/bg/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skategoals.com/privacy"/>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://skategoals.com/bg/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skategoals.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://skategoals.com/bg/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skategoals.com/privacy"/>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://skategoals.com/feedback</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skategoals.com/feedback"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://skategoals.com/bg/feedback"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skategoals.com/feedback"/>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://skategoals.com/bg/feedback</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skategoals.com/feedback"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://skategoals.com/bg/feedback"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skategoals.com/feedback"/>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

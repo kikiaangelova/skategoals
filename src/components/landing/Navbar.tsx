@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { LocaleLink as Link } from '@/components/LocaleLink';
 import { Button } from '@/components/ui/button';
 import { Moon, Sun, Menu, ArrowRight } from 'lucide-react';
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { SkateGoalsMark } from './SkateGoalsMark';
 import { cn } from '@/lib/utils';
+import { stripLocale } from '@/lib/localePaths';
 import { useLanguage } from '@/context/LanguageContext';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { usePublicMotion } from './PublicMotion';
@@ -44,7 +46,7 @@ export const Navbar: React.FC<NavbarProps> = ({ isDarkMode, onToggleDarkMode }) 
         {/* Desktop nav */}
         <nav className="hidden lg:flex min-w-0 items-stretch self-stretch">
           {NAV_LINKS.map((link) => {
-            const active = location.pathname === link.href;
+            const active = stripLocale(location.pathname) === link.href;
             return (
               <Link
                 key={link.href}
@@ -101,7 +103,7 @@ export const Navbar: React.FC<NavbarProps> = ({ isDarkMode, onToggleDarkMode }) 
               <SheetTitle className="flex min-h-11 items-center font-display">SkateGoals</SheetTitle>
               <nav className="mt-6 flex flex-col gap-1">
             {NAV_LINKS.map((link) => {
-              const active = location.pathname === link.href;
+              const active = stripLocale(location.pathname) === link.href;
               return (
                 <Link
                   key={link.href}

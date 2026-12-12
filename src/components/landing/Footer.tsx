@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { LocaleLink as Link } from '@/components/LocaleLink';
 import { ChevronDown } from 'lucide-react';
 import { SkateGoalsMark } from '@/components/landing/SkateGoalsMark';
 import { useLanguage } from '@/context/LanguageContext';
