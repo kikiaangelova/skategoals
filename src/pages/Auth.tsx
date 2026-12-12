@@ -10,6 +10,7 @@ import { Loader2, Mail, Lock, User, ArrowLeft, CheckCircle2, ShieldCheck } from 
 import { useToast } from '@/hooks/use-toast';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Seo } from '@/components/Seo';
+import { safeNextPath } from '@/lib/safeNext';
 import { lovable } from '@/integrations/lovable';
 import { Checkbox } from '@/components/ui/checkbox';
 import { SkateGoalsMark } from '@/components/landing/SkateGoalsMark';
@@ -93,7 +94,7 @@ const Auth: React.FC = () => {
     setGoogleLoading(true);
     try {
       const result = await lovable.auth.signInWithOAuth('google', {
-        redirect_uri: window.location.origin + (searchParams.get('next') || '/dashboard'),
+        redirect_uri: window.location.origin + (safeNextPath(searchParams.get('next'))),
       });
       if (result.error) {
         toast({
@@ -105,7 +106,7 @@ const Auth: React.FC = () => {
         return;
       }
       if (result.redirected) return;
-      navigate(searchParams.get('next') || '/dashboard');
+      navigate(safeNextPath(searchParams.get('next')));
     } catch (err) {
       toast({
         title: t('auth.toast.loginFailed'),
@@ -142,7 +143,7 @@ const Auth: React.FC = () => {
         title: t('auth.toast.welcomeBack.title'),
         description: t('auth.toast.welcomeBack.desc'),
       });
-      navigate(searchParams.get('next') || '/dashboard');
+      navigate(safeNextPath(searchParams.get('next')));
     }
   };
 
@@ -192,7 +193,7 @@ const Auth: React.FC = () => {
         title: t('auth.toast.created.title'),
         description: t('auth.toast.created.desc'),
       });
-      navigate(searchParams.get('next') || '/dashboard');
+      navigate(safeNextPath(searchParams.get('next')));
     }
   };
 
@@ -272,7 +273,7 @@ const Auth: React.FC = () => {
         title: t('auth.toast.passUpdated.title'),
         description: t('auth.toast.passUpdated.desc'),
       });
-      navigate(searchParams.get('next') || '/dashboard');
+      navigate(safeNextPath(searchParams.get('next')));
     }
   };
 

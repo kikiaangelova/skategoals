@@ -4,6 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { safeNextPath } from "@/lib/safeNext";
 import { BrowserRouter, Routes, Route, Navigate, useSearchParams } from "react-router-dom";
 import { AuthProvider, useAuth } from "@/context/AuthContext";
 import { LanguageProvider, useLanguage } from "@/context/LanguageContext";
@@ -57,7 +58,7 @@ const PublicRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user, loading } = useAuth();
   const [searchParams] = useSearchParams();
   if (loading) return <LoadingScreen />;
-  if (user) { const next = searchParams.get('next'); return <Navigate to={next === '/dashboard?action=open-psych' || next === '/parent-confirm' ? next : '/dashboard'} replace />; }
+  if (user) return <Navigate to={safeNextPath(searchParams.get('next'))} replace />;
   return <>{children}</>;
 };
 

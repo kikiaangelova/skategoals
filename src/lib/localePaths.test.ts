@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isBgPath, isLocalizedPublicPath, localizePath, stripLocale, LOCALIZED_PUBLIC_PATHS } from './localePaths';
+import { isCrawlerUserAgent, isBgPath, isLocalizedPublicPath, localizePath, stripLocale, LOCALIZED_PUBLIC_PATHS } from './localePaths';
 import sitemap from '../../public/sitemap.xml?raw';
 
 describe('public page addresses per language', () => {
@@ -41,5 +41,13 @@ describe('public page addresses per language', () => {
     const bg = (sitemap.match(/hreflang="bg"/g) || []).length;
     expect(en).toBe(locs.length);
     expect(bg).toBe(locs.length);
+  });
+
+  it('recognises crawlers so an English address stays English for them', () => {
+    expect(isCrawlerUserAgent('Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)')).toBe(true);
+    expect(isCrawlerUserAgent('Mozilla/5.0 (compatible; bingbot/2.0)')).toBe(true);
+    expect(isCrawlerUserAgent('facebookexternalhit/1.1')).toBe(true);
+    expect(isCrawlerUserAgent('Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Version/17.0 Mobile/15E148 Safari/604.1')).toBe(false);
+    expect(isCrawlerUserAgent('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36')).toBe(false);
   });
 });

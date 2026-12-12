@@ -135,7 +135,7 @@ const Forum: React.FC<{ bg: boolean }> = ({ bg }) => {
             <div className="min-w-0 flex-1"><p className="truncate text-[15px] font-bold">{p.nickname}</p><p className="text-[13px] text-muted-foreground">{fmt(p.created_at)}</p></div>
             {!p.mine && <button type="button" onClick={() => report({ post_id: p.id })} aria-label={bg ? 'Сигнализирай' : 'Report'} className="flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground hover:bg-secondary"><Flag className="h-4 w-4" /></button>}
           </div>
-          {p.status === 'pending' && <p className="rounded-xl bg-secondary px-3 py-2 text-[13px] font-semibold">{bg ? 'Чака преглед. Виждаш я само ти.' : 'Waiting for review. Only you can see it.'}</p>}
+          {p.status === 'pending' && <p className="rounded-xl bg-secondary px-3 py-2 text-[13px] font-semibold">{bg ? 'Чака преглед. Другите още не я виждат.' : 'Waiting for review. Other members can\'t see it yet.'}</p>}
           <p className="whitespace-pre-wrap break-words text-[15px]">{p.body}</p>
           {p.comments.length > 0 && <ul className="space-y-2 border-t border-border pt-3">{p.comments.map(c => (
             <li key={c.id} className="flex gap-2 text-[14px]"><AvatarBadge k={c.avatar_key} size="sm" />

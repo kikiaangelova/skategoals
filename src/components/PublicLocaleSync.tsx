@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
-import { isBgPath, isLocalizedPublicPath, localizePath } from '@/lib/localePaths';
+import { isBgPath, isCrawlerUserAgent, isLocalizedPublicPath, localizePath } from '@/lib/localePaths';
 
 /**
  * Keeps the address and the language of public pages in step.
@@ -29,7 +29,8 @@ export const PublicLocaleSync = () => {
     const urlLang = isBgPath(pathname) ? 'bg' : 'en';
     if (urlLang === language) return;
     const follow = () => navigate(localizePath(pathname, language) + search + hash, { replace: true });
-    if (langChanged && !pathChanged) follow();
+    if (!user && isCrawlerUserAgent(navigator.userAgent)) setLanguage(urlLang);
+    else if (langChanged && !pathChanged) follow();
     else if (urlLang === 'bg' && !user) setLanguage('bg');
     else follow();
   }, [pathname, search, hash, language, user, loading, navigate, setLanguage]);

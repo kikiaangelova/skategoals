@@ -6,6 +6,10 @@ export const LOCALIZED_PUBLIC_PATHS = [
   '/ai-support', '/contact', '/privacy', '/feedback', '/pilot',
 ] as const;
 
+/** Search and preview crawlers: for them the address alone decides the language. */
+export const isCrawlerUserAgent = (userAgent: string): boolean =>
+  /bot\b|bot\/|crawl|spider|slurp|prerender|facebookexternalhit|whatsapp|telegram|linkedin|embedly|headlesschrome|lighthouse|gptbot|chatgpt|claude|perplexity/i.test(userAgent);
+
 const trim = (p: string) => (p.length > 1 && p.endsWith('/') ? p.slice(0, -1) : p);
 
 export const isBgPath = (pathname: string): boolean => {

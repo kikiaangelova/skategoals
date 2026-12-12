@@ -5,6 +5,7 @@ import { PHASE3_DICT } from './dictPhase3';
 import { PHASEB_DICT } from './dictPhaseB';
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { resolveInitialLanguage } from '@/lib/initialLanguage';
+import { isBgPath, isCrawlerUserAgent, isLocalizedPublicPath } from '@/lib/localePaths';
 
 export type Language = 'en' | 'bg';
 
@@ -1278,6 +1279,12 @@ const isLanguage = (val: unknown): val is Language =>
   typeof val === 'string' && (SUPPORTED as ReadonlyArray<string>).includes(val);
 
 const detectInitialLanguage = (): Language => {
+  try {
+    // A crawler reads each public address in that address's own language.
+    if (isCrawlerUserAgent(navigator.userAgent) && isLocalizedPublicPath(window.location.pathname)) {
+      return isBgPath(window.location.pathname) ? 'bg' : 'en';
+    }
+  } catch { /* fall through */ }
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     return resolveInitialLanguage(saved, navigator.language);

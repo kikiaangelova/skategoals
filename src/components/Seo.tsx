@@ -4,6 +4,10 @@ import { useLocation } from 'react-router-dom';
 import { isBgPath, isLocalizedPublicPath, localizePath } from '@/lib/localePaths';
 
 const SITE = 'https://skategoals.com';
+const STATIC_DEFAULTS = ['meta[name="description"]', 'link[rel="canonical"]', 'meta[property="og:title"]',
+  'meta[property="og:description"]', 'meta[property="og:url"]', 'meta[property="og:type"]', 'meta[property="og:image"]',
+  'meta[property="og:locale"]', 'meta[name="twitter:card"]', 'meta[name="twitter:title"]', 'meta[name="twitter:description"]',
+  'meta[name="twitter:image"]'].map((sel) => `${sel}:not([data-rh])`).join(', ');
 
 interface SeoProps {
   title: string;
@@ -32,6 +36,11 @@ export const Seo: React.FC<SeoProps> = ({
   noindex = false,
 }) => {
   const { pathname } = useLocation();
+  // The starter HTML carries home-page defaults for fetchers that do not run the page.
+  // Once a page sets its own tags, drop those defaults so each tag exists once.
+  React.useEffect(() => {
+    document.head.querySelectorAll(STATIC_DEFAULTS).forEach((node) => node.remove());
+  }, []);
   const clean = path.startsWith('/') ? path : `/${path}`;
   // Public pages have an English and a Bulgarian address; each names itself as canonical.
   const localized = !noindex && isLocalizedPublicPath(clean);

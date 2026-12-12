@@ -301,7 +301,7 @@ const SkaterSpace: React.FC<{ bg: boolean; member: Member; onOpenSupport: () => 
               </div>
               {!p.mine && <button type="button" onClick={() => report({ post_id: p.id })} aria-label={bg ? 'Сигнализирай' : 'Report'} className="flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground hover:bg-secondary"><Flag className="h-4 w-4" /></button>}
             </div>
-            {p.status === 'pending' && <p className="rounded-xl bg-secondary px-3 py-2 text-[13px] font-semibold text-foreground">{bg ? 'Чака преглед. Виждаш я само ти.' : 'Waiting for review. Only you can see it.'}</p>}
+            {p.status === 'pending' && <p className="rounded-xl bg-secondary px-3 py-2 text-[13px] font-semibold text-foreground">{bg ? 'Чака преглед. Другите още не я виждат.' : 'Waiting for review. Other members can\'t see it yet.'}</p>}
             {p.kind === 'win' && p.template_key && <p className="flex items-center gap-2 text-[17px] font-extrabold text-foreground"><Trophy className="h-5 w-5 text-[hsl(var(--coral))]" />{bg ? TEMPLATES[p.template_key].bg : TEMPLATES[p.template_key].en}</p>}
             {p.body && <p className="whitespace-pre-wrap break-words text-[15px] text-foreground">{p.body}</p>}
             {p.status === 'published' && <>
