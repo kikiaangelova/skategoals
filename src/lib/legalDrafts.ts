@@ -33,7 +33,7 @@ export const LEGAL_DRAFTS: LegalDraft[] = [
       title: "Политика за поверителност",
       summary: "Какви данни обработва SkateGoals, защо и какви права имаш. Действащото обяснение за поверителността остава на страница „Поверителност“.",
       points: [
-        "Администратор на данните: [ЗА УТОЧНЯВАНЕ]. Данни за контакт по въпроси за лични данни: [ЗА УТОЧНЯВАНЕ].",
+        "Администратор на данните: [ЗА УТОЧНЯВАНЕ]. Контакт по въпроси за поверителността: kikiaangelova@gmail.com. Този контакт не установява самоличността на администратора на данните.",
         "Данни за акаунта: имейл и данни за вход, както и това, което попълниш в профила си (име, възраст, категория, клуб, години на лед, снимка, ако качиш).",
         "Тренировки, цели и равносметки: записите от тренировки, целите, седмичните прегледи, подготовката за състезания, статусът на елементите и бележките, които запазваш.",
         "AI обработка: когато пишеш на AI Coach или на подкрепата по спортна психология, съобщението ти и част от спортния ти контекст се изпращат към външна AI услуга, за да се генерира отговор. Доставчик и условия на обработката: [ЗА УТОЧНЯВАНЕ].",
@@ -58,7 +58,7 @@ export const LEGAL_DRAFTS: LegalDraft[] = [
       title: "Privacy Policy",
       summary: "What data SkateGoals processes, why, and what rights you have. The privacy explanation currently in effect stays on the Privacy page.",
       points: [
-        "Data controller: [TO BE CONFIRMED]. Contact for personal data questions: [TO BE CONFIRMED].",
+        "Data controller: [TO BE CONFIRMED]. Contact for privacy questions: kikiaangelova@gmail.com. This contact does not establish the identity of the data controller.",
         "Account data: email and sign-in details, plus what you add to your profile (name, age, category, club, years on ice, a photo if you upload one).",
         "Training, goals and reflections: training entries, goals, weekly reviews, competition preparation, element statuses and the notes you save.",
         "AI processing: when you write to the AI Coach or the sport psychology support, your message and part of your skating context are sent to an external AI service to generate a reply. Provider and processing terms: [TO BE CONFIRMED].",
@@ -286,7 +286,7 @@ export const LEGAL_DRAFTS: LegalDraft[] = [
         "Докладване: всяка публикация в общността може да бъде докладвана и се преглежда от модератор.",
         "При притеснение говори с възрастен, на когото имаш доверие, или със специалист. В България линията за деца е 116 111, а при опасност се обади на 112 или на местния спешен номер.",
         "Без натиск: никой не бива да те кара да тренираш с болка, да се храниш по-малко или да правиш опасни предизвикателства.",
-        "Ред за сигнали до екипа, отговорно лице и връзка с компетентни органи: [ЗА УТОЧНЯВАНЕ].",
+        "Контакт по въпроси за безопасността: kikiaangelova@gmail.com. Ред за сигнали до екипа, отговорно лице и връзка с компетентни органи: [ЗА УТОЧНЯВАНЕ].",
         "Проверка на възрастта: в момента възрастта се посочва от потребителя. Допълнителни мерки: [ЗА УТОЧНЯВАНЕ].",
       ],
       open: [
@@ -305,7 +305,7 @@ export const LEGAL_DRAFTS: LegalDraft[] = [
         "Reporting: any community post can be reported and is reviewed by a moderator.",
         "If something worries you, talk to an adult you trust or a professional. In Bulgaria the child helpline is 116 111. In danger, call 112 or your local emergency number.",
         "No pressure: nobody should push you to train through pain, eat less or take on dangerous challenges.",
-        "How to raise a concern with the team, the responsible person and contact with authorities: [TO BE CONFIRMED].",
+        "Contact for safety concerns: kikiaangelova@gmail.com. How to raise a concern with the team, the responsible person and contact with authorities: [TO BE CONFIRMED].",
         "Age checks: age is currently stated by the user. Additional measures: [TO BE CONFIRMED].",
       ],
       open: [
