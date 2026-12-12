@@ -105,7 +105,7 @@ export const JoinFlow: React.FC<{ bg: boolean; existing: Member | null; onDone: 
           <span className="block text-[13px] font-semibold text-muted-foreground">{bg ? 'Години' : 'Age'}</span>
           <input inputMode="numeric" disabled={!!existing} value={age} onChange={e => setAge(e.target.value.replace(/\D/g, '').slice(0, 2))} className="h-12 w-28 rounded-xl border border-input bg-background px-3 text-[15px]" />
         </label>
-        <p className="text-[13px] text-muted-foreground">{bg ? 'Ролята и годините не се сменят после. Не се показват на никого.' : 'Role and age cannot be changed later. Nobody else sees them.'}</p>
+        <p className="text-[13px] text-muted-foreground">{bg ? 'Ролята и годините не се сменят после. Не се показват в общността.' : 'Role and age cannot be changed later. They are not shown in the community.'}</p>
       </section>
 
       <section className="rink-card space-y-3 p-5">

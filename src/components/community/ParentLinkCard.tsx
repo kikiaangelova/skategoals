@@ -99,7 +99,7 @@ export const ParentLinkCard: React.FC<{ bg: boolean; underAge?: boolean; onChang
               <Switch checked={share[k]} onCheckedChange={v => toggle(k, v)} />
             </label>
           ))}
-          <p className="text-[13px] text-muted-foreground">{bg ? 'Разговорите с AI асистента, записите и бележките от тренировките никога не се споделят.' : 'AI conversations, training entries and notes are never shared.'}</p>
+          <p className="text-[13px] text-muted-foreground">{bg ? 'Разговорите с AI асистента, записите и бележките от тренировките не са част от това, което родителят вижда.' : 'AI conversations, training entries and notes are not part of what a parent can see.'}</p>
         </div>
       )}
     </section>

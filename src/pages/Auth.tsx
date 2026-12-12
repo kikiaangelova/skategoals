@@ -280,7 +280,7 @@ const Auth: React.FC = () => {
   if (view === 'reset') {
     return (
       <div className="auth-edge">
-        <Seo title={t('seo.auth.reset.title')} description={t('seo.auth.reset.desc')} path="/auth?mode=reset" />
+        <Seo title={t('seo.auth.reset.title')} description={t('seo.auth.reset.desc')} path="/auth?mode=reset" noindex />
         <div className="auth-edge-layout">
           <AuthVisual tagline={t('auth.tagline')} />
           <div className="auth-edge-form"><div className="w-full max-w-md">
@@ -359,7 +359,7 @@ const Auth: React.FC = () => {
   if (view === 'forgot') {
     return (
       <div className="auth-edge">
-        <Seo title={t('seo.auth.forgot.title')} description={t('seo.auth.forgot.desc')} path="/auth?mode=forgot" />
+        <Seo title={t('seo.auth.forgot.title')} description={t('seo.auth.forgot.desc')} path="/auth?mode=forgot" noindex />
         <div className="auth-edge-layout">
           <AuthVisual tagline={t('auth.tagline')} />
           <div className="auth-edge-form"><div className="w-full max-w-md">
@@ -457,7 +457,7 @@ const Auth: React.FC = () => {
   // Main auth view
   return (
     <div className="auth-edge">
-      <Seo title={t('seo.auth.title')} description={t('seo.auth.desc')} path="/auth" />
+      <Seo title={t('seo.auth.title')} description={t('seo.auth.desc')} path="/auth" noindex />
       <div className="auth-edge-layout">
         <AuthVisual tagline={t('auth.tagline')} />
         <div className="auth-edge-form"><div className="w-full max-w-md">

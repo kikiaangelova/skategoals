@@ -27,8 +27,8 @@ export const PHASE2_DICT: Record<string, { en: string; bg: string }> = {
 
   'ob.s1.title': { en: 'Start with the basics', bg: 'Да започнем с основното' },
   'ob.s1.sub': {
-    en: 'These details help SkateGoals show relevant prompts. Your entries are private by default.',
-    bg: 'Тези данни помагат на SkateGoals да показва подходящи въпроси. Записките са лични по подразбиране.',
+    en: 'These details help SkateGoals show relevant prompts. Your entries are saved to your own account.',
+    bg: 'Тези данни помагат на SkateGoals да показва подходящи въпроси. Записките се пазят в твоя профил.',
   },
   'ob.s1.name': { en: 'What should we call you?', bg: 'Как да се обръщаме към теб?' },
   'ob.s1.namePh': { en: 'Your name', bg: 'Твоето име' },

@@ -11,8 +11,8 @@ export const PHASEB_DICT: Record<string, PhaseBEntry> = {
   'voice.failed':    { en: 'Voice input did not work. You can type instead.', bg: 'Гласовото въвеждане не се получи. Можеш да напишеш текста.' },
   'voice.nospeech':  { en: 'Nothing was picked up. Try again.', bg: 'Нищо не се чу. Пробвай пак.' },
   'voice.hint': {
-    en: 'Voice becomes editable text. Audio is not stored.',
-    bg: 'Гласът се превръща в текст за редакция. Аудиото не се пази.',
+    en: 'Voice becomes editable text. SkateGoals saves only the text.',
+    bg: 'Гласът се превръща в текст за редакция. SkateGoals пази само текста.',
   },
 
   // ── Goals (one system) ──

@@ -168,7 +168,7 @@ export const LandingPage: React.FC<LandingPageProps> = () => {
       <section className="relative z-10 px-5 md:px-8 py-14 md:py-20 border-t border-border/50">
         <div className="max-w-2xl mx-auto">
           <Lock className="w-5 h-5 text-primary mb-5" aria-hidden />
-          <span className="energy-sticker mb-6">{language === 'bg' ? 'ЛИЧНО ПО ПОДРАЗБИРАНЕ' : 'PRIVATE BY DEFAULT'}</span>
+          <span className="energy-sticker mb-6">{language === 'bg' ? 'ТИ ИЗБИРАШ КАКВО СПОДЕЛЯШ' : 'YOU CHOOSE WHAT TO SHARE'}</span>
           <p className={kicker}>{t('lp.priv.kicker')}</p>
           <h2 className="mt-4 mb-4 text-2xl md:text-3xl font-bold tracking-tight text-foreground leading-tight">
             {t('lp.priv.title')}

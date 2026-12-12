@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { useLanguage } from '@/context/LanguageContext';
 import { Button } from '@/components/ui/button';
+import { Seo } from '@/components/Seo';
 
 export default function Unsubscribe() {
   const { language } = useLanguage();
@@ -21,5 +22,5 @@ export default function Unsubscribe() {
     const { data, error } = await supabase.functions.invoke('handle-email-unsubscribe', { body: { token } });
     setState(!error && (data?.success || data?.reason === 'already_unsubscribed') ? 'done' : 'error');
   }
-  return <main className="min-h-screen bg-background px-5 py-20 text-foreground"><div className="mx-auto max-w-xl"><Link to="/" className="inline-flex min-h-11 items-center text-lg font-semibold">SkateGoals</Link><h1 className="mt-8 text-3xl font-bold">{bg ? 'Настройки за имейли' : 'Email preferences'}</h1><p role="status" className="my-6 text-muted-foreground">{state === 'loading' ? (bg ? 'Зарежда се…' : 'Loading…') : state === 'done' ? (bg ? 'Имейлите са спрени.' : 'You have unsubscribed.') : state === 'error' ? (bg ? 'Линкът е невалиден или е изтекъл.' : 'This link is invalid or expired.') : (bg ? 'Потвърди, за да спреш тези имейли.' : 'Confirm to stop these emails.')}</p>{state === 'valid' && <Button onClick={confirm} className="h-11">{bg ? 'Спри имейлите' : 'Confirm unsubscribe'}</Button>}</div></main>;
+  return <main className="min-h-screen bg-background px-5 py-20 text-foreground"><Seo title={bg ? 'Настройки за имейли. SkateGoals' : 'Email preferences. SkateGoals'} description={bg ? 'Спри имейлите от SkateGoals.' : 'Stop emails from SkateGoals.'} path="/unsubscribe" noindex /><div className="mx-auto max-w-xl"><Link to="/" className="inline-flex min-h-11 items-center text-lg font-semibold">SkateGoals</Link><h1 className="mt-8 text-3xl font-bold">{bg ? 'Настройки за имейли' : 'Email preferences'}</h1><p role="status" className="my-6 text-muted-foreground">{state === 'loading' ? (bg ? 'Зарежда се…' : 'Loading…') : state === 'done' ? (bg ? 'Имейлите са спрени.' : 'You have unsubscribed.') : state === 'error' ? (bg ? 'Линкът е невалиден или е изтекъл.' : 'This link is invalid or expired.') : (bg ? 'Потвърди, за да спреш тези имейли.' : 'Confirm to stop these emails.')}</p>{state === 'valid' && <Button onClick={confirm} className="h-11">{bg ? 'Спри имейлите' : 'Confirm unsubscribe'}</Button>}</div></main>;
 }
