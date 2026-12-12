@@ -28,10 +28,6 @@ const Home: React.FC = () => {
           title={t('seo.home.title')}
           description={t('seo.home.desc')}
           path="/"
-          jsonLd={[
-            { "@context": "https://schema.org", "@type": "WebSite", name: "SkateGoals", url: "https://skategoals.com/" },
-            { "@context": "https://schema.org", "@type": "Organization", name: "SkateGoals", url: "https://skategoals.com/", logo: "https://skategoals.com/og-image.png" },
-          ]}
         />
         <LandingPage 
           onGetStarted={() => navigate('/auth')} 

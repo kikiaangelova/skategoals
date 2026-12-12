@@ -119,8 +119,8 @@ export const dict: Dict = {
   'finalCta.welcomeBack': { en: 'Back on the ice', bg: 'Отново на леда' },
 
   // ───── Landing (rebuilt hero + sections) ─────
-  'seo.home.title': { en: 'SkateGoals. Reflect. Train. Perform.', bg: 'SkateGoals. Рефлексия. Тренировка. Представяне.' },
-  'seo.home.desc': { en: 'A digital journaling and mental-training space for ambitious figure skaters. Track mindset, training and performance with AI support.', bg: 'Дигитален дневник и ментална подготовка за амбициозни фигуристи. Следи мислите, тренировките и представянето си с AI подкрепа.' },
+  'seo.home.title': { en: 'SkateGoals | Training log and mental preparation for figure skaters', bg: 'SkateGoals | Тренировъчен дневник и ментална подготовка за фигуристи' },
+  'seo.home.desc': { en: 'SkateGoals is a figure skating training log with goals, weekly review, competition prep and AI tools informed by sport psychology. For skaters aged 14 and older.', bg: 'SkateGoals е тренировъчен дневник за фигурно пързаляне с цели, седмичен преглед, подготовка за състезание и AI инструменти, стъпили на спортната психология. За фигуристи над 14 години.' },
   'seo.dashboard.title': { en: 'Skater Dashboard. SkateGoals', bg: 'Табло на фигуриста. SkateGoals' },
   'seo.dashboard.desc': { en: 'Your private SkateGoals dashboard: log training sessions, track jumps, journal your mindset and chat with your AI Coach.', bg: 'Личното ти пространство в SkateGoals: записвай тренировки, следи скоковете, води дневник и говори с AI подкрепа.' },
   'land.chip': { en: 'Mental training for figure skaters', bg: 'Ментална подготовка за фигуристи' },

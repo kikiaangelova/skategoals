@@ -9,7 +9,7 @@ import { useLanguage } from '@/context/LanguageContext';
 
 const HowItWorks: React.FC = () => {
   const [isDarkMode, setIsDarkMode] = useState(false);
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   useEffect(() => {
     if (isDarkMode) {
@@ -31,7 +31,13 @@ const HowItWorks: React.FC = () => {
     <div className={isDarkMode ? "dark" : ""}>
       <div className="public-editorial min-h-screen bg-background">
         <Navbar isDarkMode={isDarkMode} onToggleDarkMode={() => setIsDarkMode(!isDarkMode)} />
-        <Seo title="How SkateGoals Works. Train, Track, Reflect, Prepare" description="The SkateGoals loop: log a session, reflect, choose the next focus, review the week, prepare for competition, reset. Two distinct AI roles support planning and mental performance." path="/how-it-works" />
+        <Seo
+          title={language === 'bg' ? 'Как работи SkateGoals | Дневник за фигурно пързаляне стъпка по стъпка' : 'How SkateGoals Works | A figure skating training log, step by step'}
+          description={language === 'bg'
+            ? 'Записваш тренировката, казваш как е минала, избираш следващия фокус, преглеждаш седмицата и се готвиш за състезание. Така работи SkateGoals за фигуристи.'
+            : 'Log a session, say how it went, choose the next focus, review the week and get ready to compete. This is how SkateGoals works for figure skaters.'}
+          path="/how-it-works"
+        />
 
         <section className="px-6 md:px-12 pt-20 pb-16 md:pt-28 md:pb-20">
           <div className="max-w-3xl mx-auto text-center">

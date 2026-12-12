@@ -1,21 +1,21 @@
 # SkateGoals
 
-> A private performance companion for competitive figure skaters aged 14 and older. SkateGoals connects training logs, goals, reflection, competition preparation and mental performance in one athlete-owned system, with two distinct AI roles: an AI Coach for planning and next steps, and a sport-psychology-informed companion for confidence, focus and competition nerves.
+> SkateGoals is a training log and mental preparation app for figure skaters aged 14 and older, in English and Bulgarian. It brings training notes, goals, weekly review and competition preparation into one place, with two separate AI roles: an AI Coach for planning and next steps, and AI tools informed by sport psychology for confidence, focus and competition pressure.
 
-SkateGoals is not a diary, a social network or a jump-analytics product. It supports the space between training and performance: what the athlete learns, plans, processes and carries into the next session. AI support inside the product is AI — it does not replace a coach, a psychologist or a doctor.
+Training notes and reflections belong to the skater's own account and are private by default. SkateGoals also has an optional moderated community for signed-in skaters and parents, which is separate from the training notes. A skater can invite a parent by email and chooses what to share. The AI support is AI: it does not replace a coach, a psychologist or a doctor, it is not therapy and it is not an emergency service. SkateGoals is not a jump or video analytics product.
+
+SkateGoals is built by Kirilka Angelova, trainer, mentor and founder, who holds a Certificate in Sport Psychology for Athletes Development from Barça Innovation Hub (2026).
 
 ## Pages
 
-- [Home](/): What SkateGoals connects, the two AI roles, the training loop and privacy.
-- [About](/about): Why SkateGoals exists, the product principles and who it is for.
-- [How It Works](/how-it-works): The loop — train, track, reflect, set goals, prepare, reset.
-- [Features](/features): Training journal, goals, weekly review, competition prep, mindset tools, jump and element tracking, progress.
-- [Sport Psychology](/sport-psychology): Practical performance exercises — cue words, breathing, grounding, controllables, process goals, reset routines.
-- [AI Support](/ai-support): The two AI roles, what each one does, and their explicit limits.
-- [Contact](/contact): Reach the SkateGoals team.
-- [Feedback](/feedback): Private product feedback from signed-in athletes.
-- [Privacy](/privacy): How athlete data is handled.
+- [Home](https://skategoals.com/): What SkateGoals is, who it is for and what is inside.
+- [About](https://skategoals.com/about): Why SkateGoals exists, who builds it and the principles behind it.
+- [How It Works](https://skategoals.com/how-it-works): The steps from logging a session to preparing for a competition.
+- [Features](https://skategoals.com/features): Training log, goals, weekly review, competition prep, mental preparation, jump and element tracking, progress.
+- [Sport Psychology](https://skategoals.com/sport-psychology): Practical exercises for confidence, focus, pre-start routines and the mental side of coming back from injury.
+- [AI Support](https://skategoals.com/ai-support): The two AI roles, what each one does and their limits.
 
 ## Optional
 
-- [Journal](/journal): Public preview of the reflection experience.
+- [Contact](https://skategoals.com/contact): Write to SkateGoals.
+- [Privacy](https://skategoals.com/privacy): How personal data is handled.

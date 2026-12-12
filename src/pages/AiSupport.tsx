@@ -43,8 +43,10 @@ const AiSupport: React.FC = () => {
       <div className="min-h-screen bg-background">
         <Navbar isDarkMode={isDarkMode} onToggleDarkMode={() => setIsDarkMode(!isDarkMode)} />
         <Seo
-          title="AI support in SkateGoals. Two roles, clear limits"
-          description="SkateGoals includes two separate AI roles: an AI Coach for goals, planning and next steps, and a sport-psychology-informed companion for confidence, focus and competition nerves."
+          title={language === 'bg' ? 'AI подкрепа в SkateGoals | Две роли с ясни граници' : 'AI Support in SkateGoals | Two roles, clear limits'}
+          description={language === 'bg'
+            ? 'В SkateGoals има две отделни AI роли за фигуристи: AI Coach за цели и следващи стъпки и AI инструменти, стъпили на спортната психология. Не заместват треньор, психолог или лекар.'
+            : 'SkateGoals has two separate AI roles for figure skaters: an AI Coach for goals and next steps, and AI tools informed by sport psychology. Neither replaces a coach, a psychologist or a doctor.'}
           path="/ai-support"
         />
 

@@ -86,9 +86,24 @@ const About: React.FC = () => {
       <div className="public-editorial min-h-screen bg-background">
         <Navbar isDarkMode={isDarkMode} onToggleDarkMode={() => setIsDarkMode(!isDarkMode)} />
         <Seo
-          title={bg ? 'За SkateGoals | Историята зад продукта' : 'About SkateGoals | Our Story'}
-          description="Why SkateGoals exists: one athlete-owned system connecting training, goals, reflection, competition preparation and mental performance for figure skaters aged 14 and older."
+          title={bg ? 'За SkateGoals | Кой стои зад приложението за фигуристи' : 'About SkateGoals | Who builds the figure skating app'}
+          description={bg
+            ? 'Защо съществува SkateGoals и кой го прави: Кирилка Ангелова, обучител и ментор със сертификат по спортна психология за развитие на спортисти от Barça Innovation Hub.'
+            : 'Why SkateGoals exists and who builds it: Kirilka Angelova, trainer and mentor holding a Certificate in Sport Psychology for Athletes Development from Barça Innovation Hub.'}
           path="/about"
+          jsonLd={{
+            '@context': 'https://schema.org',
+            '@type': 'Person',
+            name: 'Kirilka Angelova',
+            jobTitle: 'Founder of SkateGoals',
+            worksFor: { '@type': 'Organization', name: 'SkateGoals', url: 'https://skategoals.com/' },
+            hasCredential: {
+              '@type': 'EducationalOccupationalCredential',
+              name: 'Certificate in Sport Psychology for Athletes Development',
+              credentialCategory: 'certificate',
+              recognizedBy: { '@type': 'Organization', name: 'Barça Innovation Hub' },
+            },
+          }}
         />
 
         <section className="border-b border-border/50">
@@ -120,7 +135,7 @@ const About: React.FC = () => {
             <h2 className="text-2xl md:text-3xl font-bold mb-6">{bg ? 'Кой стои зад SkateGoals' : 'Who builds SkateGoals'}</h2>
             <div className="flex flex-col gap-6 sm:flex-row">
               <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full border border-border bg-muted text-xl font-semibold" aria-hidden>KA</div>
-              <p className="text-base text-foreground/80 leading-relaxed">{bg ? 'Направено на пързалката, не в офис. Кирилка Ангелова: обучител, ментор на млади хора от 2010 г. и майка на състезателка. SkateGoals е това, което ни трябваше след тренировка и не намерихме.' : "Made at the rink, not in an office. Kirilka Angelova: trainer, mentor to young people since 2010 and a skater's mom. SkateGoals is what we needed after practice and could not find."}</p>
+              <p className="text-base text-foreground/80 leading-relaxed">{bg ? 'Кирилка Ангелова, обучител, ментор и създател на SkateGoals, със сертификат по спортна психология за развитие на спортисти от Barça Innovation Hub (2026 г.). Ментор на млади хора от 2010 г. и майка на състезателка. SkateGoals е това, което ни трябваше след тренировка и не намерихме.' : "Kirilka Angelova, trainer, mentor and founder of SkateGoals, holding a Certificate in Sport Psychology for Athletes Development from Barça Innovation Hub (2026). Mentor to young people since 2010 and a skater's mom. SkateGoals is what we needed after practice and could not find."}</p>
             </div>
           </div>
         </section>
