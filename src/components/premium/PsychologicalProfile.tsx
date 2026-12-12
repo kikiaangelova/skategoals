@@ -3,7 +3,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { useJournalEntries } from '@/hooks/useSupabaseData';
 import { Brain, Heart, Shield, Sparkles, TrendingUp, Activity } from 'lucide-react';
-import { differenceInCalendarDays, subDays } from 'date-fns';
+import { differenceInCalendarDays } from 'date-fns';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface MetricProps {
   icon: React.ReactNode;
@@ -40,6 +41,14 @@ const Metric: React.FC<MetricProps> = ({ icon, label, value, description, tone }
 
 export const PsychologicalProfile: React.FC = () => {
   const { data: entries = [], isLoading } = useJournalEntries();
+  const { language } = useLanguage();
+  const bg = language === 'bg';
+  const L = (en: string, b: string) => (bg ? b : en);
+  const heading = L('Personal Insights & Trends', 'Лични наблюдения и тенденции');
+  const notAssessment = L(
+    'Simple summaries of what you wrote in your journal. They are not a validated psychological assessment and not a diagnosis.',
+    'Прости обобщения на записаното в дневника ти. Не са валидирана психологическа оценка и не са диагноза.'
+  );
 
   const profile = useMemo(() => {
     if (entries.length === 0) return null;
@@ -118,7 +127,7 @@ export const PsychologicalProfile: React.FC = () => {
     return (
       <Card className="border-premium/15">
         <CardContent className="pt-6 text-center text-sm text-muted-foreground">
-          Loading your profile...
+          {L('Loading...', 'Зареждане...')}
         </CardContent>
       </Card>
     );
@@ -130,9 +139,12 @@ export const PsychologicalProfile: React.FC = () => {
         <CardContent className="pt-6 text-center space-y-3">
           <Brain className="w-8 h-8 mx-auto text-premium/60" />
           <div>
-            <h3 className="font-medium text-foreground">Your psychological profile</h3>
+            <h3 className="font-medium text-foreground">{heading}</h3>
             <p className="text-sm text-muted-foreground mt-1">
-              Add a few journal entries to begin seeing your mental patterns.
+              {L('Add a few journal entries to see simple summaries of your own notes here.', 'Добави няколко записа в дневника и тук ще видиш кратки обобщения на собствените си бележки.')}
+            </p>
+            <p className="text-xs text-muted-foreground mt-2">
+              {notAssessment}
             </p>
           </div>
         </CardContent>
@@ -145,63 +157,63 @@ export const PsychologicalProfile: React.FC = () => {
       <CardHeader className="pb-3">
         <div className="flex items-center gap-2 text-reflect">
           <Brain className="w-4 h-4" />
-          <span className="text-xs font-medium uppercase tracking-wide">Psychological Profile</span>
+          <span className="text-xs font-medium tracking-wide">{heading}</span>
         </div>
         <CardTitle className="text-base font-medium text-foreground">
-          A gentle picture of your inner training
+          {L('What your recent entries show', 'Какво показват последните ти записи')}
         </CardTitle>
         <p className="text-xs text-muted-foreground">
-          Based on {profile.sampleSize} recent journal entries.
+          {L(`Based on ${profile.sampleSize} recent journal entries.`, `На база последните ${profile.sampleSize} записа в дневника.`)} {notAssessment}
         </p>
       </CardHeader>
 
       <CardContent className="grid gap-3 sm:grid-cols-2">
         <Metric
           icon={<Activity className="w-4 h-4" />}
-          label="Consistency"
+          label={L('Journal regularity', 'Редовност на записите')}
           value={profile.consistency}
-          description="How regularly you've been showing up to reflect."
+          description={L('Share of recent days with at least one journal entry.', 'Каква част от последните дни имат поне един запис.')}
           tone="premium"
         />
         <Metric
           icon={<Shield className="w-4 h-4" />}
-          label="Resilience"
+          label={L('After harder days (experimental)', 'След по-трудни дни (експериментално)')}
           value={profile.resilience}
-          description="How you bounce back after tough days or breaks."
+          description={L('A rough estimate of how often a harder day or a break was followed by another entry. It does not measure resilience.', 'Груба оценка колко често след по-труден ден или пауза има следващ запис. Не измерва психическа устойчивост.')}
           tone="success"
         />
         <Metric
           icon={<Heart className="w-4 h-4" />}
-          label="Emotional balance"
+          label={L('Mood ratings', 'Оценки на настроението')}
           value={profile.emotional}
-          description="Your average emotional state in recent sessions."
+          description={L('Average of the mood ratings you gave yourself, shown as a percent.', 'Средно от оценките, които си даваш за настроението, показано в проценти.')}
           tone="reflect"
         />
         <Metric
           icon={<Sparkles className="w-4 h-4" />}
-          label="Confidence"
+          label={L('Confidence ratings', 'Оценки на увереността')}
           value={profile.confidence}
-          description="How self-assured you've felt while training."
+          description={L('Average of your own confidence ratings.', 'Средно от собствените ти оценки за увереност.')}
           tone="gold"
         />
         <Metric
           icon={<TrendingUp className="w-4 h-4" />}
-          label="Focus"
+          label={L('Focus ratings', 'Оценки на фокуса')}
           value={profile.focus}
-          description="Your ability to stay present during practice."
+          description={L('Average of your own focus ratings.', 'Средно от собствените ти оценки за фокус.')}
           tone="premium"
         />
         <Metric
           icon={<Brain className="w-4 h-4" />}
-          label="Self-awareness"
+          label={L('Entries with a reflection', 'Записи с размисъл')}
           value={profile.selfAwareness}
-          description="How deeply you reflect in your entries."
+          description={L('Share of entries where you wrote a reflection or what you learned.', 'Каква част от записите включват размисъл или извод от тренировката.')}
           tone="reflect"
         />
 
         <div className="sm:col-span-2 pt-2 border-t border-premium/10">
-          <p className="text-xs text-center text-muted-foreground italic">
-            These insights are mirrors, not measures. Use them with kindness.
+          <p className="text-xs text-center text-muted-foreground">
+            {L('These numbers describe your notes, not you. They are not targets to reach.', 'Числата описват записките ти, не теб. Не са цел, която трябва да гониш.')}
           </p>
         </div>
       </CardContent>

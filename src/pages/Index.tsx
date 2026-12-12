@@ -60,6 +60,7 @@ const IndexSeo: React.FC = () => {
       title={t('seo.dashboard.title')}
       description={t('seo.dashboard.desc')}
       path="/dashboard"
+      noindex
     />
   );
 };

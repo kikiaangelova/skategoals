@@ -15,7 +15,7 @@ export const PHASE1_DICT: Record<string, Phase1Entry> = {
   'today.focus.label':   { en: 'Current focus', bg: 'Текущ фокус' },
   'today.focus.empty':   { en: 'No focus set yet', bg: 'Още няма зададен фокус' },
   'today.primary.log':   { en: 'Log training', bg: 'Запиши тренировка' },
-  'today.primary.logSub':{ en: 'On-ice or off-ice session', bg: 'Лед или суха тренировка' },
+  'today.primary.logSub':{ en: 'On-ice or off-ice session', bg: 'На лед или суха тренировка' },
   'today.primary.cont':  { en: 'Finish today', bg: 'Довърши деня' },
   'today.primary.contSub': { en: 'Add your reflection on today’s session', bg: 'Запиши как мина днешната тренировка' },
   'today.core.label':    { en: 'Core', bg: 'Основно' },

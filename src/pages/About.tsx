@@ -32,7 +32,7 @@ const About: React.FC = () => {
         principlesEyebrow: 'Принципи',
         principlesTitle: 'Как строим продукта.',
         principles: [
-          { h: 'Записките са твои', p: 'Записките и равносметките ти са лични по подразбиране. Ти решаваш какво да споделиш.' },
+          { h: 'Записките са твои', p: 'Записките и равносметките ти се пазят в твоя профил. Ако поканиш родител, ти избираш какво да споделиш.' },
           { h: 'Инструмент, не дневниче', p: 'Кратко, ясно, използваемо между два прогона на пързалката.' },
           { h: 'Психиката е част от подготовката', p: 'Увереността, фокусът и справянето с напрежението се тренират. Без псевдонаука и празни мотивационни фрази.' },
           { h: 'Честни граници', p: 'AI подкрепата е AI. Не е психолог, лекар или твоят треньор. Казваме го ясно.' },
@@ -62,7 +62,7 @@ const About: React.FC = () => {
         principlesEyebrow: 'Principles',
         principlesTitle: 'How we build it.',
         principles: [
-          { h: 'Your entries are yours', p: 'Training notes and reflections are private by default. You decide what to share.' },
+          { h: 'Your entries are yours', p: 'Training notes and reflections are saved to your own account. If you invite a parent, you choose what to share.' },
           { h: 'A tool, not a diary', p: 'Short, clear, usable between two run-throughs at the rink.' },
           { h: 'Mental work is training', p: 'Confidence, focus and nerves are trainable. No pseudo-science or empty motivation.' },
           { h: 'Honest limits', p: 'AI support is AI. It is not a psychologist, doctor or your coach. We say so clearly.' },

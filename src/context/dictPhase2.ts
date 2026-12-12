@@ -158,8 +158,8 @@ export const PHASE2_DICT: Record<string, { en: string; bg: string }> = {
   'lp.priv.kicker': { en: 'Your space', bg: 'Твоето пространство' },
   'lp.priv.title': { en: 'Written for you, not for an audience.', bg: 'Пишеш за себе си, не за публика.' },
   'lp.priv.text': {
-    en: 'Your training notes and reflections are private by default. No scores and no ranking. You decide what you share and with whom.',
-    bg: 'Записките и равносметките ти са лични по подразбиране. Няма оценки и няма класация. Ти решаваш какво да споделиш и с кого.',
+    en: 'Your training notes and reflections are saved to your own account. No scores and no ranking. If you invite a parent, you choose what to share.',
+    bg: 'Записките и равносметките ти се пазят в твоя профил. Няма оценки и няма класация. Ако поканиш родител, ти избираш какво да споделиш.',
   },
   'lp.final.title': { en: 'Set up your season in a few minutes.', bg: 'Подготви сезона си за няколко минути.' },
   'lp.final.sub': { en: 'SkateGoals is being prepared for pilot testing with competitive skaters. Feedback will shape what comes next.', bg: 'SkateGoals се подготвя за пилотно тестване със състезаващи се фигуристи. Обратната връзка ще определя какво следва.' },

@@ -297,12 +297,12 @@ export const dict: Dict = {
 
   // ───── Training section (marketing keys, kept) ─────
   'training.heading': { en: 'Daily Practice', bg: 'Ежедневни тренировки' },
-  'training.subheading': { en: 'Track your training across all disciplines', bg: 'Следи всичко. На лед, суха тренировка и в главата' },
+  'training.subheading': { en: 'Track your training across all disciplines', bg: 'Следи тренировките на лед, сухите тренировки и менталната подготовка' },
   'training.onIce.title': { en: 'On-Ice Training', bg: 'На лед' },
   'training.onIce.desc': { en: 'Jumps, spins, footwork, and programs', bg: 'Скокове, пируети, стъпки и програми' },
   'training.offIce.title': { en: 'Off-Ice Training', bg: 'Суха тренировка' },
   'training.offIce.desc': { en: 'Strength, flexibility, and conditioning', bg: 'Сила, гъвкавост, кондиция' },
-  'training.mental.title': { en: 'Mental Preparation', bg: 'В главата' },
+  'training.mental.title': { en: 'Mental Preparation', bg: 'Ментална подготовка' },
   'training.mental.desc': { en: 'Visualization, focus, and mindset', bg: 'Визуализация, фокус, нагласа' },
   'training.onIce.edges': { en: 'Edge work & stroking', bg: 'Ръбове и базово каране' },
   'training.onIce.spins': { en: 'Spins practice', bg: 'Пируети' },
@@ -311,8 +311,8 @@ export const dict: Dict = {
   'training.onIce.choreo': { en: 'Choreography', bg: 'Хореография' },
   'training.onIce.moves': { en: 'Moves in the Field', bg: 'Moves in the Field (базови елементи)' },
   'training.onIce.free': { en: 'Free Skate', bg: 'Свободно каране' },
-  'training.offIce.warmup': { en: 'Warm-up & stretching', bg: 'Загрявка и стречинг' },
-  'training.offIce.core': { en: 'Core strengthening', bg: 'Корем и кор' },
+  'training.offIce.warmup': { en: 'Warm-up & stretching', bg: 'Загряване и разтягане' },
+  'training.offIce.core': { en: 'Core strengthening', bg: 'Корем и гръб' },
   'training.offIce.jumpSim': { en: 'Jump simulation', bg: 'Симулация на скокове' },
   'training.offIce.ballet': { en: 'Ballet & dance', bg: 'Балет и танци' },
   'training.offIce.cardio': { en: 'Cardio conditioning', bg: 'Кардио' },
@@ -320,7 +320,7 @@ export const dict: Dict = {
   'training.mental.visualization': { en: 'Program visualization', bg: 'Визуализация на програмата' },
   'training.mental.breathing': { en: 'Breathing exercises', bg: 'Дихателни упражнения' },
   'training.mental.goalReview': { en: 'Goal review', bg: 'Преглед на целите' },
-  'training.mental.competition': { en: 'Competition simulation', bg: 'Симулация на старт' },
+  'training.mental.competition': { en: 'Competition simulation', bg: 'Симулация на състезание' },
   'training.mental.affirmations': { en: 'Positive affirmations', bg: 'Афирмации' },
   'training.onIceShort': { en: 'On-Ice', bg: 'На лед' },
   'training.offIceShort': { en: 'Off-Ice', bg: 'Суха' },
@@ -1045,7 +1045,7 @@ export const dict: Dict = {
   'home.section.more':        { en: 'More for today',            bg: 'Още за днес' },
   'home.section.more.hint':   { en: 'Stats, history & inspiration', bg: 'Статистики, история и вдъхновение' },
   'quick.reflection.label':   { en: 'Reflection',                bg: 'Рефлексия' },
-  'quick.reflection.micro':   { en: 'A soft check-in',           bg: 'Тих чек-ин' },
+  'quick.reflection.micro':   { en: 'A soft check-in',           bg: 'Как си днес?' },
   'quick.training.label':     { en: 'Training',                  bg: 'Тренировка' },
   'quick.training.micro':     { en: 'Warm up & step on',         bg: 'Загрей и стъпи на леда' },
   'quick.journal.label':      { en: 'Journal',                   bg: 'Дневник' },
@@ -1053,13 +1053,13 @@ export const dict: Dict = {
   'quick.goals.label':        { en: 'Goals',                     bg: 'Цели' },
   'quick.goals.micro':        { en: 'What you’re building',      bg: 'Към какво вървиш' },
   'quick.mind.label':         { en: 'Mental prep',               bg: 'Подготовка' },
-  'quick.mind.micro':         { en: 'Calm the noise',            bg: 'Утиши шума' },
+  'quick.mind.micro':         { en: 'Calm the noise',            bg: 'Успокой мислите' },
 
 
 
   // ───── Goals section ─────
   'goalsX.heading':         { en: 'Goals',                                  bg: 'Цели' },
-  'goalsX.subheading':      { en: 'Set and track your skating objectives',  bg: 'Постави си цели и виж как се сбъдват' },
+  'goalsX.subheading':      { en: 'Set and track your skating objectives',  bg: 'Постави си цели и следи как напредваш' },
   'goalsX.new':             { en: 'New Goal',                               bg: 'Нова цел' },
   'goalsX.dialog.title':    { en: 'Create New Goal',                        bg: 'Нова цел' },
   'goalsX.dialog.desc':     { en: 'Set a new objective to work towards',    bg: 'Към какво искаш да вървиш?' },
@@ -1075,7 +1075,7 @@ export const dict: Dict = {
   'goalsX.field.target':    { en: 'Target Date',                            bg: 'Срок' },
   'goalsX.create':          { en: 'Create Goal',                            bg: 'Запази целта' },
   'goalsX.empty.title':     { en: 'No goals yet',                           bg: 'Още нямаш цели' },
-  'goalsX.empty.body':      { en: 'Create your first goal to start tracking progress', bg: 'Сложи си първата цел и започни да я следваш' },
+  'goalsX.empty.body':      { en: 'Create your first goal to start tracking progress', bg: 'Постави си първа цел и следи как върви' },
   'goalsX.progress':        { en: 'Progress',                               bg: 'Напредък' },
   'goalsX.target':          { en: 'Target',                                 bg: 'Срок' },
 

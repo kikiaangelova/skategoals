@@ -2,7 +2,7 @@
 
 > SkateGoals is a training log and mental preparation app for figure skaters aged 14 and older, in English and Bulgarian. It brings training notes, goals, weekly review and competition preparation into one place, with two separate AI roles: an AI Coach for planning and next steps, and AI tools informed by sport psychology for confidence, focus and competition pressure.
 
-Training notes and reflections belong to the skater's own account and are private by default. SkateGoals also has an optional moderated community for signed-in skaters and parents, which is separate from the training notes. A skater can invite a parent by email and chooses what to share. The AI support is AI: it does not replace a coach, a psychologist or a doctor, it is not therapy and it is not an emergency service. SkateGoals is not a jump or video analytics product.
+Training notes and reflections are saved to the skater's own account. SkateGoals also has an optional moderated community for signed-in skaters and parents, which is separate from the training notes. A skater can invite a parent by email and choose what to share with them. See the Privacy page for how personal data is handled. The AI support is AI: it does not replace a coach, a psychologist or a doctor, it is not therapy and it is not an emergency service. SkateGoals is not a jump or video analytics product.
 
 SkateGoals is built by Kirilka Angelova, trainer, mentor and founder, who holds a Certificate in Sport Psychology for Athletes Development from Barça Innovation Hub (2026).
 

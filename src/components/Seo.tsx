@@ -10,6 +10,8 @@ interface SeoProps {
   type?: 'website' | 'article' | 'profile';
   image?: string;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+  /** Signed-in pages: ask search engines not to index them. */
+  noindex?: boolean;
 }
 
 /**
@@ -25,6 +27,7 @@ export const Seo: React.FC<SeoProps> = ({
   type = 'website',
   image,
   jsonLd,
+  noindex = false,
 }) => {
   const url = `${SITE}${path.startsWith('/') ? path : `/${path}`}`;
   const ogImage = image ? (image.startsWith('http') ? image : `${SITE}${image}`) : `${SITE}/og-image.png`;
@@ -34,6 +37,7 @@ export const Seo: React.FC<SeoProps> = ({
     <Helmet>
       <title>{title}</title>
       <meta name="description" content={description} />
+      {noindex && <meta name="robots" content="noindex, nofollow" />}
       <link rel="canonical" href={url} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />

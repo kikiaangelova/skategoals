@@ -38,13 +38,13 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ active, onChan
       aria-label={t('a11y.primaryNav')}
       className="authenticated-app fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background pb-[env(safe-area-inset-bottom)]"
     >
-      <ul className="mx-auto grid max-w-3xl grid-cols-6 px-2 pb-1 pt-1 sm:px-4">
+      <ul className="mx-auto flex max-w-3xl px-2 pb-1 pt-1 sm:px-4">
         {ITEMS.map((item) => {
           const Icon = item.icon;
           const isActive = active === item.id;
           const label = t(item.labelKey);
           return (
-            <li key={item.id}>
+            <li key={item.id} className="min-w-[48px] flex-auto">
               <button
                 type="button"
                 aria-label={label}
