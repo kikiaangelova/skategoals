@@ -24,6 +24,7 @@ import Pilot from "./pages/Pilot";
 import Unsubscribe from "./pages/Unsubscribe";
 import AdminPage from "./pages/Admin";
 import Privacy from "./pages/Privacy";
+import LegalDrafts from "./pages/LegalDrafts";
 import Feedback from "./pages/Feedback";
 import NotFound from "./pages/NotFound";
 import ParentConfirm from "./pages/ParentConfirm";
@@ -100,6 +101,7 @@ const AppRoutes = () => {
       <Route path="/feedback" element={<Feedback />} />
       <Route path="/share-experience" element={<Navigate to="/feedback" replace />} />
       <Route path="/privacy" element={<Privacy />} />
+      <Route path="/legal-drafts" element={<LegalDrafts />} />
       <Route path="/terms" element={<Navigate to="/privacy" replace />} />
       <Route 
         path="/auth" 

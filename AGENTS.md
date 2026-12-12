@@ -20,3 +20,4 @@ Public motion is CSS plus route-scoped IntersectionObserver mounted through Navb
 - Seo removes the starter index.html defaults for the tags it sets, so each rendered page has one description, canonical and og/twitter set; keep those defaults in index.html for fetchers that do not run the page.
 - Goal saves pass their category through goalCategoryForSave (src/lib/goalCategory) because the goals table accepts only skills, fitness, mental, competition and other; screens keep their own category names.
 - A tone on the same element as .authenticated-app needs its own .authenticated-app.tone-* rule, and tinted drawers layer the gradient over a solid background, so the AI chat drawer can never render see-through.
+- Draft legal texts live in src/lib/legalDrafts.ts and render only on the noindex /legal-drafts page, outside localePaths, the sitemap, navigation and any acceptance flow; undecided facts stay as TBD markers, so nothing unreviewed reads as terms in force.
