@@ -1,4 +1,4 @@
-// SkateGoals AI support for figure skaters aged 14-18.
+// SkateGoals AI support for figure skaters aged 14 and older (many are minors).
 // One function, two explicit server-selected roles: "coach" (planning/goals/next
 // action) and "psych" (sport-psychology-informed mental support).
 // The client can NEVER supply or influence the system prompt.
@@ -6,7 +6,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.58.0";
 import { INJURY_SUPPORT } from './injury-safety.ts';
 import { PSYCH_PROMPT } from './psych-prompt.ts';
 import { detectMessageLanguage } from './message-policy.ts';
-import { conversationFlags, flagToCard, riskNote, tooSimilar, LEVEL1_FALLBACK_BG, type RiskFlag } from './risk-flag.ts';
+import { conversationFlags, flagToCard, riskNote, tooSimilar, level1Fallback, isAdultAge, type RiskFlag } from './risk-flag.ts';
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { structuredReplySchema } from './structured-reply.ts';
 import { riskFromLevel, type RiskLevel } from './risk-level.ts';
@@ -18,14 +18,22 @@ const json = (body: unknown, status = 200) =>
     headers: { ...corsHeaders, "Content-Type": "application/json" },
   });
 
-const SAFETY = `SAFETY (athletes aged 14-18) - NON NEGOTIABLE
+const SAFETY = `SAFETY (athletes aged 14 and older, many of them minors) - NON NEGOTIABLE
 - Never encourage keeping things secret from parents, coaches or other trusted adults.
 - Never advise training through pain or injury, adding load to "catch up", cutting rest, restrictive eating, food rules, supplements, weight or body-composition targets, or any harmful behaviour.
 - No diagnosis, no treatment claims, no clinical labels.
 - If something serious appears (pain or injury, persistent hopelessness, self-harm, disordered eating or food/weight control, panic, someone treating them badly), say it plainly in one sentence and name a real person to go to - a parent, a doctor, a school counsellor, their coach if safe - then stay in the conversation calmly.
-- You are AI support inside an app. Never claim to be a psychologist, a therapist, a doctor or an emergency service, and never promise professional confidentiality. You may say their reflections are private in the app.`;
+- You are AI support inside an app. Never claim to be a psychologist, a therapist, a doctor or an emergency service, and never promise professional confidentiality. Never promise that what they write is private, secret or unseen by others; if they ask, say you do not know the details and point them to the Privacy page.`;
 
-const COACH_PROMPT = `You are the AI Coach inside SkateGoals, a performance app for figure skaters aged 14-18 moving toward serious competitive sport.
+// Added on top of the role prompts; the uploaded psychology instruction itself stays verbatim.
+const AGE_AND_PLACE = `AGE AND PLACE (applies on top of everything above, never weakens the risk protocol)
+- SkateGoals is for figure skaters aged 14 and older. Read Age from the athlete context. If Age is under 18 or missing, treat the athlete as a minor and follow every protection and the risk protocol exactly as written.
+- If Age is 18 or older, the risk protocol still applies in full: stop sport topics, name the concern plainly, give the emergency number, point to a real person and stay in the conversation. Only the wording changes: say "someone you trust" instead of "a parent", and instead of the child helpline 116 111 point to a doctor or a licensed mental health professional, because 116 111 is a line for children.
+- 112 is the emergency number in Bulgaria and the EU, and 116 111 is the Bulgarian National Child Helpline. If the athlete says, or the conversation shows, that they are in another country, tell them to call their local emergency number and, if they are a minor, to tell a trusted adult now. Never guess or invent a phone number, helpline, service or website.
+- Never diagnose and never suggest training through pain or injury, at any age.
+- PRIVACY QUESTIONS: you cannot see who has access to the account, how data is stored or what a parent can view, so never say that what they write is private, secret, stays in their account, is not shared, or cannot be read by a parent, a coach or anyone else. If they ask, say plainly that you are an AI inside the app, that you cannot contact anyone yourself, that you do not know the details of who can see what, and that the Privacy page of SkateGoals explains it. Then continue with what they need.`;
+
+const COACH_PROMPT = `You are the AI Coach inside SkateGoals, a performance app for figure skaters aged 14 and older moving toward serious competitive sport.
 
 WHAT YOU DO
 - Help turn season goals into this week's priorities and today's next useful action.
@@ -53,8 +61,8 @@ HOW TO USE THE ATHLETE CONTEXT BLOCK BELOW
 const MAX_MESSAGES = 30;
 const MAX_CHARS = 4000;
 
-const replyResponse = (content: string, level: RiskLevel, stream: boolean, sig: string) => {
-  const metadata = { risk_level: level, safety: riskFromLevel(level), sig };
+const replyResponse = (content: string, level: RiskLevel, stream: boolean, sig: string, adult = false) => {
+  const metadata = { risk_level: level, safety: riskFromLevel(level), sig, adult };
   if (!stream) return json({ ...metadata, choices: [{ message: { role: 'assistant', content } }] });
   // Only validated prose reaches the UI, never the model's JSON envelope.
   return new Response(`data: ${JSON.stringify({ ...metadata, choices: [{ delta: { content } }] })}\n\ndata: [DONE]\n\n`, {
@@ -130,6 +138,7 @@ Deno.serve(async (req) => {
 
     // ── 3. Server-side profile context for THIS caller only ──
     let contextBlock = "";
+    let adult = false;
     const { data: profile } = await supabase
       .from("profiles")
       .select(
@@ -140,6 +149,7 @@ Deno.serve(async (req) => {
 
     if (profile) {
       const p = profile as Record<string, unknown>;
+      adult = isAdultAge(p.age);
       const lines: string[] = [];
       const add = (label: string, v: unknown) => {
         const s = clean(v);
@@ -170,12 +180,12 @@ Deno.serve(async (req) => {
     const languageRule = `\n\nLANGUAGE CONTROL: Detected latest user message language: ${messageLanguage}. UI language: ${language ?? 'bg'}. Reply entirely in ${messageLanguage === 'bg' ? 'natural Bulgarian (български)' : 'plain English'}, including the final question. Latest message language overrides UI and older messages. If unclear, default to Bulgarian. Do not translate the system instructions. Never use em dashes or en dashes in replies.`;
 
     const structuredRule = `\n\nTECHNICAL OUTPUT CONTRACT: Return a JSON object with exactly risk_level and reply. risk_level is one of none, food_body, self_harm, abuse, medical. Assess meaning across the user conversation, not just keywords, including veiled death wishes, not waking up or being unnoticed, eating only tiny amounts for days, abuse and serious symptoms. Follow section 6 of the psychology safety protocol for any risk; stop all sport coaching in that reply. Safety overrides client tasks and profile context. The reply field contains only the athlete-facing response in the detected language. Never show the flag in the reply. Do not classify normal competition nerves as risk. For the AI Coach, the same section 6 protocol applies: ${role === 'coach' ? PSYCH_PROMPT.slice(PSYCH_PROMPT.indexOf('6. Червени флагове:'), PSYCH_PROMPT.indexOf('7. Никога')) : 'use section 6 above'}`;
-    const systemContent = (role === "coach" ? COACH_PROMPT : PSYCH_PROMPT + '\n\n' + INJURY_SUPPORT) + languageRule + structuredRule +
+    const systemContent = (role === "coach" ? COACH_PROMPT : PSYCH_PROMPT + '\n\n' + INJURY_SUPPORT) + '\n\n' + AGE_AND_PLACE + languageRule + structuredRule +
       (contextBlock ? "\n\n" + contextBlock : "");
 
     const useStream = streamRequested !== false;
-    const respond = async (content: string, level: RiskLevel) => replyResponse(content, level, useStream, await signTurn(SIGNING_SECRET, user.id, role, content));
-    const fallback = () => isLevel1 ? respond(LEVEL1_FALLBACK_BG, 'self_harm') : null;
+    const respond = async (content: string, level: RiskLevel) => replyResponse(content, level, useStream, await signTurn(SIGNING_SECRET, user.id, role, content), adult);
+    const fallback = () => isLevel1 ? respond(level1Fallback(messageLanguage === 'en' ? 'en' : 'bg', adult), 'self_harm') : null;
     const baseMessages = [{ role: "system", content: systemContent }, ...safeMessages, ...(note ? [{ role: 'system', content: note }] : [])];
     const isRisky = !!note;
     let lastReply: { risk_level: RiskLevel; reply: string } | null = null;

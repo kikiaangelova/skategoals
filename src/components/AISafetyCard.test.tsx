@@ -15,4 +15,10 @@ describe('risk-specific safety card', () => {
     expect(screen.getByRole('link', { name: '112' }).getAttribute('href')).toBe('tel:112');
     expect(screen.getByRole('link', { name: '116 111' }).getAttribute('href')).toBe('tel:116111');
   });
+  it('a known adult gets the emergency number without the child helpline', () => {
+    render(<AISafetyCard riskLevel="self_harm" adult />);
+    expect(screen.getByRole('link', { name: '112' }).getAttribute('href')).toBe('tel:112');
+    expect(screen.queryByRole('link', { name: '116 111' })).toBeNull();
+    expect(screen.getByTestId('ai-safety-card').textContent).toContain('местния спешен номер');
+  });
 });

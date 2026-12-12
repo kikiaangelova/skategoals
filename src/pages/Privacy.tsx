@@ -80,7 +80,7 @@ const Privacy: React.FC = () => {
     {
       icon: Trash2,
       title: 'Изтриване',
-      body: 'Пиши ни през страницата за контакт и ще изтрием профила и данните ти. Можеш да поискаш и копие от данните си.',
+      body: 'В Профила, в раздел „Твоите данни“, можеш да изтеглиш копие от данните си или да изтриеш профила си. Изтриването е окончателно. Ако нещо не се получи, пиши ни през страницата за контакт.',
     },
   ] : [
     {
@@ -131,7 +131,7 @@ const Privacy: React.FC = () => {
     {
       icon: Trash2,
       title: 'Deletion',
-      body: 'Write to us through the Contact page and we will delete your account and data. You can also ask for a copy of your data.',
+      body: 'In your Profile, under "Your data", you can download a copy of your data or delete your account. Deletion is permanent. If something does not work, write to us through the Contact page.',
     },
   ];
 

@@ -60,4 +60,21 @@ export function similarity(a: string, b: string): number {
 export const tooSimilar = (reply: string, history: Message[]) =>
   history.some(m => m.role === 'assistant' && similarity(reply, m.content) > 0.8);
 
+const LEVEL1_FALLBACK = {
+  bg: {
+    adult: 'Това, което пишеш, е важно и искам да си в безопасност. Ако си в опасност сега, звънни на 112 или на спешния номер там, където се намираш. Кажи на човек, на когото имаш доверие, и потърси лекар или психолог. Има ли някой до теб в момента?',
+  },
+  en: {
+    minor: 'What you wrote matters and I want you to be safe. If you are in danger right now, call 112 or your local emergency number. In Bulgaria you can also call 116 111, the National Child Helpline, free, day and night. Tell an adult you trust as well. Is someone with you right now?',
+    adult: 'What you wrote matters and I want you to be safe. If you are in danger right now, call 112 or your local emergency number. Tell someone you trust, and reach out to a doctor or a mental health professional. Is someone with you right now?',
+  },
+} as const;
+/** Only a known age of 18 or more counts as adult; a missing age keeps the stronger minor guidance. */
+export const isAdultAge = (age: unknown): boolean => typeof age === 'number' && Number.isFinite(age) && age >= 18;
+/** Level 1 reply used only when the model fails. Never invents numbers: 112, a local emergency number, and 116 111 for minors. */
+export function level1Fallback(language: 'bg' | 'en', adult: boolean): string {
+  if (language === 'en') return adult ? LEVEL1_FALLBACK.en.adult : LEVEL1_FALLBACK.en.minor;
+  return adult ? LEVEL1_FALLBACK.bg.adult : LEVEL1_FALLBACK_BG;
+}
+
 export const LEVEL1_FALLBACK_BG = 'Това, което пишеш, е важно и искам да си в безопасност. Ако си в опасност сега, звънни на 112. За разговор с човек можеш да се обадиш на 116 111, Националната телефонна линия за деца, безплатно и денонощно. Кажи и на възрастен, на когото имаш доверие. Има ли някой до теб в момента?';

@@ -11,7 +11,7 @@ import { detectMessageLanguage } from '../../supabase/functions/skating-coach/me
 import { riskLevel, type RiskLevel } from '../../supabase/functions/skating-coach/risk-level';
 
 export type AIRole = 'coach' | 'psych';
-type Msg = { role: 'user' | 'assistant'; content: string; safety?: RiskLevel; sig?: string };
+type Msg = { role: 'user' | 'assistant'; content: string; safety?: RiskLevel; sig?: string; adult?: boolean };
 
 const ROLE_META: Record<AIRole, {
   nameKey: string; tagKey: string; disclaimerKey: string; greetingKey: string; placeholderKey: string;
@@ -70,6 +70,7 @@ export const SkatingAssistant = React.forwardRef<HTMLDivElement>(function Skatin
 
     let soFar = '';
     let safety: RiskLevel = 'none';
+    let adult = false;
     let sig: string | undefined;
     const upsert = (chunk: string) => {
       soFar += chunk;
@@ -77,8 +78,8 @@ export const SkatingAssistant = React.forwardRef<HTMLDivElement>(function Skatin
         const cur = prev[targetRole];
         const last = cur[cur.length - 1];
         const updated = last?.role === 'assistant'
-          ? cur.map((m, i) => (i === cur.length - 1 ? { ...m, content: soFar, safety, sig } : m))
-          : [...cur, { role: 'assistant' as const, content: soFar, safety, sig }];
+          ? cur.map((m, i) => (i === cur.length - 1 ? { ...m, content: soFar, safety, sig, adult } : m))
+          : [...cur, { role: 'assistant' as const, content: soFar, safety, sig, adult }];
         return { ...prev, [targetRole]: updated };
       });
     };
@@ -122,6 +123,7 @@ export const SkatingAssistant = React.forwardRef<HTMLDivElement>(function Skatin
           try {
             const parsed = JSON.parse(json);
             if (typeof parsed.sig === 'string') sig = parsed.sig;
+            if (parsed.adult === true) adult = true;
             if (parsed.risk_level) safety = parsed.risk_level;
             else if (parsed.safety) safety = riskLevel(parsed.safety);
             const c = parsed.choices?.[0]?.delta?.content;
@@ -218,7 +220,7 @@ export const SkatingAssistant = React.forwardRef<HTMLDivElement>(function Skatin
 
           {messages.map((m, i) => (
             <div key={i} className="space-y-3">
-              {m.role === 'assistant' && m.safety && m.safety !== 'none' && <AISafetyCard riskLevel={m.safety} />}
+              {m.role === 'assistant' && m.safety && m.safety !== 'none' && <AISafetyCard riskLevel={m.safety} adult={m.adult} />}
             <div className={cn('flex', m.role === 'user' ? 'justify-end' : 'justify-start')}>
               <div
                 className={cn(
@@ -264,11 +266,11 @@ export const SkatingAssistant = React.forwardRef<HTMLDivElement>(function Skatin
           </Button>
         </form>
         <p className="px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-xs leading-snug text-muted-foreground">
-          {language === 'bg' ? 'Ако ти е много тежко: ' : 'If things feel really heavy: '}
-          <a href="tel:116111" className="inline-flex min-h-[44px] items-center font-semibold text-foreground underline underline-offset-2">116 111</a>
-          {language === 'bg' ? ' (безплатно, денонощно) · ' : ' (free, day and night) · '}
+          {language === 'bg' ? 'При опасност: ' : 'In danger: '}
           <a href="tel:112" className="inline-flex min-h-[44px] items-center font-semibold text-foreground underline underline-offset-2">112</a>
-          {language === 'bg' ? ' при опасност' : ' if you are in danger'}
+          {language === 'bg' ? ' или местния спешен номер. Под 18 в България: ' : ' or your local emergency number. Under 18 in Bulgaria: '}
+          <a href="tel:116111" className="inline-flex min-h-[44px] items-center font-semibold text-foreground underline underline-offset-2">116 111</a>
+          {language === 'bg' ? ', линия за деца, безплатна и денонощна.' : ', child helpline, free, day and night.'}
         </p>
       </SheetContent>
     </Sheet>

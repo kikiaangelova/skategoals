@@ -331,12 +331,12 @@ const SkaterSpace: React.FC<{ bg: boolean; member: Member; onOpenSupport: () => 
           <DialogHeader>
             <DialogTitle>{bg ? 'Това, което написа, е важно' : 'What you wrote matters'}</DialogTitle>
             <DialogDescription className="text-[15px] text-foreground">
-              {bg ? 'Не го публикувахме, защото искаме първо да си добре. Не си сам с това. Говори с възрастен, на когото имаш доверие, или с AI асистента.' : 'We did not post it, because we want you to be okay first. You are not alone with this. Talk to an adult you trust, or to the AI companion.'}
+              {bg ? 'Не го публикувахме, защото искаме първо да си добре. Не си сам с това. Говори с ' + (member.age >= 18 ? 'човек' : 'възрастен') + ', на когото имаш доверие, или с AI асистента.' : 'We did not post it, because we want you to be okay first. You are not alone with this. Talk to ' + (member.age >= 18 ? 'someone' : 'an adult') + ' you trust, or to the AI companion.'}
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-2">
-            <a href="tel:116111" className="rink-cta flex min-h-12 items-center justify-center rounded-2xl text-[15px] font-bold">116 111 {bg ? '(безплатно, денонощно)' : '(free, day and night)'}</a>
-            <a href="tel:112" className="flex min-h-12 items-center justify-center rounded-2xl bg-secondary text-[15px] font-bold text-foreground">112 {bg ? 'при опасност' : 'if you are in danger'}</a>
+            {!(member.age >= 18) && <a href="tel:116111" className="rink-cta flex min-h-12 items-center justify-center rounded-2xl px-3 py-2 text-center text-[15px] font-bold">116 111 {bg ? '(линия за деца в България, безплатно, денонощно)' : '(child helpline in Bulgaria, free, day and night)'}</a>}
+            <a href="tel:112" className="flex min-h-12 items-center justify-center rounded-2xl bg-secondary px-3 py-2 text-center text-[15px] font-bold text-foreground">112 {bg ? 'или местния спешен номер при опасност' : 'or your local emergency number if you are in danger'}</a>
             <button type="button" onClick={() => { setCrisis(false); onOpenSupport(); }} className="min-h-12 rounded-2xl border border-border text-[15px] font-semibold">{bg ? 'Говори с AI асистента' : 'Talk to the AI companion'}</button>
           </div>
         </DialogContent>
