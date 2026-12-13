@@ -20,24 +20,28 @@ const About: React.FC = () => {
   const copy = bg
     ? {
         eyebrow: 'За SkateGoals',
-        title: 'Родено от истинска нужда край пързалката.',
+        title: 'Историята на SkateGoals',
         intro:
-          'SkateGoals не започна като стартъп идея. Започна между една млада фигуристка и нейната майка, от нуждата да събират на едно място треньорската обратна връзка, тренировките, мислите след леда и целите напред.',
+          'SkateGoals е идея, която се роди в разговорите между мен и дъщеря ми, състезател по фигурно пързаляне. Покрай тренировките и състезанията осъзнахме колко полезно би било да има едно място, на което фигуристите да записват обратната връзка от треньорите си, да проследяват напредъка си и да организират подготовката си.',
         whyEyebrow: 'Началото',
-        whyTitle: 'Първо беше просто място за записване.',
+        whyTitle: 'Как започнахме',
         whyBody: [
-          'После стана ясно колко много остава между тренировката и представянето: наученото днес, увереността преди старт и превръщането на голямата цел в следваща малка стъпка.',
-          'Така постепенно се появиха седмичното планиране, подготовката за състезание, спортната психология и двете отделни роли за AI подкрепа.',
+          'Искахме тренировъчният дневник да бъде повече от списък с изпълнени задачи. Затова обединихме поставянето на цели, седмичното планиране, подготовката за състезания и инструментите за психологическа подготовка.',
+        ],
+        whoTitle: 'Кои сме ние',
+        whoBody: [
+          'Кирилка Ангелова, обучител, ментор и създател на SkateGoals, със сертификат по спортна психология за развитие на спортисти от Barça Innovation Hub (2026 г.).',
+          'Дъщеря ми е състезател по фигурно пързаляне и съавтор на идеята.',
+          'Създавайки SkateGoals заедно, съчетахме гледната точка на спортиста с опита на родител, обучител и ментор.',
         ],
         principlesEyebrow: 'Принципи',
-        principlesTitle: 'Как строим продукта.',
+        principlesTitle: 'В какво вярваме',
         principles: [
-          { h: 'Записките са твои', p: 'Записките и равносметките ти се пазят в твоя профил. Ако поканиш родител, ти избираш какво да споделиш.' },
-          { h: 'Инструмент, не дневниче', p: 'Кратко, ясно, използваемо между два прогона на пързалката.' },
-          { h: 'Психиката е част от подготовката', p: 'Увереността, фокусът и справянето с напрежението се тренират. Без псевдонаука и празни мотивационни фрази.' },
-          { h: 'Честни граници', p: 'AI подкрепата е AI. Не е психолог, лекар или твоят треньор. Казваме го ясно.' },
-          { h: 'Без класации', p: 'Няма точки и няма класиране спрямо други. Сравняваш се със себе си отпреди месец.' },
-          { h: 'Два езика, написани отделно', p: 'Английски и български, всеки написан така, както се говори.' },
+          'Всеки спортист се развива със свое темпо.',
+          'Психологическата подготовка е част от спорта.',
+          'Технологиите трябва да улесняват спортистите, а AI не замества треньора, психолога или медицинския специалист.',
+          'Безопасността и личното пространство са важни.',
+          'Спортът е повече от състезателни резултати.',
         ],
         forEyebrow: 'За кого е',
         forTitle: 'Фигуристи на 14 и повече години, които влизат в сериозния спорт.',
@@ -50,24 +54,28 @@ const About: React.FC = () => {
       }
     : {
         eyebrow: 'About SkateGoals',
-        title: 'Built from a real need at the rink.',
+        title: 'The SkateGoals story',
         intro:
-          'SkateGoals did not begin as a startup idea. It began between a young figure skater and her mother, who needed one place for coach feedback, training notes, honest thoughts after the ice, and the goals ahead.',
+          'SkateGoals is an idea that grew out of conversations between me and my daughter, a competitive figure skater. Between training sessions and competitions, we realised how useful it would be to have one place where skaters can write down their coaches\u2019 feedback, follow their progress and organise their preparation.',
         whyEyebrow: 'The beginning',
-        whyTitle: 'At first, it was simply a place to capture the work.',
+        whyTitle: 'How we started',
         whyBody: [
-          'Then the gap became clearer: what you learned today, where confidence goes before a competition, and how a season goal becomes one useful next step.',
-          'Weekly planning, competition preparation, sport psychology and two distinct AI support roles grew into the product gradually.',
+          'We wanted the training journal to be more than a list of completed tasks. So we brought together goal setting, weekly planning, competition preparation and tools for mental preparation.',
+        ],
+        whoTitle: 'Who we are',
+        whoBody: [
+          'Kirilka Angelova, trainer, mentor and founder of SkateGoals, holding a Certificate in Sport Psychology for Athletes Development from Barça Innovation Hub (2026).',
+          'My daughter is a competitive figure skater and co-author of the idea.',
+          'Building SkateGoals together, we combined an athlete\u2019s point of view with the experience of a parent, trainer and mentor.',
         ],
         principlesEyebrow: 'Principles',
-        principlesTitle: 'How we build it.',
+        principlesTitle: 'What we believe',
         principles: [
-          { h: 'Your entries are yours', p: 'Training notes and reflections are saved to your own account. If you invite a parent, you choose what to share.' },
-          { h: 'A tool, not a diary', p: 'Short, clear, usable between two run-throughs at the rink.' },
-          { h: 'Mental work is training', p: 'Confidence, focus and nerves are trainable. No pseudo-science or empty motivation.' },
-          { h: 'Honest limits', p: 'AI support is AI. It is not a psychologist, doctor or your coach. We say so clearly.' },
-          { h: 'No leaderboards', p: 'No points and no ranking against other skaters. You compare to you, a month ago.' },
-          { h: 'Two languages, written separately', p: 'English and Bulgarian, each written the way it is actually spoken.' },
+          'Every athlete develops at their own pace.',
+          'Mental preparation is part of sport.',
+          'Technology should make things easier for athletes, and AI does not replace a coach, a psychologist or a medical professional.',
+          'Safety and privacy matter.',
+          'Sport is more than competition results.',
         ],
         forEyebrow: 'Who it’s for',
         forTitle: 'Skaters aged 14 and older moving into serious competition.',
@@ -132,10 +140,10 @@ const About: React.FC = () => {
 
         <section className="px-5 md:px-12 py-14 md:py-20 border-t border-border">
           <div className="max-w-2xl mx-auto">
-            <h2 className="text-2xl md:text-3xl font-bold mb-6">{bg ? 'Кой стои зад SkateGoals' : 'Who builds SkateGoals'}</h2>
+            <h2 className="text-2xl md:text-3xl font-bold mb-6">{copy.whoTitle}</h2>
             <div className="flex flex-col gap-6 sm:flex-row">
               <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full border border-border bg-muted text-xl font-semibold" aria-hidden>KA</div>
-              <p className="text-base text-foreground/80 leading-relaxed">{bg ? 'Кирилка Ангелова, обучител, ментор и създател на SkateGoals, със сертификат по спортна психология за развитие на спортисти от Barça Innovation Hub (2026 г.). Ментор на млади хора от 2010 г. и майка на състезателка. SkateGoals е това, което ни трябваше след тренировка и не намерихме.' : "Kirilka Angelova, trainer, mentor and founder of SkateGoals, holding a Certificate in Sport Psychology for Athletes Development from Barça Innovation Hub (2026). Mentor to young people since 2010 and a skater's mom. SkateGoals is what we needed after practice and could not find."}</p>
+              <div className="space-y-4 text-base text-foreground/80 leading-relaxed">{copy.whoBody.map((p, i) => <p key={i}>{p}</p>)}</div>
             </div>
           </div>
         </section>
@@ -148,10 +156,7 @@ const About: React.FC = () => {
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
               {copy.principles.map((b, i) => (
-                <div key={i}>
-                  <h3 className="text-base font-semibold text-foreground mb-1.5">{b.h}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{b.p}</p>
-                </div>
+                <p key={i} className="text-base font-semibold text-foreground leading-relaxed">{b}</p>
               ))}
             </div>
           </div>
