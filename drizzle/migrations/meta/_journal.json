@@ -134,6 +134,13 @@
       "when": 1797077598253,
       "tag": "0018_challenge_progress_needs_active_membership",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1797147011206,
+      "tag": "0019_parent_invite_review_and_age_confirmation",
+      "breakpoints": true
     }
   ]
 }

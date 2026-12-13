@@ -8,6 +8,8 @@ const admin = createClient(URL_, SERVICE);
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
 const ALLOWED_ORIGIN = /^https:\/\/(skategoals\.com|www\.skategoals\.com|icenotes\.lovable\.app|[a-z0-9-]+\.lovable\.app|[a-z0-9-]+\.lovableproject\.com)$|^http:\/\/localhost:\d+$/;
 
+const randomToken = () => Array.from(crypto.getRandomValues(new Uint8Array(32)), b => b.toString(16).padStart(2, '0')).join('');
+
 async function sha256(s: string) {
   const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
   return Array.from(new Uint8Array(d), b => b.toString(16).padStart(2, '0')).join('');
@@ -20,14 +22,15 @@ Deno.serve(async (req) => {
   if (!user) return json({ error: 'auth' }, 401);
   let body: Record<string, unknown>;
   try { body = await req.json(); } catch { return json({ error: 'invalid' }, 400); }
-  const { data: me } = await admin.from('community_members').select('role,age,nickname,is_blocked,rules_accepted_at,approved_at').eq('user_id', user.id).maybeSingle();
+  const { data: me } = await admin.from('community_members').select('role,age,nickname,is_blocked,rules_accepted_at,approved_at,age_confirmed_at').eq('user_id', user.id).maybeSingle();
 
   if (body.action === 'request') {
     const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
     const locale = body.locale === 'en' ? 'en' : 'bg';
     if (!EMAIL.test(email) || email.length > 255) return json({ error: 'invalid_email' }, 400);
-    // Only skaters a moderator has approved may send mail in the app's name.
-    if (!me || me.role !== 'skater' || me.is_blocked || !me.rules_accepted_at || !me.approved_at) return json({ error: 'not_allowed' }, 403);
+    // Only skaters a moderator has approved may ask for an invitation, and the
+    // request never sends mail: it waits for a moderator to check the recipient.
+    if (!me || me.role !== 'skater' || me.is_blocked || !me.rules_accepted_at || !me.approved_at || !me.age_confirmed_at) return json({ error: 'not_allowed' }, 403);
     if (email === (user.email ?? '').toLowerCase()) return json({ error: 'own_email' }, 400);
     const since = new Date(Date.now() - 86400000).toISOString();
     const { count } = await admin.from('parent_links').select('id', { count: 'exact', head: true }).eq('skater_id', user.id).gte('created_at', since);
@@ -39,32 +42,56 @@ Deno.serve(async (req) => {
     const [{ count: monthly }, { count: live }, { count: toAddress }] = await Promise.all([
       admin.from('parent_links').select('id', { count: 'exact', head: true }).eq('skater_id', user.id).gte('created_at', month),
       admin.from('parent_links').select('id', { count: 'exact', head: true }).eq('skater_id', user.id).eq('parent_email', email)
-        .or(`status.eq.confirmed,and(status.eq.pending,created_at.gte."${week}")`),
+        .or(`status.eq.confirmed,status.eq.awaiting_review,and(status.eq.pending,created_at.gte."${week}")`),
       admin.from('parent_links').select('id', { count: 'exact', head: true }).eq('parent_email', email).gte('created_at', week),
     ]);
     if ((live ?? 0) > 0) return json({ error: 'already_invited' }, 409);
     if ((monthly ?? 0) >= 6 || (toAddress ?? 0) >= 2) return json({ error: 'rate_limited' }, 429);
-    // Opted-out addresses are skipped by the email sender itself; the reply here
-    // is the same either way, so nobody can learn whether an address opted out.
-    const token = Array.from(crypto.getRandomValues(new Uint8Array(32)), b => b.toString(16).padStart(2, '0')).join('');
-    const { data: link, error } = await admin.from('parent_links').insert({ skater_id: user.id, parent_email: email, token_hash: await sha256(token) }).select('id').single();
-    if (error || !link) return json({ error: 'save_failed' }, 500);
+    // The stored hash is a placeholder nobody holds the token for; the real
+    // one-time token is created only when a moderator approves the recipient.
+    const { error } = await admin.from('parent_links').insert({ skater_id: user.id, parent_email: email, status: 'awaiting_review', locale, token_hash: await sha256(randomToken()) });
+    if (error) return json({ error: 'save_failed' }, 500);
+    return json({ status: 'queued' });
+  }
+
+  if (body.action === 'review') {
+    const id = typeof body.link_id === 'string' && /^[0-9a-f-]{36}$/i.test(body.link_id) ? body.link_id : null;
+    const decision = body.decision === 'approve' || body.decision === 'reject' ? body.decision : null;
+    if (!id || !decision) return json({ error: 'invalid' }, 400);
+    const { data: role } = await admin.from('user_roles').select('role').eq('user_id', user.id).eq('role', 'admin').maybeSingle();
+    if (!role) return json({ error: 'not_allowed' }, 403);
+    if (decision === 'reject') {
+      await admin.from('parent_links').update({ status: 'revoked' }).eq('id', id).eq('status', 'awaiting_review');
+      return json({ status: 'rejected' });
+    }
+    const token = randomToken();
+    const tokenHash = await sha256(token);
+    // Claiming the row first means two moderators can never send the same invitation twice.
+    const { data: link } = await admin.from('parent_links').update({ status: 'pending', token_hash: tokenHash, approved_at: new Date().toISOString() })
+      .eq('id', id).eq('status', 'awaiting_review').select('id,skater_id,parent_email,locale').maybeSingle();
+    if (!link) return json({ error: 'already_reviewed' }, 409);
+    const { data: skater } = await admin.from('community_members').select('role,age,nickname,is_blocked,approved_at,age_confirmed_at').eq('user_id', link.skater_id).maybeSingle();
+    if (!skater || skater.role !== 'skater' || skater.is_blocked || !skater.approved_at || !skater.age_confirmed_at) {
+      await admin.from('parent_links').update({ status: 'revoked' }).eq('id', link.id);
+      return json({ error: 'skater_not_active' }, 409);
+    }
+    // Opted-out addresses are skipped by the email sender itself.
     const origin = req.headers.get('origin') ?? '';
     const base = ALLOWED_ORIGIN.test(origin) ? origin : 'https://skategoals.com';
     const res = await fetch(`${URL_}/functions/v1/send-transactional-email`, {
       method: 'POST', headers: { Authorization: `Bearer ${SERVICE}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ templateName: 'parent-consent', recipientEmail: email, idempotencyKey: `parent-consent-${link.id}`,
-        templateData: { nickname: me.nickname, link: `${base}/parent-confirm?token=${token}`, underAge: me.age < 14, locale } }),
+      body: JSON.stringify({ templateName: 'parent-consent', recipientEmail: link.parent_email, idempotencyKey: `parent-consent-${link.id}-${tokenHash.slice(0, 8)}`,
+        templateData: { nickname: skater.nickname, link: `${base}/parent-confirm?token=${token}`, underAge: skater.age < 14, locale: link.locale === 'en' ? 'en' : 'bg' } }),
     });
-    if (!res.ok) { await admin.from('parent_links').update({ status: 'revoked' }).eq('id', link.id); return json({ error: 'email_failed' }, 502); }
+    if (!res.ok) { await admin.from('parent_links').update({ status: 'awaiting_review', approved_at: null }).eq('id', link.id); return json({ error: 'email_failed' }, 502); }
     return json({ status: 'sent' });
   }
 
   if (body.action === 'confirm') {
     const token = typeof body.token === 'string' && /^[0-9a-f]{64}$/.test(body.token) ? body.token : null;
     if (!token) return json({ error: 'invalid_token' }, 400);
-    const { data: link } = await admin.from('parent_links').select('id,parent_email,status,created_at,skater_id').eq('token_hash', await sha256(token)).maybeSingle();
-    if (!link || link.status !== 'pending' || Date.now() - new Date(link.created_at).getTime() > 7 * 86400000) return json({ error: 'invalid_token' }, 400);
+    const { data: link } = await admin.from('parent_links').select('id,parent_email,status,created_at,approved_at,skater_id').eq('token_hash', await sha256(token)).maybeSingle();
+    if (!link || link.status !== 'pending' || !link.approved_at || Date.now() - new Date(link.approved_at).getTime() > 7 * 86400000) return json({ error: 'invalid_token' }, 400);
     if ((user.email ?? '').toLowerCase() !== link.parent_email) return json({ error: 'wrong_email' }, 403);
     if (link.skater_id === user.id) return json({ error: 'not_allowed' }, 403);
     if (!me) return json({ error: 'need_parent_profile' }, 409);

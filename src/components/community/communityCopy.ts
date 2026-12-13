@@ -75,5 +75,5 @@ export const SHAREABLE = ['share_streak', 'share_elements', 'share_goals'] as co
 export const MIN_INDEPENDENT_AGE = 14;
 export const canJoinSkaterSpace = (role: string, age: number) => role === 'skater' && age >= MIN_INDEPENDENT_AGE;
 /** What a skater sees: the server decides access, this only picks the matching screen. */
-export const skaterGate = (m: { role: string; age: number; approved_at: string | null }, hasParent: boolean): 'needs_parent' | 'pending' | 'open' =>
-  !m.approved_at ? 'pending' : !canJoinSkaterSpace(m.role, m.age) && !hasParent ? 'needs_parent' : 'open';
+export const skaterGate = (m: { role: string; age: number; approved_at: string | null; age_confirmed_at: string | null }, hasParent: boolean): 'needs_parent' | 'pending' | 'open' =>
+  !m.approved_at || !m.age_confirmed_at ? 'pending' : !canJoinSkaterSpace(m.role, m.age) && !hasParent ? 'needs_parent' : 'open';

@@ -13,7 +13,7 @@ import { ParentSpace } from './ParentSpace';
 import { RulesCard } from './RulesCard';
 import { TEMPLATES, PHRASES, REACTIONS, REACTION_LABEL, DISCIPLINES, RULES, PARENT_RULES, skaterGate, type TemplateKey, type PhraseKey, type ReactionKind } from './communityCopy';
 
-type Member = { user_id: string; role: string; age: number; nickname: string; avatar_key: string; discipline: string | null; rules_accepted_at: string | null; is_blocked: boolean; approved_at: string | null };
+type Member = { user_id: string; role: string; age: number; nickname: string; avatar_key: string; discipline: string | null; rules_accepted_at: string | null; is_blocked: boolean; approved_at: string | null; age_confirmed_at: string | null };
 type Group = { id: string; name: string; is_general: boolean };
 type Post = { id: string; kind: 'win' | 'question'; template_key: TemplateKey | null; body: string | null; status: string; created_at: string; mine: boolean; nickname: string; avatar_key: string; discipline: keyof typeof DISCIPLINES | null; club: string | null; reactions: Partial<Record<ReactionKind, number>>; my_reactions: ReactionKind[]; comments: { id: string; phrase_key: PhraseKey; nickname: string; avatar_key: string }[] };
 type Challenge = { id: string; title_bg: string; title_en: string; target: number; ends_on: string; participants: number; total_progress: number; my_progress: number | null };

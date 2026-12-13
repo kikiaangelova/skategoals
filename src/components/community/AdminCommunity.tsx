@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { ShieldAlert, Users, Trophy, BookOpen } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
+import { invokeFn } from '@/lib/invokeFn';
 import { TEMPLATES, PHRASES, PARENT_TOPICS, type TemplateKey, type PhraseKey, type ParentTopic } from './communityCopy';
 
 type PItem = { id: string; author_id: string; body: string; status: string; flags: string[]; topic?: ParentTopic; post_id?: string };
@@ -17,6 +18,7 @@ type QPost = { id: string; author_id: string; kind: string; template_key: Templa
 type QComment = { id: string; author_id: string; phrase_key: PhraseKey; status: string };
 type Group = { id: string; name: string; invite_code: string | null; is_general: boolean };
 type Pending = { user_id: string; nickname: string; age: number; discipline: string | null; name: string | null; club: string | null; email: string | null };
+type Invite = { id: string; parent_email: string; nickname: string | null; age: number | null; name: string | null; club: string | null; skater_email: string | null };
 type Challenge = { id: string; title_bg: string; title_en: string; target: number; ends_on: string };
 
 const FLAG_LABEL: Record<string, { bg: string; en: string }> = {
@@ -37,6 +39,8 @@ export const AdminCommunity: React.FC = () => {
   const [groups, setGroups] = useState<Group[]>([]);
   const [challenges, setChallenges] = useState<Challenge[]>([]);
   const [pending, setPending] = useState<Pending[]>([]);
+  const [invites, setInvites] = useState<Invite[]>([]);
+  const [ages, setAges] = useState<Record<string, string>>({});
   const [club, setClub] = useState('');
   const [ch, setCh] = useState({ bg: '', en: '', target: '5', ends: '' });
   const [pPosts, setPPosts] = useState<PItem[]>([]);
@@ -53,6 +57,7 @@ export const AdminCommunity: React.FC = () => {
       supabase.from('community_challenges').select('id,title_bg,title_en,target,ends_on').order('ends_on', { ascending: false }).limit(20),
     ]);
     supabase.rpc('community_pending_members').then(({ data }) => setPending(((data as unknown as Pending[]) ?? [])));
+    supabase.rpc('parent_invites_pending').then(({ data }) => setInvites(((data as unknown as Invite[]) ?? [])));
     const [pp, pc, pr, ar] = await Promise.all([
       supabase.from('parent_posts').select('id,author_id,body,status,flags,topic').in('status', ['pending', 'hidden']).order('created_at'),
       supabase.from('parent_comments').select('id,author_id,body,status,flags,post_id').in('status', ['pending', 'hidden']).order('created_at'),
@@ -107,7 +112,16 @@ export const AdminCommunity: React.FC = () => {
   };
   const publishArticle = async (id: string, published: boolean) => done((await supabase.from('parent_articles').update({ published }).eq('id', id)).error);
   const deleteArticle = async (id: string) => { if (window.confirm(bg ? 'Да изтрия ли статията?' : 'Delete this article?')) done((await supabase.from('parent_articles').delete().eq('id', id)).error); };
-  const approve = async (uid: string) => done((await supabase.from('community_members').update({ approved_at: new Date().toISOString() }).eq('user_id', uid)).error);
+  // Approving records the age the moderator checked outside the app, not the one the skater typed.
+  const approve = async (uid: string, age: number) => {
+    if (!Number.isInteger(age) || age < 6 || age > 99) { toast({ title: bg ? 'Въведи проверената възраст.' : 'Enter the age you checked.', variant: 'destructive' }); return; }
+    const now = new Date().toISOString();
+    done((await supabase.from('community_members').update({ age, approved_at: now, age_confirmed_at: now }).eq('user_id', uid)).error);
+  };
+  const reviewInvite = async (id: string, decision: 'approve' | 'reject') => {
+    const data = await invokeFn<{ status?: string; error?: string }>('parent-link', { action: 'review', link_id: id, decision });
+    done(data?.status === 'sent' || data?.status === 'rejected' ? null : (data?.error ?? 'failed'));
+  };
   const block = async (uid: string, value: boolean) => done((await supabase.from('community_members').update({ is_blocked: value }).eq('user_id', uid)).error);
   const addClub = async () => { done((await supabase.from('community_groups').insert({ name: club.trim(), invite_code: newCode() })).error); setClub(''); };
   const addChallenge = async () => {
@@ -134,7 +148,25 @@ export const AdminCommunity: React.FC = () => {
             <div key={m.user_id} className="space-y-2 rounded-xl border border-border p-4">
               <p className="font-semibold">{m.nickname}{m.name ? ` (${m.name})` : ''}</p>
               <p className="break-words text-sm text-muted-foreground">{[`${m.age} ${bg ? 'г.' : 'y'}`, m.club, m.email].filter(Boolean).join(' · ')}</p>
-              <div className="flex gap-2"><Button className="h-11" onClick={() => approve(m.user_id)}>{bg ? 'Одобри' : 'Approve'}</Button><Button className="h-11" variant="outline" onClick={() => block(m.user_id, true)}>{bg ? 'Откажи' : 'Decline'}</Button></div>
+              <label className="block text-sm text-muted-foreground">{bg ? 'Възраст, която провери извън приложението' : 'Age you checked outside the app'}
+                <Input type="number" inputMode="numeric" min={6} max={99} className="mt-1 h-11 w-28" value={ages[m.user_id] ?? String(m.age)} onChange={e => setAges(a => ({ ...a, [m.user_id]: e.target.value }))} />
+              </label>
+              <div className="flex flex-wrap gap-2"><Button className="h-11" onClick={() => approve(m.user_id, Number(ages[m.user_id] ?? m.age))}>{bg ? 'Одобри с тази възраст' : 'Approve with this age'}</Button><Button className="h-11" variant="outline" onClick={() => block(m.user_id, true)}>{bg ? 'Откажи' : 'Decline'}</Button></div>
+            </div>
+          ))}
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader><CardTitle className="text-base">{bg ? 'Покани към родители, които чакат преглед' : 'Parent invites waiting for review'} ({invites.length})</CardTitle></CardHeader>
+        <CardContent className="space-y-4">
+          {invites.length === 0 && <p className="text-sm text-muted-foreground">{bg ? 'Няма чакащи покани.' : 'No invites are waiting.'}</p>}
+          {invites.map(i => (
+            <div key={i.id} className="space-y-2 rounded-xl border border-border p-4">
+              <p className="break-words font-semibold">{bg ? 'До' : 'To'}: {i.parent_email}</p>
+              <p className="break-words text-sm text-muted-foreground">{bg ? 'От' : 'From'}: {[i.nickname, i.name, i.age != null ? `${i.age} ${bg ? 'г.' : 'y'}` : null, i.club, i.skater_email].filter(Boolean).join(' · ')}</p>
+              <p className="text-sm text-muted-foreground">{bg ? 'Писмото тръгва чак след като одобриш. Одобри само ако знаеш, че адресът е на родителя.' : 'The email goes out only after you approve. Approve only if you know the address belongs to the parent.'}</p>
+              <div className="flex flex-wrap gap-2"><Button className="h-11" onClick={() => reviewInvite(i.id, 'approve')}>{bg ? 'Одобри и изпрати' : 'Approve and send'}</Button><Button className="h-11" variant="outline" onClick={() => reviewInvite(i.id, 'reject')}>{bg ? 'Откажи' : 'Decline'}</Button></div>
             </div>
           ))}
         </CardContent>

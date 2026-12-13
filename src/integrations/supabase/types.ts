@@ -214,6 +214,7 @@ export type Database = {
       community_members: {
         Row: {
           age: number
+          age_confirmed_at: string | null
           approved_at: string | null
           avatar_key: string
           created_at: string
@@ -227,6 +228,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           age: number
+          age_confirmed_at?: string | null
           approved_at?: string | null
           avatar_key?: string
           created_at?: string
@@ -239,6 +241,7 @@ export type Database = {
         }
         Update: {
           age?: number
+          age_confirmed_at?: string | null
           approved_at?: string | null
           avatar_key?: string
           created_at?: string
@@ -903,9 +906,11 @@ export type Database = {
       }
       parent_links: {
         Row: {
+          approved_at: string | null
           confirmed_at: string | null
           created_at: string
           id: string
+          locale: string
           parent_email: string
           parent_id: string | null
           skater_id: string
@@ -914,9 +919,11 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          approved_at?: string | null
           confirmed_at?: string | null
           created_at?: string
           id?: string
+          locale?: string
           parent_email: string
           parent_id?: string | null
           skater_id: string
@@ -924,9 +931,11 @@ export type Database = {
           token_hash: string
         }
         Update: {
+          approved_at?: string | null
           confirmed_at?: string | null
           created_at?: string
           id?: string
+          locale?: string
           parent_email?: string
           parent_id?: string | null
           skater_id?: string
@@ -1463,6 +1472,10 @@ export type Database = {
       parent_can_participate: { Args: { _uid: string }; Returns: boolean }
       parent_child_view: { Args: Record<PropertyKey, never>; Returns: Json }
       parent_feed: { Args: { _topic: string }; Returns: Json }
+      parent_invites_pending: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       read_email_batch: {
         Args: { batch_size: number; queue_name: string; vt: number }
         Returns: {

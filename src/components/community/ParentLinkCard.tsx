@@ -39,13 +39,13 @@ export const ParentLinkCard: React.FC<{ bg: boolean; underAge?: boolean; onChang
     setSending(true);
     const data = await invokeFn<{ status?: string; error?: string }>('parent-link', { action: 'request', email, locale: language });
     setSending(false);
-    if (data?.status !== 'sent') {
+    if (data?.status !== 'queued') {
       const code = data?.error;
       toast({ variant: 'destructive', title: code === 'rate_limited' ? (bg ? 'Твърде много покани. Опитай по-късно.' : 'Too many invites. Try again later.') : code === 'already_invited' ? (bg ? 'Вече има покана до този имейл.' : 'There is already an invite for this email.') : code === 'own_email' ? (bg ? 'Това е твоят имейл. Напиши имейла на родителя.' : 'That is your email. Enter your parent\'s email.') : (bg ? 'Не успяхме да изпратим поканата.' : 'Could not send the invite.') });
       return;
     }
     setEmail('');
-    toast({ title: bg ? 'Изпратихме имейл на родителя ти.' : 'We emailed your parent.' });
+    toast({ title: bg ? 'Поканата чака преглед. Изпращаме писмото, щом модератор я одобри.' : 'Your invite is waiting for review. We send the email once a moderator approves it.' });
     load();
   };
   const revoke = async (id: string) => {
@@ -69,8 +69,8 @@ export const ParentLinkCard: React.FC<{ bg: boolean; underAge?: boolean; onChang
         <h2 className="text-[17px] font-extrabold text-foreground">{bg ? 'Родител' : 'Parent'}</h2>
         <p className="mt-1 text-[14px] text-muted-foreground">
           {underAge
-            ? (bg ? 'Напиши имейла на родител. Той ще получи писмо и щом потвърди, общността се отключва за теб.' : 'Enter a parent\'s email. Once they confirm, the community unlocks for you.')
-            : (bg ? 'Можеш да свържеш профила си с родител. Ти решаваш какво вижда.' : 'You can link your profile with a parent. You decide what they see.')}
+            ? (bg ? 'Напиши имейла на родител. Модератор преглежда поканата, после родителят получава писмо. Щом потвърди, общността се отключва за теб.' : 'Enter a parent\'s email. A moderator checks the invite, then your parent gets an email. Once they confirm, the community unlocks for you.')
+            : (bg ? 'Можеш да свържеш профила си с родител. Модератор преглежда всяка покана, преди да я изпратим. Ти решаваш какво вижда родителят.' : 'You can link your profile with a parent. A moderator checks every invite before we send it. You decide what your parent sees.')}
         </p>
       </div>
 
@@ -79,7 +79,7 @@ export const ParentLinkCard: React.FC<{ bg: boolean; underAge?: boolean; onChang
           {l.status === 'confirmed' ? <UserCheck className="h-5 w-5 text-accent-ink" /> : <Mail className="h-5 w-5 text-muted-foreground" />}
           <div className="min-w-0 flex-1">
             <p className="truncate text-[14px] font-semibold text-foreground">{l.parent_email}</p>
-            <p className="text-[13px] text-muted-foreground">{l.status === 'confirmed' ? (bg ? 'Свързан' : 'Linked') : (bg ? 'Чака потвърждение' : 'Waiting for confirmation')}</p>
+            <p className="text-[13px] text-muted-foreground">{l.status === 'confirmed' ? (bg ? 'Свързан' : 'Linked') : l.status === 'awaiting_review' ? (bg ? 'Чака преглед от модератор' : 'Waiting for a moderator') : (bg ? 'Чака потвърждение от родителя' : 'Waiting for your parent')}</p>
           </div>
           <button type="button" onClick={() => revoke(l.id)} aria-label={bg ? 'Премахни връзката' : 'Remove link'} className="flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground hover:bg-background"><X className="h-4 w-4" /></button>
         </div>
