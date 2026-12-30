@@ -43,6 +43,7 @@ const bulgarianHomeMetadata = (source: string) => {
 
 const bulgarianHomePage = (): Plugin => ({
   name: 'bulgarian-home-page',
+  enforce: 'post',
   transformIndexHtml: {
     order: 'post',
     handler(html, context) {
