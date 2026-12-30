@@ -1,8 +1,64 @@
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { componentTagger } from "lovable-tagger";
 import { VitePWA } from "vite-plugin-pwa";
+
+const BG_HOME_TITLE = 'SkateGoals | Тренировъчен дневник и ментална подготовка за фигуристи';
+const BG_HOME_DESCRIPTION = 'SkateGoals е тренировъчен дневник за фигурно пързаляне с цели, седмичен преглед, подготовка за състезание и AI инструменти, стъпили на спортната психология. За фигуристи над 14 години.';
+const BG_HOME_IMAGE = 'https://skategoals.com/og-image.png';
+
+const replaceRequired = (html: string, pattern: RegExp, replacement: string, label: string) => {
+  if (!pattern.test(html)) throw new Error(`Bulgarian home HTML: missing ${label}`);
+  return html.replace(pattern, replacement);
+};
+
+const replaceMeta = (html: string, attribute: 'name' | 'property', name: string, content: string) =>
+  replaceRequired(
+    html,
+    new RegExp(`<meta\\s+${attribute}="${name}"[^>]*>`),
+    `<meta ${attribute}="${name}" content="${content}" />`,
+    name,
+  );
+
+const bulgarianHomeMetadata = (source: string) => {
+  let html = replaceRequired(source, /<html lang="en">/, '<html lang="bg">', 'html lang');
+  html = replaceRequired(html, /<title>[\s\S]*?<\/title>/, `<title>${BG_HOME_TITLE}</title>`, 'title');
+  html = replaceMeta(html, 'name', 'description', BG_HOME_DESCRIPTION);
+  html = replaceMeta(html, 'property', 'og:title', BG_HOME_TITLE);
+  html = replaceMeta(html, 'property', 'og:description', BG_HOME_DESCRIPTION);
+  html = replaceMeta(html, 'property', 'og:url', 'https://skategoals.com/bg');
+  html = replaceMeta(html, 'property', 'og:image', BG_HOME_IMAGE);
+  html = html.replace(
+    `<meta property="og:image" content="${BG_HOME_IMAGE}" />`,
+    `<meta property="og:image" content="${BG_HOME_IMAGE}" />\n    <meta property="og:image:width" content="1344" />\n    <meta property="og:image:height" content="768" />`,
+  );
+  html = replaceMeta(html, 'name', 'twitter:card', 'summary_large_image');
+  html = html.replace(
+    '<meta name="twitter:card" content="summary_large_image" />',
+    `<meta name="twitter:card" content="summary_large_image" />\n    <meta name="twitter:title" content="${BG_HOME_TITLE}" />\n    <meta name="twitter:description" content="${BG_HOME_DESCRIPTION}" />`,
+  );
+  return replaceMeta(html, 'name', 'twitter:image', BG_HOME_IMAGE);
+};
+
+const bulgarianHomePage = (): Plugin => ({
+  name: 'bulgarian-home-page',
+  transformIndexHtml: {
+    order: 'post',
+    handler(html, context) {
+      const requestPath = (context.originalUrl ?? context.path).split(/[?#]/)[0];
+      return ['/bg', '/bg/', '/bg/index.html'].includes(requestPath)
+        ? bulgarianHomeMetadata(html)
+        : html;
+    },
+  },
+  generateBundle(_options, bundle) {
+    const index = bundle['index.html'];
+    if (!index || index.type !== 'asset') throw new Error('Bulgarian home HTML: missing index.html asset');
+    const source = typeof index.source === 'string' ? index.source : new TextDecoder().decode(index.source);
+    this.emitFile({ type: 'asset', fileName: 'bg/index.html', source: bulgarianHomeMetadata(source) });
+  },
+});
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
@@ -10,7 +66,7 @@ export default defineConfig(({ mode }) => ({
     host: "::",
     port: 8080,
   },
-  plugins: [react(), mode === "development" && componentTagger(), VitePWA({
+  plugins: [bulgarianHomePage(), react(), mode === "development" && componentTagger(), VitePWA({
     strategies: 'generateSW',
     registerType: 'autoUpdate',
     injectRegister: null,
