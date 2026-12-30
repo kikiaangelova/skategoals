@@ -59,7 +59,7 @@ type MainTab = 'today' | 'train' | 'support' | 'goals' | 'progress' | 'community
 type SubView = 'home' | 'prep' | 'psych' | 'library';
 
 export const SimpleDashboard: React.FC = () => {
-  const { profile, setProfile, getTodaysSessions, entries, trainingSessions } = useJournal();
+  const { profile, setProfile, setProfileAsync, getTodaysSessions, entries, trainingSessions } = useJournal();
   const { signOut, user } = useAuth();
   const { language, setLanguage, t } = useLanguage();
   const { isAdmin } = useIsAdmin();
@@ -69,6 +69,7 @@ export const SimpleDashboard: React.FC = () => {
   const [currentView, setCurrentView] = useState<SubView>('home');
   const [activeTab, setActiveTab] = useState<MainTab>(() => {
     if (typeof window === 'undefined') return 'today';
+    if (profile?.onboardingTraining) return 'train';
     const stored = localStorage.getItem('icenotes:lastTab');
     const valid: MainTab[] = ['today', 'train', 'support', 'goals', 'progress', 'community'];
     return valid.includes(stored as MainTab) ? (stored as MainTab) : 'today';
@@ -91,7 +92,10 @@ export const SimpleDashboard: React.FC = () => {
   useEffect(() => {
     const action = searchParams.get('action');
     if (!action) return;
-    if (action === 'log-today') {
+    if (profile?.onboardingTraining) {
+      setCurrentView('home');
+      setActiveTab('train');
+    } else if (action === 'log-today') {
       setCurrentView('home');
       setActiveTab('train');
     } else if (action === 'start-tour') {
@@ -294,7 +298,8 @@ export const SimpleDashboard: React.FC = () => {
     if (activeTab === 'train') {
       return (
         <TrainingScreen
-          onSaved={() => setReflectionOpen(true)}
+          firstTraining={profile.onboardingTraining}
+          onSaved={() => { if (!profile.contextInvitationPending) setReflectionOpen(true); }}
           onOpenPrep={() => setCurrentView('prep')}
         />
       );
@@ -337,6 +342,14 @@ export const SimpleDashboard: React.FC = () => {
 
       <main className="app-workspace mx-auto w-full max-w-4xl px-4 pb-28 pt-8 sm:px-8 sm:pt-12">
         {currentView === 'home' && activeTab === 'today' && <InstallAppCard />}
+        {profile.contextInvitationPending && trainingSessions.length > 0 && <section className="rink-card mb-5 space-y-3 p-4">
+          <p className="text-sm font-semibold">{language === 'bg' ? 'Искаш ли да добавиш още за своето пързаляне?' : 'Want to add more about your skating?'}</p>
+          <p className="text-sm text-muted-foreground">{language === 'bg' ? 'Години на леда, фокус и подкрепа. Всичко е по желание в профила ти.' : 'Years on the ice, your focus and support preferences. Everything is optional in your profile.'}</p>
+          <div className="flex flex-wrap gap-2">
+            <Button className="h-11" onClick={async () => { try { await setProfileAsync({ ...profile, contextInvitationPending: false }); setProfileOpen(true); } catch { /* mutation shows localized error */ } }}>{language === 'bg' ? 'Допълни профила' : 'Add profile details'}</Button>
+            <Button variant="ghost" className="h-11" onClick={() => setProfileAsync({ ...profile, contextInvitationPending: false }).catch(() => {})}>{language === 'bg' ? 'Не сега' : 'Not now'}</Button>
+          </div>
+        </section>}
         {currentView === 'home' ? renderTab() : renderSubView()}
       </main>
 

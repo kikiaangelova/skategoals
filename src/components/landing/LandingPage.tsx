@@ -58,12 +58,15 @@ export const LandingPage: React.FC<LandingPageProps> = () => {
               {t('lp.sub')}
             </p>
             <div className="mt-8 flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3">
+              <div className="flex flex-col gap-2">
               <SmartStartCTA
                 action="log-today"
                 size="lg"
                  className="h-14 rounded-sm border border-primary-foreground bg-primary-foreground px-8 text-base font-semibold text-primary gap-2 w-full sm:w-auto hover:bg-primary-foreground/90"
                 label={t('lp.cta')}
               />
+              <p className="text-center text-xs text-primary-foreground/80">{language === 'bg' ? 'Безплатно през пилотния сезон' : 'Free during the pilot season'}</p>
+              </div>
               <a href="#loop" className="w-full sm:w-auto">
                 <Button
                   size="lg"

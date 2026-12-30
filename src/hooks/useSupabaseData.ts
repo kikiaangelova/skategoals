@@ -34,6 +34,8 @@ export const useProfile = () => {
         name: data.name,
         selfLevel: data.self_level as SkaterProfile['selfLevel'],
         mainFocus: data.main_focus || '',
+        onboardingTraining: data.onboarding_training,
+        contextInvitationPending: data.context_invitation_pending,
         progressFeeling: data.progress_feeling || undefined,
         age: data.age || undefined,
         // Athlete context (Phase 2). Height/weight are deliberately NOT read or used.
@@ -68,6 +70,8 @@ export const useUpdateProfile = () => {
       const { error } = await supabase
         .from('profiles')
         .update({
+          ...(profile.onboardingTraining !== undefined ? { onboarding_training: profile.onboardingTraining } : {}),
+          ...(profile.contextInvitationPending !== undefined ? { context_invitation_pending: profile.contextInvitationPending } : {}),
           name: profile.name,
           self_level: profile.selfLevel,
           main_focus: profile.mainFocus,
@@ -86,7 +90,7 @@ export const useUpdateProfile = () => {
           ...(profile.usefulNote !== undefined ? { useful_note: profile.usefulNote } : {}),
           ...(profile.language ? { language: profile.language } : {}),
         } as never)
-        .eq('user_id', user.id);
+        .eq('user_id', user.id).select('id').single();
       
       if (error) throw error;
     },
@@ -205,6 +209,7 @@ export const useTrainingSessions = () => {
         notes: session.notes || undefined,
         feeling: session.feeling as TrainingSession['feeling'],
         energy: (session.energy || undefined) as TrainingSession['energy'],
+        nerves: session.nerves ?? undefined,
         createdAt: parseStoredDate(session.created_at)
       })) as TrainingSession[];
     },
@@ -220,23 +225,23 @@ export const useAddTrainingSession = () => {
     mutationFn: async (session: Omit<TrainingSession, 'id' | 'createdAt'>) => {
       if (!user) throw new Error('Not authenticated');
       
-      const { error } = await supabase
-        .from('training_sessions')
-        .insert([{
-          user_id: user.id,
-          date: format(session.date, 'yyyy-MM-dd'),
-          session_type: session.type,
-          activities: JSON.parse(JSON.stringify(session.activities)),
-          total_duration: session.totalDuration,
-          notes: session.notes,
-          feeling: session.feeling,
-          energy: session.energy ?? null
-        }]);
+      const { error } = await supabase.rpc('save_training_with_jumps', {
+        _id: session.saveId ?? crypto.randomUUID(),
+        _session: {
+          date: format(session.date, 'yyyy-MM-dd'), type: session.type,
+          activities: JSON.parse(JSON.stringify(session.activities)), totalDuration: session.totalDuration,
+          notes: session.notes ?? null, feeling: session.feeling ?? null,
+          energy: session.energy ?? null, nerves: session.nerves ?? null,
+        },
+        _jumps: JSON.parse(JSON.stringify(session.jumps ?? [])),
+      });
       
       if (error) throw error;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['training_sessions'] });
+      queryClient.invalidateQueries({ queryKey: ['jump_attempts'] });
+      queryClient.invalidateQueries({ queryKey: ['profile'] });
     },
     onError: () => {
       toastError('training');
@@ -268,6 +273,7 @@ export const useJumpAttempts = () => {
         level: attempt.level as JumpAttempt['level'],
         landed: attempt.landed,
         quality: attempt.quality as JumpAttempt['quality'],
+        trainingSessionId: attempt.training_session_id ?? undefined,
         notes: attempt.notes || undefined
       })) as JumpAttempt[];
     },

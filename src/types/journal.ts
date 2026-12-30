@@ -45,6 +45,8 @@ export interface SkaterProfile {
   usefulNote?: string;
   avatarUrl?: string;
   language?: AppLanguage;
+  onboardingTraining?: boolean;
+  contextInvitationPending?: boolean;
   trialEndsAt?: Date;
   createdAt: Date;
 }
@@ -74,6 +76,10 @@ export interface TrainingSession {
   notes?: string;
   feeling?: 'great' | 'good' | 'okay' | 'tough' | 'very_tough';
   energy?: 'full' | 'normal' | 'tired';
+  nerves?: number;
+  /** Stable client id reused after an uncertain save. */
+  saveId?: string;
+  jumps?: import('@/lib/trainingCapture').JumpCount[];
   createdAt: Date;
 }
 
@@ -87,7 +93,8 @@ export interface JumpAttempt {
   jumpType: JumpType;
   level: JumpLevel;
   landed: boolean;
-  quality: 1 | 2 | 3 | 4 | 5;
+  quality?: 1 | 2 | 3 | 4 | 5 | null;
+  trainingSessionId?: string;
   notes?: string;
 }
 

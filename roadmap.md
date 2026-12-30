@@ -1,5 +1,5 @@
 # Roadmap
-- [x] Dependency security updates: fixed versions verified in both root lockfiles, 147 tests pass, production build and public navigation at 390/768/1280 checked
-- [x] Thought of the day card + favourites in Profile
-- [x] Lavender Sport Psychology chat
-- [ ] Later: live test-account walkthrough, 768/1280 app check, remaining dead-code cleanup
+- [x] Optional jumps and nerves: atomic save, history and nullable quality statistics
+- [x] One step onboarding, optional profile context and one time invitation
+- [x] Adult category and consistent public signup CTA and open pilot copy
+- [x] Tests, database verification and EN/BG browser checks at 390 and 1280

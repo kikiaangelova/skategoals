@@ -8,6 +8,7 @@ import { JUMP_TYPES, JUMP_LEVELS } from '@/types/journal';
 import { Target, Check, TrendingUp } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
 import { cn } from '@/lib/utils';
+import { jumpLevelLabel } from '@/lib/trainingCapture';
 
 // Experience-based quality input. Internal numeric value preserved for analytics.
 type QualityValue = 2 | 3 | 4 | 5;
@@ -43,7 +44,8 @@ interface JumpLogProps {
 }
 
 export const JumpLog: React.FC<JumpLogProps> = ({ onComplete }) => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const bg = language === 'bg';
   const { jumpAttempts, addJumpAttempt, getTodaysJumps } = useJournal();
   const [selectedJump, setSelectedJump] = useState(JUMP_TYPES[0].type);
   const [selectedLevel, setSelectedLevel] = useState(JUMP_LEVELS[0].level);
@@ -66,8 +68,8 @@ export const JumpLog: React.FC<JumpLogProps> = ({ onComplete }) => {
       notes: notes.trim() || undefined,
     });
 
-    const jumpName = JUMP_TYPES.find(j => j.type === selectedJump)?.name;
-    const levelName = JUMP_LEVELS.find(l => l.level === selectedLevel)?.name;
+    const jumpName = t(`jump.${selectedJump}`);
+    const levelName = jumpLevelLabel(selectedLevel, bg);
     const qualityLabel = t(QUALITY_OPTIONS.find(o => o.value === quality)!.labelKey);
     setLastLogged(`${levelName} ${jumpName} · ${qualityLabel}`);
     setNotes('');
@@ -90,13 +92,13 @@ export const JumpLog: React.FC<JumpLogProps> = ({ onComplete }) => {
         <Card className="bg-gradient-to-br from-primary/10 to-primary/5 border-primary/20">
           <CardContent className="p-4 text-center">
             <div className="text-3xl font-bold text-primary">{todaysJumps.length}</div>
-            <div className="text-sm text-muted-foreground">Attempts today</div>
+            <div className="text-sm text-muted-foreground">{bg ? 'Опити днес' : 'Attempts today'}</div>
           </CardContent>
         </Card>
         <Card className="bg-gradient-to-br from-success/10 to-success/5 border-success/20">
           <CardContent className="p-4 text-center">
             <div className="text-3xl font-bold text-success">{todayLanded}</div>
-            <div className="text-sm text-muted-foreground">Landed</div>
+            <div className="text-sm text-muted-foreground">{bg ? 'Чисти' : 'Landed'}</div>
           </CardContent>
         </Card>
       </div>
@@ -106,18 +108,18 @@ export const JumpLog: React.FC<JumpLogProps> = ({ onComplete }) => {
         <CardHeader className="pb-3">
           <div className="flex items-center gap-2 text-primary">
             <Target className="w-4 h-4" />
-            <span className="text-xs font-medium uppercase tracking-wide">Log Jump</span>
+            <span className="text-xs font-medium uppercase tracking-wide">{bg ? 'Запиши скок' : 'Log jump'}</span>
           </div>
-          <CardTitle className="text-lg font-medium">Track your attempts</CardTitle>
+          <CardTitle className="text-lg font-medium">{bg ? 'Записвай опитите си' : 'Log your attempts'}</CardTitle>
           <p className="text-sm text-muted-foreground">
-            Every attempt is part of learning. No judgment here.
+            {bg ? 'Всеки опит ти помага да учиш. Без оценки.' : 'Every attempt helps you learn. No judgment here.'}
           </p>
         </CardHeader>
         
         <CardContent className="space-y-5">
           {/* Jump type selection */}
           <div className="space-y-2">
-            <label className="text-sm font-medium">Jump type</label>
+            <label className="text-sm font-medium">{bg ? 'Скок' : 'Jump type'}</label>
             <div className="grid grid-cols-3 gap-2">
               {JUMP_TYPES.map(({ type, name, color }) => (
                 <button
@@ -131,7 +133,7 @@ export const JumpLog: React.FC<JumpLogProps> = ({ onComplete }) => {
                   )}
                 >
                   <div className={`w-3 h-3 rounded-full ${color} mx-auto mb-1`} />
-                  <div className="text-xs font-medium">{name}</div>
+                  <div className="text-xs font-medium">{t(`jump.${type}`)}</div>
                 </button>
               ))}
             </div>
@@ -139,7 +141,7 @@ export const JumpLog: React.FC<JumpLogProps> = ({ onComplete }) => {
 
           {/* Level selection */}
           <div className="space-y-2">
-            <label className="text-sm font-medium">Rotation</label>
+            <label className="text-sm font-medium">{bg ? 'Ниво' : 'Rotation'}</label>
             <div className="grid grid-cols-4 gap-2">
               {JUMP_LEVELS.map(({ level, name, short }) => (
                 <button
@@ -153,7 +155,7 @@ export const JumpLog: React.FC<JumpLogProps> = ({ onComplete }) => {
                   )}
                 >
                   <div className="text-xl font-bold">{short}</div>
-                  <div className="text-xs text-muted-foreground">{name}</div>
+                  <div className="text-xs text-muted-foreground">{jumpLevelLabel(level, bg)}</div>
                 </button>
               ))}
             </div>
@@ -161,9 +163,9 @@ export const JumpLog: React.FC<JumpLogProps> = ({ onComplete }) => {
 
           {/* Notes */}
           <div className="space-y-2">
-            <label className="text-sm font-medium">Quick note (optional)</label>
+            <label className="text-sm font-medium">{bg ? 'Кратка бележка по желание' : 'Quick note, optional'}</label>
             <Textarea
-              placeholder="Edge, rotation, landing..."
+              placeholder={bg ? 'Ръб, ротация, приземяване...' : 'Edge, rotation, landing...'}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               className="min-h-[50px] resize-none"
@@ -194,7 +196,7 @@ export const JumpLog: React.FC<JumpLogProps> = ({ onComplete }) => {
           {lastLogged && (
             <div className="flex items-center gap-2 p-3 rounded-lg bg-success/10 text-success text-sm animate-fade-in">
               <Check className="w-4 h-4" />
-              <span>Logged: {lastLogged}</span>
+              <span>{bg ? 'Записано:' : 'Logged:'} {lastLogged}</span>
             </div>
           )}
         </CardContent>
@@ -205,7 +207,7 @@ export const JumpLog: React.FC<JumpLogProps> = ({ onComplete }) => {
         <CardHeader className="pb-3">
           <div className="flex items-center gap-2">
             <TrendingUp className="w-4 h-4 text-primary" />
-            <CardTitle className="text-base font-medium">Your Progress</CardTitle>
+            <CardTitle className="text-base font-medium">{bg ? 'Твоят напредък' : 'Your progress'}</CardTitle>
           </div>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -218,7 +220,7 @@ export const JumpLog: React.FC<JumpLogProps> = ({ onComplete }) => {
                 <div className={`w-3 h-3 rounded-full ${color}`} />
                 <div className="flex-1">
                   <div className="flex justify-between text-sm mb-1">
-                    <span>{name}</span>
+                    <span>{t(`jump.${type}`)}</span>
                     <span className="text-muted-foreground tabular-nums">
                       {stats.landed}/{stats.total} · {stats.successRate}%
                     </span>
@@ -237,7 +239,7 @@ export const JumpLog: React.FC<JumpLogProps> = ({ onComplete }) => {
           
           {jumpAttempts.length === 0 && (
             <p className="text-center text-sm text-muted-foreground py-4">
-              Start logging jumps to see your progress
+              {bg ? 'Запиши първия си скок, за да следиш напредъка си.' : 'Log your first jump to see your progress.'}
             </p>
           )}
         </CardContent>

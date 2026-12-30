@@ -377,7 +377,7 @@ export const dict: Dict = {
   'how.step5.desc': { en: 'Progress shows what your sessions and reviews actually add up to, so the season goal stays realistic.', bg: '„Напредък“ показва до какво водят тренировките и прегледите ти, за да остане целта за сезона реалистична.' },
   'how.cta.title': { en: 'Ready to start?', bg: 'Искаш ли да започнем?' },
   'how.cta.subtitle': { en: 'Create your free account and start journaling after your next session.', bg: 'Направи си безплатен профил и започни да записваш още след следващата тренировка.' },
-  'how.cta.button': { en: 'Create Your Free Account', bg: 'Направи безплатен профил' },
+  'how.cta.button': { en: 'Create your account', bg: 'Създай профил' },
 
   // ───── Features page ─────
   'features.eyebrow': { en: 'Features', bg: 'Функции' },

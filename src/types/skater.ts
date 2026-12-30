@@ -71,7 +71,7 @@ export interface JumpAttempt {
   jumpType: JumpType;
   level: JumpLevel;
   landed: boolean;
-  quality: 1 | 2 | 3 | 4 | 5; // 1=fall, 5=perfect
+  quality?: 1 | 2 | 3 | 4 | 5 | null; // Only explicitly rated attempts
   notes?: string;
 }
 

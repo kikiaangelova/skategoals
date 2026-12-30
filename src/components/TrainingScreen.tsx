@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { useJournal } from '@/context/JournalContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { ON_ICE_ACTIVITIES, OFF_ICE_ACTIVITIES, TrainingActivity } from '@/types/journal';
@@ -11,6 +11,9 @@ import { toast } from 'sonner';
 import { showSkateTrail } from './rink/RinkArt';
 import { celebrateMessage, sessionsThisWeek } from '@/lib/sessionCelebrate';
 import { dayStreak } from '@/lib/rinkStats';
+import { JUMP_TYPES, JUMP_LEVELS } from '@/types/journal';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { changeJumpCount, EMPTY_JUMP, jumpLevelLabel, jumpSummary, validJumpCounts, type JumpCount } from '@/lib/trainingCapture';
 
 const DURATIONS = [30, 45, 60, 90, 120];
 const FEELINGS = [
@@ -41,15 +44,16 @@ interface TrainingScreenProps {
   onSaved: () => void;
   /** Optional mental prep, never required before logging. */
   onOpenPrep?: () => void;
+  firstTraining?: boolean;
 }
 
 /**
  * One training screen: type → what you worked on → duration → how it went → note.
  * Recent sessions live below; target: under 90 seconds, usable rink-side.
  */
-export const TrainingScreen: React.FC<TrainingScreenProps> = ({ onSaved, onOpenPrep }) => {
+export const TrainingScreen: React.FC<TrainingScreenProps> = ({ onSaved, onOpenPrep, firstTraining }) => {
   const { t, language } = useLanguage();
-  const { addTrainingSessionAsync, trainingSessions } = useJournal();
+  const { addTrainingSessionAsync, trainingSessions, jumpAttempts = [] } = useJournal();
 
   const [type, setType] = useState<'on-ice' | 'off-ice'>('on-ice');
   const [selected, setSelected] = useState<string[]>([]);
@@ -58,6 +62,12 @@ export const TrainingScreen: React.FC<TrainingScreenProps> = ({ onSaved, onOpenP
   const [energy, setEnergy] = useState<'full' | 'normal' | 'tired' | null>(null);
   const [note, setNote] = useState('');
   const [saving, setSaving] = useState(false);
+  const [jumps, setJumps] = useState<JumpCount[]>([{ ...EMPTY_JUMP }]);
+  const [nerves, setNerves] = useState<number | null>(null);
+  const pending = useRef<{ id: string; date: Date; } | null>(null);
+  const bg = language === 'bg';
+  const hasJumps = selected.includes('Jump technique') || selected.includes('Jump simulation');
+  const updateJump = (index: number, patch: Partial<JumpCount>) => setJumps(prev => prev.map((j, i) => i === index ? { ...j, ...patch } : j));
 
   const options = type === 'on-ice' ? ON_ICE_ACTIVITIES : OFF_ICE_ACTIVITIES;
 
@@ -69,24 +79,28 @@ export const TrainingScreen: React.FC<TrainingScreenProps> = ({ onSaved, onOpenP
     setSelected([]);
   };
 
-  const canSave = selected.length > 0 && !saving;
+  const canSave = selected.length > 0 && !saving && (!hasJumps || validJumpCounts(jumps));
 
   const handleSave = async () => {
     if (!canSave) return;
     setSaving(true);
+    pending.current ??= { id: crypto.randomUUID(), date: new Date() };
     // Per-activity minutes are not measured here, so we do not invent them.
     // totalDuration stays the only factual duration; 0 is a compatibility value.
-    const activities: TrainingActivity[] = selected.map((name, i) => ({
-      id: `${Date.now()}-${i}`,
+    const activities: TrainingActivity[] = selected.map((name) => ({
+      id: `${pending.current?.id ?? "training"}-${name}`,
       name,
       duration: 0,
       completed: true,
     }));
     try {
       await addTrainingSessionAsync({
-        date: new Date(),
+        saveId: pending.current.id,
+        date: pending.current.date,
         type,
         activities,
+        jumps: hasJumps ? jumps : [],
+        nerves: nerves ?? undefined,
         totalDuration: duration,
         notes: note.trim() || undefined,
         feeling: feeling || undefined,
@@ -97,6 +111,9 @@ export const TrainingScreen: React.FC<TrainingScreenProps> = ({ onSaved, onOpenP
       setNote('');
       setFeeling(null);
       setEnergy(null);
+      setNerves(null);
+      setJumps([{ ...EMPTY_JUMP }]);
+      pending.current = null;
       showSkateTrail();
       const dates = [...trainingSessions.map((x) => new Date(x.date)), new Date()];
       const msg = celebrateMessage(sessionsThisWeek(dates), dayStreak(dates.map((date) => ({ date }))).current, language === 'bg');
@@ -115,7 +132,7 @@ export const TrainingScreen: React.FC<TrainingScreenProps> = ({ onSaved, onOpenP
     <div className="app-sequence space-y-0">
       <header className="space-y-1">
         <h1 className="app-page-title">{t('a.tr.title')}</h1>
-        <p className="app-page-subtitle">{t('a.tr.sub')}</p>
+        <p className="app-page-subtitle">{firstTraining ? (bg ? 'Запиши последната си тренировка. Отнема около минута.' : 'Log your latest training session. It takes about a minute.') : t('a.tr.sub')}</p>
       </header>
       {onOpenPrep && (
         <button
@@ -178,6 +195,27 @@ export const TrainingScreen: React.FC<TrainingScreenProps> = ({ onSaved, onOpenP
           })}
         </div>
       </section>
+
+      {hasJumps && <section className="app-step space-y-3" aria-label={bg ? 'Скокове по желание' : 'Optional jump details'}>
+        <p className="app-section-label">{bg ? 'Скокове' : 'Jumps'} · {t('ob.optional')}</p>
+        {jumps.map((j, index) => <div key={index} className="rink-card space-y-3 p-3">
+          <div className="grid grid-cols-2 gap-2">
+            <Select value={j.jumpType} onValueChange={v => updateJump(index, { jumpType: v as JumpCount['jumpType'] })}><SelectTrigger aria-label={`${bg ? 'Скок' : 'Jump'} ${index + 1}`} className="h-12"><SelectValue /></SelectTrigger><SelectContent>{JUMP_TYPES.map(x => <SelectItem key={x.type} value={x.type}>{t(`jump.${x.type}`)}</SelectItem>)}</SelectContent></Select>
+            <Select value={j.level} onValueChange={v => updateJump(index, { level: v as JumpCount['level'] })}><SelectTrigger aria-label={`${bg ? 'Ниво' : 'Rotation'} ${index + 1}`} className="h-12"><SelectValue /></SelectTrigger><SelectContent>{JUMP_LEVELS.map(x => <SelectItem key={x.level} value={x.level}>{jumpLevelLabel(x.level, bg)}</SelectItem>)}</SelectContent></Select>
+          </div>
+          <div className="grid grid-cols-2 gap-3">{(['attempts', 'clean'] as const).map(field => {
+            const label = field === 'attempts' ? (bg ? 'Опити' : 'Attempts') : (bg ? 'Чисти' : 'Clean');
+            return <div key={field}><p className="text-sm font-medium">{label}</p><div className="flex items-center justify-between gap-1">
+              <Button variant="outline" className="h-11 w-11 p-0" aria-label={`${bg ? 'Намали' : 'Decrease'} ${label} ${index + 1}`} disabled={j[field] === 0} onClick={() => updateJump(index, changeJumpCount(j, field, -1))}>−</Button>
+              <output aria-label={`${label} ${index + 1}`} className="text-base font-bold tabular-nums">{j[field]}</output>
+              <Button variant="outline" className="h-11 w-11 p-0" aria-label={`${bg ? 'Увеличи' : 'Increase'} ${label} ${index + 1}`} disabled={j[field] >= (field === 'attempts' ? 50 : j.attempts)} onClick={() => updateJump(index, changeJumpCount(j, field, 1))}>+</Button>
+            </div></div>;
+          })}</div>
+          {jumps.length > 1 && <Button variant="ghost" className="h-11" onClick={() => setJumps(prev => prev.filter((_, i) => i !== index))}>{bg ? 'Премахни скока' : 'Remove jump'}</Button>}
+        </div>)}
+        <Button variant="outline" className="h-11" disabled={jumps.length >= 24} onClick={() => setJumps(prev => [...prev, { ...EMPTY_JUMP }])}>{bg ? 'Добави още един скок' : 'Add another jump'}</Button>
+        {!validJumpCounts(jumps) && <p role="alert" className="text-sm text-destructive">{bg ? 'Максимум 50 опита за един и същ скок и ниво.' : 'Up to 50 attempts for the same jump and rotation.'}</p>}
+      </section>}
 
       {/* Duration */}
       <section className="app-step space-y-3">
@@ -245,6 +283,10 @@ export const TrainingScreen: React.FC<TrainingScreenProps> = ({ onSaved, onOpenP
         </div>
       </section>
 
+      <section className="app-step space-y-3">
+        <p className="app-section-label">{bg ? 'Нерви' : 'Nerves'} · {t('ob.optional')}</p>
+        <div className="grid grid-cols-5 gap-2" role="group" aria-label={bg ? 'Нерви' : 'Nerves'}>{Array.from({ length: 10 }, (_, i) => i + 1).map(n => <button key={n} type="button" aria-label={`${bg ? 'Нерви' : 'Nerves'} ${n}/10`} aria-pressed={nerves === n} onClick={() => setNerves(nerves === n ? null : n)} className={cn('rink-choice min-h-11', nerves === n && 'rink-choice-on')}>{n}</button>)}</div>
+      </section>
       {/* Note */}
       <section className="app-step">
         <VoiceTextarea
@@ -292,6 +334,8 @@ export const TrainingScreen: React.FC<TrainingScreenProps> = ({ onSaved, onOpenP
                   <p className="text-xs text-muted-foreground truncate">
                     {s.activities.map((a) => t(`a.el.${a.name}`)).join(' · ')}
                   </p>
+                  {jumpSummary(jumpAttempts.filter(j => j.trainingSessionId === s.id)).map(j => <p key={`${j.level}:${j.jumpType}`} className="text-xs text-muted-foreground">{jumpLevelLabel(j.level, bg)} {bg ? t(`jump.${j.jumpType}`).toLocaleLowerCase('bg') : t(`jump.${j.jumpType}`)} {j.clean}/{j.attempts}</p>)}
+                  {s.nerves != null && <p className="text-xs text-muted-foreground">{bg ? 'Нерви' : 'Nerves'} {s.nerves}/10</p>}
                 </div>
                 <span className="text-xs text-muted-foreground flex-shrink-0">{formatSessionDate(s.date, language)}</span>
               </li>

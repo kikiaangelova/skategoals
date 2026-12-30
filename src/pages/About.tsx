@@ -49,7 +49,7 @@ const About: React.FC = () => {
           'Ако тренираш редовно, състезаваш се и искаш да виждаш собствения си напредък, това е за теб. SkateGoals е за фигуристи на 14 и повече години.',
         pilotEyebrow: 'Пилотна фаза',
         pilotBody:
-          'SkateGoals се подготвя за пилотно тестване със състезаващи се фигуристи. Обратната връзка ще определя какво следва.',
+          'Пилотният сезон 2026/27 е отворен. Обратната връзка определя какво следва.',
         cta: 'Създай профил',
       }
     : {
@@ -81,9 +81,9 @@ const About: React.FC = () => {
         forTitle: 'Skaters aged 14 and older moving into serious competition.',
         forBody:
           'If you train regularly, compete, and want to understand your own progress, this is for you. SkateGoals is for skaters aged 14 and older.',
-        pilotEyebrow: 'Pilot preparation',
+        pilotEyebrow: 'Pilot season',
         pilotBody:
-          'SkateGoals is being prepared for pilot testing with competitive skaters. Feedback will shape what comes next.',
+          'The 2026/27 pilot season is open. Your feedback shapes what comes next.',
         cta: 'Create your account',
       };
 
@@ -185,7 +185,7 @@ const About: React.FC = () => {
                 {copy.cta} <ArrowRight className="w-4 h-4" />
               </Button>
             </Link>
-            <Button asChild variant="outline" className="h-14 w-full sm:w-auto"><Link to="/pilot">{bg ? 'Включи се в пилота' : 'Join the pilot'}</Link></Button>
+            <Link to="/pilot" className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4">{bg ? 'Включи се в пилота' : 'Join the pilot'}</Link>
           </div>
         </section>
 

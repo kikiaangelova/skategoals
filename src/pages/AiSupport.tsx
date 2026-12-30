@@ -114,9 +114,9 @@ const AiSupport: React.FC = () => {
 
         <section className="px-5 md:px-12 py-16 md:py-24">
           <div className="max-w-xl mx-auto text-center">
-            <Link to="/auth" className="inline-block w-full sm:w-auto">
+            <Link to="/auth?mode=signup" className="inline-block w-full sm:w-auto">
               <Button size="lg" className="h-14 px-10 text-base font-semibold rounded-xl gap-2 w-full sm:w-auto">
-                {t('aisup.cta')} <ArrowRight className="w-4 h-4" />
+                {t('lp.cta')} <ArrowRight className="w-4 h-4" />
               </Button>
             </Link>
           </div>

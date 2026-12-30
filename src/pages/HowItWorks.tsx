@@ -81,7 +81,7 @@ const HowItWorks: React.FC = () => {
             <p className="text-muted-foreground mb-8">
               {t('how.cta.subtitle')}
             </p>
-            <Link to="/auth">
+            <Link to="/auth?mode=signup">
               <Button size="lg" className="font-semibold gap-2">
                 {t('how.cta.button')} <ArrowRight className="w-4 h-4" />
               </Button>

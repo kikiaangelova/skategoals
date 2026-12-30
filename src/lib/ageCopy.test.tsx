@@ -90,8 +90,9 @@ describe('no upper age limit in visible copy', () => {
     const age = document.getElementById('ob-age') as HTMLInputElement;
     fireEvent.change(name, { target: { value: 'Кирилка' } });
     fireEvent.change(age, { target: { value: '27' } });
-    expect(screen.getByRole('button', { name: /ob\.next/ })).toBeEnabled();
+    fireEvent.click(screen.getByRole('button', { name: 'ob.cat.adult' }));
+    expect(screen.getByRole('button', { name: 'ob.finish' })).toBeEnabled();
     fireEvent.change(age, { target: { value: '13' } });
-    expect(screen.getByRole('button', { name: /ob\.next/ })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'ob.finish' })).toBeDisabled();
   });
 });

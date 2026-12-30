@@ -661,6 +661,7 @@ export type Database = {
           level: string
           notes: string | null
           quality: number | null
+          training_session_id: string | null
           user_id: string
         }
         ComputedFields: never
@@ -673,6 +674,7 @@ export type Database = {
           level: string
           notes?: string | null
           quality?: number | null
+          training_session_id?: string | null
           user_id: string
         }
         Update: {
@@ -684,9 +686,18 @@ export type Database = {
           level?: string
           notes?: string | null
           quality?: number | null
+          training_session_id?: string | null
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "jump_attempts_training_session_id_fkey"
+            columns: ["training_session_id"]
+            isOneToOne: false
+            referencedRelation: "training_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       mind_journal_entries: {
         Row: {
@@ -1089,6 +1100,7 @@ export type Database = {
           avatar_url: string | null
           biggest_challenge: string | null
           club: string | null
+          context_invitation_pending: boolean
           created_at: string
           current_elements: string | null
           dismissed_weight_prompt: boolean
@@ -1099,6 +1111,7 @@ export type Database = {
           name: string
           next_competition: string | null
           next_competition_date: string | null
+          onboarding_training: boolean
           progress_feeling: string | null
           self_level: string | null
           skating_category: string | null
@@ -1117,6 +1130,7 @@ export type Database = {
           avatar_url?: string | null
           biggest_challenge?: string | null
           club?: string | null
+          context_invitation_pending?: boolean
           created_at?: string
           current_elements?: string | null
           dismissed_weight_prompt?: boolean
@@ -1127,6 +1141,7 @@ export type Database = {
           name: string
           next_competition?: string | null
           next_competition_date?: string | null
+          onboarding_training?: boolean
           progress_feeling?: string | null
           self_level?: string | null
           skating_category?: string | null
@@ -1144,6 +1159,7 @@ export type Database = {
           avatar_url?: string | null
           biggest_challenge?: string | null
           club?: string | null
+          context_invitation_pending?: boolean
           created_at?: string
           current_elements?: string | null
           dismissed_weight_prompt?: boolean
@@ -1154,6 +1170,7 @@ export type Database = {
           name?: string
           next_competition?: string | null
           next_competition_date?: string | null
+          onboarding_training?: boolean
           progress_feeling?: string | null
           self_level?: string | null
           skating_category?: string | null
@@ -1326,6 +1343,7 @@ export type Database = {
           energy: string | null
           feeling: string | null
           id: string
+          nerves: number | null
           notes: string | null
           session_type: string
           total_duration: number
@@ -1339,6 +1357,7 @@ export type Database = {
           energy?: string | null
           feeling?: string | null
           id?: string
+          nerves?: number | null
           notes?: string | null
           session_type: string
           total_duration?: number
@@ -1351,6 +1370,7 @@ export type Database = {
           energy?: string | null
           feeling?: string | null
           id?: string
+          nerves?: number | null
           notes?: string | null
           session_type?: string
           total_duration?: number
@@ -1483,6 +1503,10 @@ export type Database = {
           msg_id: number
           read_ct: number
         }[]
+      }
+      save_training_with_jumps: {
+        Args: { _id: string; _jumps?: Json; _session: Json }
+        Returns: string
       }
     }
     Enums: {

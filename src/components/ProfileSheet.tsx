@@ -11,6 +11,7 @@ import { useNavigate } from 'react-router-dom';
 import { useLanguage, LANGUAGES, type Language } from '@/context/LanguageContext';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { GdprSettings } from '@/components/GdprSettings';
 import { SavedQuotesSection } from '@/components/SavedQuotesSection';
@@ -36,7 +37,7 @@ const Section: React.FC<{ icon: React.ComponentType<{ className?: string }>; tit
   </section>
 );
 
-type Draft = { name: string; club: string; category: string; level: string; comp: string; compDate: string };
+type Draft = { name: string; club: string; category: string; level: string; comp: string; compDate: string; years: string; focus: string; elements: string; challenge: string; areas: string[]; style: string; note: string };
 
 /** Full profile screen: photo, club, level, category, next competition, language, reminders. Always exitable. */
 export const ProfileSheet: React.FC<ProfileSheetProps> = ({ open, onOpenChange, onOpenReminders, onLogout }) => {
@@ -50,6 +51,8 @@ export const ProfileSheet: React.FC<ProfileSheetProps> = ({ open, onOpenChange, 
   const fromProfile = (): Draft => ({
     name: profile?.name ?? '', club: profile?.club ?? '', category: profile?.skatingCategory ?? '',
     level: profile?.selfLevel ?? '', comp: profile?.nextCompetition ?? '', compDate: profile?.nextCompetitionDate ?? '',
+    years: profile?.yearsSkating?.toString() ?? '', focus: profile?.mainFocus ?? '', elements: profile?.currentElements ?? '',
+    challenge: profile?.biggestChallenge ?? '', areas: profile?.supportAreas ?? [], style: profile?.supportStyle ?? '', note: profile?.usefulNote ?? '',
   });
   const [draft, setDraft] = useState<Draft>(fromProfile);
   const [saving, setSaving] = useState(false);
@@ -60,16 +63,19 @@ export const ProfileSheet: React.FC<ProfileSheetProps> = ({ open, onOpenChange, 
   if (!profile) return null;
   const initial = fromProfile();
   const dirty = JSON.stringify(draft) !== JSON.stringify(initial);
-  const set = (k: keyof Draft, v: string) => setDraft((d) => ({ ...d, [k]: v }));
+  const set = <K extends keyof Draft>(k: K, v: Draft[K]) => setDraft((d) => ({ ...d, [k]: v }));
 
   const save = async () => {
-    if (!draft.name.trim()) return;
+    if (!draft.name.trim() || (draft.years !== '' && (!Number.isInteger(Number(draft.years)) || Number(draft.years) < 0 || Number(draft.years) > 99))) return;
     setSaving(true);
     try {
       await setProfileAsync({
         ...profile, name: draft.name.trim(), club: draft.club.trim(), skatingCategory: draft.category,
         selfLevel: (draft.level || profile.selfLevel) as typeof profile.selfLevel,
         nextCompetition: draft.comp.trim(), nextCompetitionDate: draft.compDate,
+        yearsSkating: draft.years === '' ? profile.yearsSkating : Number(draft.years), mainFocus: draft.focus.trim(),
+        currentElements: draft.elements.trim(), biggestChallenge: draft.challenge.trim(),
+        supportAreas: draft.areas, supportStyle: draft.style, usefulNote: draft.note.trim(),
       });
       toast({ title: bg ? 'Профилът е запазен' : 'Profile saved' });
     } catch {
@@ -127,7 +133,16 @@ export const ProfileSheet: React.FC<ProfileSheetProps> = ({ open, onOpenChange, 
             <Input type="date" aria-label={bg ? 'Дата' : 'Date'} value={draft.compDate} onChange={(e) => set('compDate', e.target.value)} className="h-12" />
           </Section>
 
-          <Button onClick={save} disabled={saving || !dirty || !draft.name.trim()} className="h-12 w-full text-[15px] font-bold">
+          <Section icon={Award} title={bg ? 'Още за твоето пързаляне' : 'More about your skating'}>
+            <p className="text-sm text-muted-foreground">{t('ob.optional')}</p>
+            <Label htmlFor="profile-years">{t('ob.s2.years')}</Label><Input id="profile-years" type="number" min={0} max={99} value={draft.years} onChange={e => set('years', e.target.value)} className="h-12" />
+            {([{ field: 'focus', key: 'ob.s3.focus', max: 400 }, { field: 'elements', key: 'ob.s3.elements', max: 200 }, { field: 'challenge', key: 'ob.s3.challenge', max: 400 }, { field: 'note', key: 'ob.s4.note', max: 600 }] as const).map(({ field, key, max }) => <div key={field} className="space-y-2"><Label htmlFor={`profile-${field}`}>{t(key)}</Label><Textarea id={`profile-${field}`} value={draft[field]} maxLength={max} onChange={e => set(field, e.target.value)} /></div>)}
+            <p className="text-sm font-medium">{t('ob.s4.title')}</p>
+            <div className="flex flex-wrap gap-2">{['confidence', 'consistency', 'focus', 'nerves', 'goals', 'motivation', 'reset'].map(area => <button type="button" key={area} aria-pressed={draft.areas.includes(area)} onClick={() => set('areas', draft.areas.includes(area) ? draft.areas.filter(a => a !== area) : [...draft.areas, area])} className={choice(draft.areas.includes(area))}>{t(`ob.area.${area}`)}</button>)}</div>
+            <p className="text-sm font-medium">{t('ob.s4.style')}</p><div className="flex flex-wrap gap-2">{['direct', 'calm', 'structured'].map(style => <button type="button" key={style} aria-pressed={draft.style === style} onClick={() => set('style', draft.style === style ? '' : style)} className={choice(draft.style === style)}>{t(`ob.style.${style}`)}</button>)}</div>
+          </Section>
+
+          <Button onClick={save} disabled={saving || !dirty || !draft.name.trim() || (draft.years !== '' && (!Number.isInteger(Number(draft.years)) || Number(draft.years) < 0 || Number(draft.years) > 99))} className="h-12 w-full text-[15px] font-bold">
             {saving ? t('profile.nameSaving') : (bg ? 'Запази профила' : 'Save profile')}
           </Button>
 

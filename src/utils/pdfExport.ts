@@ -1,5 +1,6 @@
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
+import { averageQuality } from '@/lib/trainingCapture';
 import { format, startOfWeek, endOfWeek } from 'date-fns';
 import { 
   JournalEntry, 
@@ -178,7 +179,7 @@ export const generateTrainingSummaryPDF = (data: ExportData): void => {
       }
       jumpStats[key].attempted++;
       if (j.landed) jumpStats[key].landed++;
-      jumpStats[key].avgQuality = ((jumpStats[key].avgQuality * (jumpStats[key].attempted - 1)) + j.quality) / jumpStats[key].attempted;
+      // Quality averages below include only explicitly rated attempts.
     });
 
     const jumpTableData = Object.entries(jumpStats).map(([key, stats]) => {
@@ -193,7 +194,7 @@ export const generateTrainingSummaryPDF = (data: ExportData): void => {
         stats.attempted.toString(),
         stats.landed.toString(),
         `${landingRate}%`,
-        stats.avgQuality.toFixed(1)
+        averageQuality(jumpAttempts.filter(j => `${j.level}-${j.jumpType}` === key))?.toFixed(1) ?? 'Not rated'
       ];
     });
 

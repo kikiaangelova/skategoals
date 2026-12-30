@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { averageQuality } from '@/lib/trainingCapture';
 import { useSkater } from '@/context/SkaterContext';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -75,9 +76,7 @@ export const JumpTracker: React.FC = () => {
     const successRate = attempts.length > 0 
       ? Math.round((landed / attempts.length) * 100) 
       : 0;
-    const avgQuality = attempts.length > 0
-      ? (attempts.reduce((sum, a) => sum + a.quality, 0) / attempts.length).toFixed(1)
-      : '0';
+    const avgQuality = averageQuality(attempts)?.toFixed(1) ?? 'Not rated';
     return { total: attempts.length, landed, successRate, avgQuality };
   };
 
@@ -288,7 +287,7 @@ export const JumpTracker: React.FC = () => {
                       )}
                     </div>
                     <div className="flex items-center gap-1">
-                      {Array.from({ length: attempt.quality }).map((_, i) => (
+                      {Array.from({ length: attempt.quality ?? 0 }).map((_, i) => (
                         <Star key={i} className="w-3 h-3 fill-gold text-gold" />
                       ))}
                     </div>
