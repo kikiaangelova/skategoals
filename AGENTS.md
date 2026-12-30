@@ -30,3 +30,4 @@ Public motion is CSS plus route-scoped IntersectionObserver mounted through Navb
 - Approval also records age_confirmed_at with the age the moderator checked (admin-only, nulled by the guard for everyone else), and community_can_participate needs it, so a typed age never opens the skater space.
 - A parent invite is stored as awaiting_review and sends nothing; only the admin-only review action of parent-link creates the token and sends the email, so no skater can make the app mail an address nobody checked.
 - Training and optional jump counts are saved by the security-invoker save_training_with_jumps RPC with a stable client UUID, so a transaction failure rolls back both and an uncertain retry never duplicates rows.
+- Browser callers never set created_at (pin_row_timestamps trigger); community_groups, community_posts and community_reports use column grants, with invite codes only via the admin-only community_admin_groups RPC.

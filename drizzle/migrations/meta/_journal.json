@@ -148,6 +148,13 @@
       "when": 1798616269984,
       "tag": "0020_training_jumps_nerves_and_short_onboarding",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1798625109766,
+      "tag": "0021_pin_timestamps_and_tighten_community_access",
+      "breakpoints": true
     }
   ]
 }

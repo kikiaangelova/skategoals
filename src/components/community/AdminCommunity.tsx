@@ -53,7 +53,7 @@ export const AdminCommunity: React.FC = () => {
       supabase.from('community_posts').select('id,author_id,kind,template_key,body,status,flags,created_at').in('status', ['pending', 'hidden']).order('created_at'),
       supabase.from('community_comments').select('id,author_id,phrase_key,status').eq('status', 'hidden'),
       supabase.from('community_reports').select('post_id,comment_id').eq('resolved', false),
-      supabase.from('community_groups').select('id,name,invite_code,is_general').order('created_at'),
+      supabase.rpc('community_admin_groups'),
       supabase.from('community_challenges').select('id,title_bg,title_en,target,ends_on').order('ends_on', { ascending: false }).limit(20),
     ]);
     supabase.rpc('community_pending_members').then(({ data }) => setPending(((data as unknown as Pending[]) ?? [])));
@@ -78,7 +78,7 @@ export const AdminCommunity: React.FC = () => {
     const ppl = [...((pp.data ?? []) as PItem[]), ...xpp]; const pcl = [...((pc.data ?? []) as PItem[]), ...xpc];
     setPPosts(ppl); setPComments(pcl); setArticles((ar.data ?? []) as Article[]);
     const ps = [...((p.data ?? []) as QPost[]), ...xp]; const cs = [...((c.data ?? []) as QComment[]), ...xc];
-    setPosts(ps); setComments(cs); setGroups((g.data ?? []) as Group[]); setChallenges((cc.data ?? []) as Challenge[]);
+    setPosts(ps); setComments(cs); setGroups((g.data ?? []) as unknown as Group[]); setChallenges((cc.data ?? []) as Challenge[]);
     const counts: Record<string, number> = {};
     for (const x of [...(r.data ?? []), ...(pr.data ?? [])]) { const k = (x.post_id ?? x.comment_id) as string; counts[k] = (counts[k] ?? 0) + 1; }
     setReports(counts);

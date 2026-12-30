@@ -96,6 +96,8 @@ Deno.serve(async (req) => {
     if (link.skater_id === user.id) return json({ error: 'not_allowed' }, 403);
     if (!me) return json({ error: 'need_parent_profile' }, 409);
     if (me.role !== 'parent') return json({ error: 'not_parent' }, 403);
+    const { data: child } = await admin.from('community_members').select('is_blocked').eq('user_id', link.skater_id).maybeSingle();
+    if (!child || child.is_blocked) return json({ error: 'invalid_token' }, 400);
     await admin.from('parent_links').update({ status: 'confirmed', parent_id: user.id, confirmed_at: new Date().toISOString() }).eq('id', link.id);
     return json({ status: 'confirmed' });
   }

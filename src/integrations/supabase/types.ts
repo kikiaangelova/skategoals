@@ -1433,6 +1433,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      community_admin_groups: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       community_can_participate: { Args: { _uid: string }; Returns: boolean }
       community_can_view_group: {
         Args: { _gid: string; _uid: string }
