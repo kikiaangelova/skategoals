@@ -12,6 +12,31 @@ vi.mock('@/context/JournalContext', () => ({ useJournal: () => ({ addTrainingSes
 vi.mock('./rink/RinkArt', () => ({ showSkateTrail: vi.fn() }));
 afterEach(() => { cleanup(); save.mockReset(); save.mockResolvedValue(undefined); });
 describe('optional training details and retries', () => {
+  it('hides jump counts and saves no jumps for off-ice simulation after entering on-ice counts', async () => {
+    render(<TrainingScreen onSaved={vi.fn()} />);
+    expect(screen.queryByRole('region', { name: 'Optional jump details' })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Jumps' }));
+    expect(screen.getByRole('region', { name: 'Optional jump details' })).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Increase Attempts 1' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Increase Clean 1' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Off ice' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Jump simulation' }));
+    expect(screen.queryByRole('region', { name: 'Optional jump details' })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: dict['a.tr.save'].en }));
+    await waitFor(() => expect(save).toHaveBeenCalledOnce());
+    expect(save.mock.calls[0][0]).toMatchObject({ type: 'off-ice', jumps: [] });
+  });
+  it('hides jump counts and omits them from saving when on-ice Jumps is deselected', async () => {
+    render(<TrainingScreen onSaved={vi.fn()} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Jumps' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Increase Attempts 1' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Jumps' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Spins' }));
+    expect(screen.queryByRole('region', { name: 'Optional jump details' })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: dict['a.tr.save'].en }));
+    await waitFor(() => expect(save).toHaveBeenCalledOnce());
+    expect(save.mock.calls[0][0]).toMatchObject({ type: 'on-ice', jumps: [] });
+  });
   it('saves without jumps or a default nerves value', async () => {
     render(<TrainingScreen onSaved={vi.fn()} />);
     fireEvent.click(screen.getByRole('button', { name: 'Spins' }));

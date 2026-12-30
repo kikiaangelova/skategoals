@@ -66,7 +66,7 @@ export const TrainingScreen: React.FC<TrainingScreenProps> = ({ onSaved, onOpenP
   const [nerves, setNerves] = useState<number | null>(null);
   const pending = useRef<{ id: string; date: Date; } | null>(null);
   const bg = language === 'bg';
-  const hasJumps = selected.includes('Jump technique') || selected.includes('Jump simulation');
+  const hasJumps = type === 'on-ice' && selected.includes('Jump technique');
   const updateJump = (index: number, patch: Partial<JumpCount>) => setJumps(prev => prev.map((j, i) => i === index ? { ...j, ...patch } : j));
 
   const options = type === 'on-ice' ? ON_ICE_ACTIVITIES : OFF_ICE_ACTIVITIES;
